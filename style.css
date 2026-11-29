@@ -666,3 +666,278 @@ body:has(.dravyafield) {
             0 0 100px rgba(15, 35, 130, 0.45);
     }
 }
+
+
+
+/* ==========================================================
+   DRAVYA — QUANTUM FIELD TYPOGRAPHY
+   GOOGLE FONTS EDITION
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   GROUND STATE
+   ---------------------------------------------------------- */
+
+.index-dravya-title {
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* Original Kannada title */
+
+.index-dravya-title .title-link {
+
+    position: relative;
+    z-index: 5;
+
+    display: inline-block;
+
+    color: inherit;
+    text-decoration: none;
+
+    text-shadow:
+        0 0 8px rgba(20, 45, 140, 0.85),
+        0 0 18px rgba(20, 45, 140, 0.75),
+        0 0 35px rgba(20, 45, 140, 0.65),
+        0 0 55px rgba(15, 35, 120, 0.5),
+        0 0 80px rgba(10, 25, 100, 0.35);
+
+    animation: dravya-blue-aura 4s ease-in-out infinite alternate;
+
+    transition: text-shadow 0.8s ease;
+}
+
+
+/* ----------------------------------------------------------
+   MULTILINGUAL FIELD LAYERS
+   ---------------------------------------------------------- */
+
+.index-dravya-title .script-layer {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    z-index: 2;
+
+    width: max-content;
+
+    white-space: nowrap;
+
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+
+    color: #a9c5ff;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: translate(-50%, -50%) scale(0.96);
+
+    filter: blur(2px);
+
+    mix-blend-mode: screen;
+
+    text-shadow:
+        0 0 8px rgba(35, 75, 170, 0.5),
+        0 0 20px rgba(30, 65, 160, 0.3);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.8s ease,
+        filter 1.4s ease;
+
+}
+
+
+/* ----------------------------------------------------------
+   SCRIPT FONT ASSIGNMENTS
+   ---------------------------------------------------------- */
+
+.script-english {
+    font-family: 'Noto Sans', sans-serif;
+}
+
+.script-sanskrit,
+.script-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+}
+
+.script-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+}
+
+.script-tamil {
+    font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.script-bengali {
+    font-family: 'Noto Sans Bengali', sans-serif;
+}
+
+.script-malayalam {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+}
+
+.script-chinese {
+    font-family: 'Noto Sans SC', sans-serif;
+}
+
+.script-japanese {
+    font-family: 'Noto Sans JP', sans-serif;
+}
+
+.script-korean {
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+.script-greek {
+    font-family: 'Noto Sans Greek', sans-serif;
+}
+
+
+/* ----------------------------------------------------------
+   SUPERPOSITION
+   ---------------------------------------------------------- */
+
+.index-dravya-title:hover .script-layer,
+.index-dravya-title:focus-within .script-layer {
+
+    opacity: 0.22;
+
+    filter: blur(0);
+
+    transform: translate(-50%, -50%) scale(1);
+
+}
+
+
+/* Individual script fluctuations */
+
+.index-dravya-title:hover .script-english {
+    opacity: 0.28;
+    transform: translate(-53%, -54%) scale(1.02);
+}
+
+.index-dravya-title:hover .script-sanskrit {
+    opacity: 0.22;
+    transform: translate(-47%, -53%) scale(0.98);
+}
+
+.index-dravya-title:hover .script-telugu {
+    opacity: 0.26;
+    transform: translate(-52%, -47%) scale(1.01);
+}
+
+.index-dravya-title:hover .script-tamil {
+    opacity: 0.20;
+    transform: translate(-48%, -49%) scale(0.97);
+}
+
+.index-dravya-title:hover .script-hindi {
+    opacity: 0.22;
+    transform: translate(-51%, -56%) scale(1.03);
+}
+
+.index-dravya-title:hover .script-bengali {
+    opacity: 0.23;
+    transform: translate(-49%, -44%) scale(0.99);
+}
+
+.index-dravya-title:hover .script-malayalam {
+    opacity: 0.25;
+    transform: translate(-54%, -50%) scale(1.01);
+}
+
+.index-dravya-title:hover .script-chinese {
+    opacity: 0.25;
+    transform: translate(-46%, -48%) scale(1.04);
+}
+
+.index-dravya-title:hover .script-japanese {
+    opacity: 0.22;
+    transform: translate(-50%, -57%) scale(0.97);
+}
+
+.index-dravya-title:hover .script-korean {
+    opacity: 0.20;
+    transform: translate(-52%, -43%) scale(1.02);
+}
+
+.index-dravya-title:hover .script-greek {
+    opacity: 0.25;
+    transform: translate(-47%, -46%) scale(0.98);
+}
+
+
+/* ----------------------------------------------------------
+   BLUE FIELD INTERFERENCE
+   ---------------------------------------------------------- */
+
+.index-dravya-title:hover .title-link,
+.index-dravya-title:focus-within .title-link {
+
+    text-shadow:
+        0 0 12px rgba(35, 65, 190, 1),
+        0 0 25px rgba(35, 65, 190, 0.9),
+        0 0 45px rgba(25, 55, 170, 0.8),
+        0 0 70px rgba(20, 45, 150, 0.65),
+        0 0 100px rgba(15, 35, 130, 0.45);
+
+    animation: none;
+
+}
+
+
+/* ----------------------------------------------------------
+   GROUND STATE BLUE AURA
+   ---------------------------------------------------------- */
+
+@keyframes dravya-blue-aura {
+
+    from {
+
+        text-shadow:
+            0 0 8px rgba(20, 45, 140, 0.8),
+            0 0 18px rgba(20, 45, 140, 0.7),
+            0 0 35px rgba(20, 45, 140, 0.6),
+            0 0 55px rgba(15, 35, 120, 0.45),
+            0 0 80px rgba(10, 25, 100, 0.3);
+
+    }
+
+    to {
+
+        text-shadow:
+            0 0 12px rgba(35, 65, 190, 1),
+            0 0 25px rgba(35, 65, 190, 0.9),
+            0 0 45px rgba(25, 55, 170, 0.8),
+            0 0 70px rgba(20, 45, 150, 0.65),
+            0 0 100px rgba(15, 35, 130, 0.45);
+
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   ACCESSIBILITY
+   ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .index-dravya-title .title-link {
+        animation: none;
+    }
+
+    .index-dravya-title .script-layer {
+        transition: none;
+    }
+
+}
+
