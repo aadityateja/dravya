@@ -1,0 +1,1730 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>NAXXATRA FIELD — DRAVYA</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg: #050914;
+    --panel: #091323;
+    --panel2: #0c192b;
+    --line: rgba(130,170,220,.15);
+    --blue: #70aaff;
+    --cyan: #70d9ee;
+    --text: #dce7f5;
+    --muted: #788ba5;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 75% 5%, rgba(27,79,155,.15), transparent 42%),
+        radial-gradient(ellipse at 5% 65%, rgba(22,75,125,.09), transparent 45%);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; }
+
+.mono { font-family: var(--mono); }
+
+.muted { color: var(--muted); }
+
+.blue { color: var(--blue); }
+
+.small {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* HEADER */
+
+header {
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    background: rgba(5,9,20,.91);
+    backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #fff;
+}
+
+.brand span { color: var(--blue); }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.status {
+    font: 10px var(--mono);
+    color: #75cfa9;
+    letter-spacing: 1px;
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #75cfa9;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px #75cfa9;
+}
+
+.header-link {
+    font: 10px var(--mono);
+    color: var(--muted);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 610px;
+    padding: 120px 9% 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 560px;
+    height: 560px;
+    border: 1px solid rgba(93,156,235,.13);
+    border-radius: 50%;
+    right: -90px;
+    top: 30px;
+    box-shadow:
+        0 0 0 65px rgba(93,156,235,.025),
+        0 0 0 130px rgba(93,156,235,.02);
+    pointer-events: none;
+}
+
+.hero-index {
+    color: var(--blue);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 112px);
+    letter-spacing: -7px;
+    font-weight: 500;
+    line-height: .98;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 span {
+    display: block;
+    color: #719bd0;
+}
+
+.hero-subtitle {
+    margin-top: 35px;
+    max-width: 580px;
+    color: #9cacc2;
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.hero-quote {
+    margin-top: 55px;
+    border-left: 2px solid var(--blue);
+    padding: 10px 25px;
+    max-width: 570px;
+    font-size: 17px;
+    color: #dceaff;
+    font-weight: 300;
+}
+
+.hero-bottom {
+    margin-top: 70px;
+    display: flex;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.hero-stat strong {
+    display: block;
+    font: 22px var(--mono);
+    color: var(--blue);
+}
+
+.hero-stat span {
+    font: 9px var(--mono);
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: sticky;
+    top: 65px;
+    z-index: 90;
+    display: flex;
+    overflow-x: auto;
+    background: rgba(7,14,27,.96);
+    border-bottom: 1px solid var(--line);
+    padding: 0 5%;
+    scrollbar-width: none;
+}
+
+.navbar::-webkit-scrollbar { display: none; }
+
+.navbar a {
+    white-space: nowrap;
+    padding: 17px 19px;
+    color: var(--muted);
+    font: 10px var(--mono);
+    letter-spacing: .8px;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 105px 9%;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 55px;
+}
+
+.section-number {
+    font: 11px var(--mono);
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 47px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.editorial {
+    max-width: 850px;
+    font-size: 16px;
+    line-height: 2;
+    color: #aabbd0;
+    font-weight: 300;
+}
+
+.editorial strong {
+    color: #e5efff;
+    font-weight: 500;
+}
+
+.pullquote {
+    margin: 55px 0;
+    padding: 35px;
+    border: 1px solid var(--line);
+    background: linear-gradient(110deg, #0b1b31, #081222);
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: #d8e9ff;
+}
+
+.pullquote span {
+    color: var(--blue);
+}
+
+/* FOUR QUESTIONS */
+
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line);
+    margin-top: 50px;
+}
+
+.question-card {
+    padding: 27px 22px;
+    border-right: 1px solid var(--line);
+    min-height: 175px;
+}
+
+.question-card:last-child { border: 0; }
+
+.question-card .number {
+    font: 11px var(--mono);
+    color: var(--blue);
+}
+
+.question-card h3 {
+    font-size: 17px;
+    font-weight: 400;
+    margin: 20px 0 10px;
+}
+
+.question-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* CYCLE */
+
+.cycle {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 35px 0;
+}
+
+.cycle span {
+    font: 10px var(--mono);
+    color: var(--cyan);
+    padding: 10px 15px;
+    border: 1px solid var(--line);
+}
+
+.cycle i {
+    color: var(--muted);
+    font-style: normal;
+}
+
+/* MODULE TABS */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.tab {
+    padding: 12px 17px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font: 10px var(--mono);
+    transition: .2s;
+}
+
+.tab:hover,
+.tab.active {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: rgba(75,135,220,.08);
+}
+
+.module-panel {
+    display: none;
+    border: 1px solid var(--line);
+    padding: 35px;
+    background: linear-gradient(120deg, #0b182a, #07101e);
+}
+
+.module-panel.active { display: block; }
+
+.module-panel h3 {
+    font-size: 27px;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+.module-panel p {
+    max-width: 800px;
+    color: #9baec5;
+}
+
+.module-meta {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+    color: var(--muted);
+    font: 10px var(--mono);
+}
+
+.timeline {
+    margin-top: 30px;
+    border-top: 1px solid var(--line);
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.timeline-item time {
+    font: 11px var(--mono);
+    color: var(--blue);
+}
+
+.timeline-item div {
+    color: #aebed1;
+    font-size: 13px;
+}
+
+/* SCIENCE CARDS */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.science-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 25px;
+    transition: .25s;
+}
+
+.science-card:hover {
+    border-color: rgba(112,170,255,.5);
+    transform: translateY(-3px);
+}
+
+.science-card .tag {
+    font: 9px var(--mono);
+    letter-spacing: 1px;
+    color: var(--blue);
+}
+
+.science-card h3 {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 18px 0 10px;
+}
+
+.science-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* EQUATIONS */
+
+.equation {
+    background: #071426;
+    border: 1px solid var(--line);
+    padding: 24px;
+    margin: 20px 0;
+    color: var(--cyan);
+    font: 15px var(--mono);
+    overflow-x: auto;
+}
+
+/* TABLES */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #0d1a2c;
+    color: var(--blue);
+    font: 10px var(--mono);
+    text-align: left;
+    letter-spacing: 1px;
+}
+
+th, td {
+    padding: 17px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+td {
+    font-size: 12px;
+    color: #a9b9ce;
+}
+
+tr:last-child td { border-bottom: 0; }
+
+/* SURVIVAL */
+
+.survival-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.pillar {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 19px;
+}
+
+.pillar strong {
+    display: block;
+    font: 11px var(--mono);
+    color: var(--cyan);
+}
+
+.pillar span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.budget {
+    margin-top: 30px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.budget-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font: 11px var(--mono);
+}
+
+.budget input {
+    width: 100%;
+    accent-color: var(--blue);
+}
+
+.budget-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 35px;
+    align-items: center;
+    gap: 12px;
+    margin: 15px 0;
+    font: 10px var(--mono);
+    color: #a9bad0;
+}
+
+.budget-row output {
+    text-align: right;
+    color: var(--cyan);
+}
+
+.budget-warning {
+    margin-top: 15px;
+    font: 10px var(--mono);
+    color: #d5aa76;
+}
+
+/* ENVIRONMENT CARDS */
+
+.environment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.environment {
+    border: 1px solid var(--line);
+    padding: 19px;
+    background: var(--panel);
+}
+
+.environment .index {
+    color: var(--blue);
+    font: 10px var(--mono);
+}
+
+.environment h4 {
+    font-weight: 400;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.environment p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ARCHIVE */
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.archive-item {
+    border: 1px solid var(--line);
+    background: #091423;
+    min-height: 135px;
+    padding: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.archive-item:hover {
+    border-color: var(--blue);
+    background: #10213a;
+}
+
+.archive-item .index {
+    font: 10px var(--mono);
+    color: var(--blue);
+}
+
+.archive-item h4 {
+    font-size: 13px;
+    font-weight: 400;
+    margin: 15px 0 5px;
+}
+
+.archive-item p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(10px);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+    width: min(700px, 100%);
+    background: #0a1728;
+    border: 1px solid var(--line);
+    padding: 35px;
+    position: relative;
+}
+
+.modal-content h3 {
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.modal-content p { color: var(--muted); }
+
+.modal-content img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin-top: 20px;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    border: 0;
+    background: none;
+    color: var(--blue);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* RESEARCH */
+
+.frontier {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.frontier .number {
+    font: 18px var(--mono);
+    color: var(--blue);
+}
+
+.frontier h3 {
+    font-size: 19px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.frontier p {
+    color: var(--muted);
+    max-width: 750px;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px 9%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    color: var(--muted);
+    font: 10px var(--mono);
+    letter-spacing: 1px;
+}
+
+footer strong { color: var(--blue); }
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .question-grid { grid-template-columns: repeat(2,1fr); }
+    .question-card:nth-child(2) { border-right: 0; }
+    .question-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .card-grid { grid-template-columns: repeat(2,1fr); }
+    .environment-grid { grid-template-columns: repeat(2,1fr); }
+    .archive-grid { grid-template-columns: repeat(3,1fr); }
+}
+
+@media(max-width:600px) {
+    header { padding: 0 5%; }
+    .status { display: none; }
+    .hero { padding: 100px 7%; min-height: 560px; }
+    .hero h1 { letter-spacing: -3px; }
+    section { padding: 75px 7%; }
+    .section-heading { display: block; }
+    .question-grid { grid-template-columns: 1fr; }
+    .question-card {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .question-card:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .card-grid, .survival-layout { grid-template-columns: 1fr; }
+    .environment-grid { grid-template-columns: 1fr 1fr; }
+    .archive-grid { grid-template-columns: repeat(2,1fr); }
+    .module-panel { padding: 22px; }
+    .timeline-item { grid-template-columns: 75px 1fr; }
+    footer { padding: 40px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="brand">DRAVYA <span>×</span> NAXXATRA</a>
+    <div class="header-right">
+        <span class="status">FIELD ARCHIVE ACTIVE</span>
+        <a class="header-link" href="#research">RESEARCH ↗</a>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="#field" class="active">FIELD NOTES</a>
+    <a href="#modules">MODULES</a>
+    <a href="#laboratory">PHYSICS LAB</a>
+    <a href="#survival">SURVIVAL</a>
+    <a href="#archive">VISUAL ARCHIVE</a>
+    <a href="#research">RESEARCH FRONTIERS</a>
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="hero-index small">FIELD 001 / SCIENCE & EXPLORATION</div>
+
+    <h1>NAXXATRA <span>FIELD.</span></h1>
+
+    <div class="hero-subtitle">
+        A living record of scientific inquiry, educational
+        experimentation, research communication and the
+        continuous pursuit of understanding.
+    </div>
+
+    <div class="hero-quote">
+        "I entered the classroom to teach science.
+        <span>I found another way to learn it.</span>"
+    </div>
+
+    <div class="hero-bottom">
+        <div class="hero-stat">
+            <strong>03</strong>
+            <span>TEACHING MODULES</span>
+        </div>
+        <div class="hero-stat">
+            <strong>37</strong>
+            <span>VISUAL RECORDS</span>
+        </div>
+        <div class="hero-stat">
+            <strong>07</strong>
+            <span>SURVIVAL PILLARS</span>
+        </div>
+        <div class="hero-stat">
+            <strong>∞</strong>
+            <span>QUESTIONS REMAINING</span>
+        </div>
+    </div>
+</div>
+
+<!-- FIELD NOTES -->
+
+<section id="field">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-number">01 / THE FELLOWSHIP</div>
+            <h2>Field Notes.</h2>
+        </div>
+        <p>
+            Reflections on the relationship between teaching,
+            scientific thinking and the process of learning.
+        </p>
+    </div>
+
+    <div class="editorial">
+        <p>
+            Working as a <strong>Research and Teaching Fellow
+            at Naxxatra Sciences</strong> changed the way I
+            understand the classroom.
+        </p>
+
+        <p>
+            Teaching initially appeared to be an exercise in
+            communicating established knowledge. But the
+            classroom gradually became something different:
+            a place where scientific concepts had to be
+            reconstructed, questioned and tested.
+        </p>
+
+        <p>
+            When a student asks why Earth orbits the Sun because
+            it wants to stay warm, or imagines the Big Bang as
+            an explosion inside empty space, the educator faces
+            an interesting challenge. It is not enough to
+            provide the correct answer. One must understand
+            where the intuition originated and rebuild the
+            physical explanation from first principles.
+        </p>
+
+        <p>
+            Students do not simply receive scientific knowledge.
+            Their questions expose the assumptions hidden inside
+            the way we communicate it.
+        </p>
+    </div>
+
+    <div class="pullquote">
+        The classroom is not merely a place where
+        knowledge is transferred. It is a place where
+        <span>understanding is reconstructed.</span>
+    </div>
+
+    <div class="small">THE FOUR-QUESTION GRAMMAR</div>
+
+    <div class="question-grid">
+
+        <div class="question-card">
+            <span class="number">01 / OBSERVE</span>
+            <h3>What do we observe?</h3>
+            <p>Begin with empirical evidence, without assuming an explanation.</p>
+        </div>
+
+        <div class="question-card">
+            <span class="number">02 / PATTERN</span>
+            <h3>What pattern do we see?</h3>
+            <p>Identify regularities, relationships and mathematical structures.</p>
+        </div>
+
+        <div class="question-card">
+            <span class="number">03 / MODEL</span>
+            <h3>What could explain it?</h3>
+            <p>Construct a physical or mathematical model.</p>
+        </div>
+
+        <div class="question-card">
+            <span class="number">04 / PREDICT</span>
+            <h3>Can we predict something?</h3>
+            <p>Use the model to make predictions that can be tested.</p>
+        </div>
+
+    </div>
+
+    <div class="cycle">
+        <span>OBSERVE</span><i>→</i>
+        <span>PATTERN</span><i>→</i>
+        <span>MODEL</span><i>→</i>
+        <span>PREDICT</span><i>→</i>
+        <span>TEST</span><i>→</i>
+        <span>UPDATE</span>
+    </div>
+
+</section>
+
+<!-- MODULES -->
+
+<section id="modules">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-number">02 / TEACHING ARCHIVE</div>
+            <h2>The Module Vault.</h2>
+        </div>
+        <p>
+            A chronological record of instructional modules,
+            their conceptual architecture and classroom activities.
+        </p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="module1">MODULE 01</button>
+        <button class="tab" data-tab="module2">MODULE 02</button>
+        <button class="tab" data-tab="module3">MODULE 03</button>
+        <button class="tab" data-tab="module4">SIGNAL MISSION</button>
+    </div>
+
+    <div class="module-panel active" id="module1">
+        <div class="small">MODULE 01 / 80 MINUTES</div>
+        <h3>The Language of the Universe</h3>
+        <div class="module-meta">
+            <span>INFORMATION THEORY</span>
+            <span>COSMOLOGY</span>
+            <span>FUNDAMENTAL PHYSICS</span>
+        </div>
+        <p>
+            How does nature communicate information? Beginning
+            with human languages and symbolic systems, students
+            explore how patterns in nature become mathematical
+            descriptions of physical reality.
+        </p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <time>00–10</time>
+                <div><strong>Human communication</strong><br>Speaking, writing, gestures and signals.</div>
+            </div>
+            <div class="timeline-item">
+                <time>10–20</time>
+                <div><strong>Information theory</strong><br>Symbols, encoding, decoding and shared codes.</div>
+            </div>
+            <div class="timeline-item">
+                <time>20–35</time>
+                <div><strong>Physical laws and cosmology</strong><br>Big Bang, cosmic time and expansion.</div>
+            </div>
+            <div class="timeline-item">
+                <time>35–50</time>
+                <div><strong>Thermodynamics</strong><br>Ice, water, steam and plasma.</div>
+            </div>
+            <div class="timeline-item">
+                <time>50–62</time>
+                <div><strong>Newton to Einstein</strong><br>Gravity, motion and spacetime.</div>
+            </div>
+            <div class="timeline-item">
+                <time>62–72</time>
+                <div><strong>Build Your Own Language</strong><br>Constructing symbols and decoding messages.</div>
+            </div>
+            <div class="timeline-item">
+                <time>72–80</time>
+                <div><strong>Reflection</strong><br>Scientific synthesis and exit ticket.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-panel" id="module2">
+        <div class="small">MODULE 02 / COSMIC EVOLUTION</div>
+        <h3>Particles to Stars & Elements</h3>
+        <div class="module-meta">
+            <span>ASTROPHYSICS</span>
+            <span>NUCLEOSYNTHESIS</span>
+            <span>CMB</span>
+        </div>
+        <p>
+            Starting at the recombination epoch, approximately
+            380,000 years after the Big Bang, students investigate
+            how radiation escaped the early plasma, how gravity
+            assembled cosmic structures and how stars manufactured
+            many of the elements found in the Universe.
+        </p>
+        <div class="equation">
+            GAS → DENSITY FLUCTUATIONS → GRAVITATIONAL COLLAPSE
+            → FIRST STARS → GALAXIES
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <time>01</time>
+                <div><strong>Recombination</strong><br>Neutral atoms form and photons decouple.</div>
+            </div>
+            <div class="timeline-item">
+                <time>02</time>
+                <div><strong>Cosmic structure</strong><br>Density perturbations and gravitational growth.</div>
+            </div>
+            <div class="timeline-item">
+                <time>03</time>
+                <div><strong>Stellar evolution</strong><br>Fusion and the lifecycle of stars.</div>
+            </div>
+            <div class="timeline-item">
+                <time>04</time>
+                <div><strong>Element formation</strong><br>Big Bang nucleosynthesis, stellar nucleosynthesis and neutron capture.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-panel" id="module3">
+        <div class="small">MODULE 03 / OPERATION GENESIS</div>
+        <h3>Extreme Habitats & Space Architecture</h3>
+        <div class="module-meta">
+            <span>ENGINEERING</span>
+            <span>ASTROBIOLOGY</span>
+            <span>PLANETARY SCIENCE</span>
+        </div>
+        <p>
+            Operation: Home Beyond Earth. Student teams become
+            habitat engineers tasked with designing settlements
+            capable of surviving extreme environmental conditions.
+        </p>
+        <div class="equation">
+            ENVIRONMENTAL THREAT → ENGINEERING RESPONSE
+            → RESOURCE ALLOCATION → SURVIVAL TEST
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <time>01</time>
+                <div><strong>Earth crisis analogs</strong><br>Antarctica, deep ocean, deserts and volcanic regions.</div>
+            </div>
+            <div class="timeline-item">
+                <time>02</time>
+                <div><strong>Structural engineering</strong><br>Trusses, compression, tension and load paths.</div>
+            </div>
+            <div class="timeline-item">
+                <time>03</time>
+                <div><strong>Off-world selection</strong><br>Moon, Mars, Europa, Titan and other environments.</div>
+            </div>
+            <div class="timeline-item">
+                <time>04</time>
+                <div><strong>Tribunal of Survival</strong><br>Twenty-token allocation and habitat defence.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-panel" id="module4">
+        <div class="small">INTERACTIVE CLASSROOM EXPERIMENT</div>
+        <h3>Cosmic Signal Mission</h3>
+        <div class="module-meta">
+            <span>INFORMATION DECODING</span>
+            <span>FOUR OBSERVATORIES</span>
+            <span>TELEMETRY</span>
+        </div>
+        <p>
+            Four teams operate specialized observatories.
+            They receive signals, decode information, solve
+            scientific challenges and transmit their findings
+            through a closed-loop cup-and-string communication system.
+        </p>
+        <div class="card-grid">
+            <div class="science-card">
+                <span class="tag">STATION 01</span>
+                <h3>Radio Observatory</h3>
+                <p>Pulse counting, alphabet decoding and vacuum signal identification.</p>
+            </div>
+            <div class="science-card">
+                <span class="tag">STATION 02</span>
+                <h3>Light Observatory</h3>
+                <p>Optics riddles, spectral knowledge and coded transmission.</p>
+            </div>
+            <div class="science-card">
+                <span class="tag">STATION 03</span>
+                <h3>High-Energy Observatory</h3>
+                <p>Electromagnetic spectrum and detector identification.</p>
+            </div>
+            <div class="science-card">
+                <span class="tag">STATION 04</span>
+                <h3>Particle Observatory</h3>
+                <p>Particle recognition, mass-bearing signals and telemetry.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- PHYSICS LAB -->
+
+<section id="laboratory">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-number">03 / EXPERIMENTAL PHYSICS</div>
+            <h2>The Physics Laboratory.</h2>
+        </div>
+        <p>
+            The physical principles behind the classroom
+            demonstrations, engineering challenges and scientific models.
+        </p>
+    </div>
+
+    <div class="card-grid">
+
+        <div class="science-card">
+            <span class="tag">MECHANICS / 001</span>
+            <h3>Compression & Tension</h3>
+            <p>Internal forces acting within structural members under external loading.</p>
+            <div class="equation">σ = F / A</div>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">STRUCTURES / 002</span>
+            <h3>Triangulation</h3>
+            <p>Why triangular trusses provide geometric rigidity and distribute structural loads.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">ENGINEERING / 003</span>
+            <h3>Load Paths</h3>
+            <p>Following applied forces through structural members into foundations.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">THERMODYNAMICS / 004</span>
+            <h3>Phase Transitions</h3>
+            <p>Energy transfer, molecular motion and changes in the physical state of matter.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">PLASMA PHYSICS / 005</span>
+            <h3>Ionized Matter</h3>
+            <p>Free electrons, positive ions, collective electromagnetic behaviour and plasma dynamics.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">ASTROPHYSICS / 006</span>
+            <h3>Nucleosynthesis</h3>
+            <p>How nuclear reactions inside stars and extreme astrophysical environments produce elements.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">WAVE PHYSICS / 007</span>
+            <h3>Electromagnetic Waves</h3>
+            <p>How electromagnetic radiation propagates through vacuum without a mechanical medium.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">DETECTION / 008</span>
+            <h3>Cosmic Messengers</h3>
+            <p>Radio telescopes, optical observatories, high-energy detectors and particle instrumentation.</p>
+        </div>
+
+        <div class="science-card">
+            <span class="tag">INFORMATION / 009</span>
+            <h3>Signal Decoding</h3>
+            <p>Pattern recognition, information transmission and scientific inference from raw signals.</p>
+        </div>
+
+    </div>
+
+    <div style="margin-top:75px">
+        <div class="small">ELEMENT ORIGIN / COSMIC CHEMISTRY</div>
+        <h3 style="font-weight:400;font-size:25px">Where do the elements come from?</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ELEMENT</th>
+                        <th>PRIMARY ORIGIN</th>
+                        <th>PHYSICAL MECHANISM</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hydrogen</td>
+                        <td>Early Universe</td>
+                        <td>Big Bang nucleosynthesis</td>
+                    </tr>
+                    <tr>
+                        <td>Helium</td>
+                        <td>Early Universe / Stars</td>
+                        <td>Primordial nucleosynthesis and stellar fusion</td>
+                    </tr>
+                    <tr>
+                        <td>Carbon</td>
+                        <td>Stars</td>
+                        <td>Triple-alpha process</td>
+                    </tr>
+                    <tr>
+                        <td>Oxygen</td>
+                        <td>Massive stars</td>
+                        <td>Helium and advanced stellar burning stages</td>
+                    </tr>
+                    <tr>
+                        <td>Iron-group elements</td>
+                        <td>Massive stars / Supernovae</td>
+                        <td>Advanced burning and explosive nucleosynthesis</td>
+                    </tr>
+                    <tr>
+                        <td>Gold</td>
+                        <td>Extreme astrophysical events</td>
+                        <td>Rapid neutron capture (r-process)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top:65px">
+        <div class="small">SCIENTIFIC CERTAINTY / COSMOLOGY</div>
+        <h3 style="font-size:25px;font-weight:400">What do we know?</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STATUS</th>
+                        <th>SCIENTIFIC STATEMENT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="blue">ESTABLISHED</td>
+                        <td>The Universe has been expanding and cooling for approximately 13.8 billion years.</td>
+                    </tr>
+                    <tr>
+                        <td class="blue">ESTABLISHED</td>
+                        <td>The CMB originated when photons decoupled from matter approximately 380,000 years after the Big Bang.</td>
+                    </tr>
+                    <tr>
+                        <td class="blue">ESTABLISHED</td>
+                        <td>Big Bang nucleosynthesis produced primordial light nuclei.</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#d9b779">INFERENCE</td>
+                        <td>Extrapolating classical cosmological models backward suggests an extremely hot and dense early state.</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#d9b779">OPEN QUESTION</td>
+                        <td>The physical description of the earliest Planck-era conditions requires quantum gravity.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- SURVIVAL -->
+
+<section id="survival">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-number">04 / OPERATION GENESIS</div>
+            <h2>Survival Architecture.</h2>
+        </div>
+        <p>
+            From terrestrial environmental hazards to extraterrestrial
+            settlements. Engineering under resource constraints.
+        </p>
+    </div>
+
+    <div class="small">THE SEVEN PILLARS OF SURVIVAL</div>
+
+    <div class="survival-layout">
+
+        <div>
+            <div class="pillar-grid">
+                <div class="pillar"><strong>01 / POWER</strong><span>Energy generation and storage</span></div>
+                <div class="pillar"><strong>02 / FOOD</strong><span>Production and preservation</span></div>
+                <div class="pillar"><strong>03 / WATER</strong><span>Extraction and purification</span></div>
+                <div class="pillar"><strong>04 / AIR</strong><span>Oxygen supply and atmosphere control</span></div>
+                <div class="pillar"><strong>05 / WASTE</strong><span>Recycling and resource recovery</span></div>
+                <div class="pillar"><strong>06 / COMMS</strong><span>Communication and telemetry</span></div>
+                <div class="pillar"><strong>07 / WELLBEING</strong><span>Crew health and psychology</span></div>
+            </div>
+        </div>
+
+        <div class="budget">
+            <div class="small">SIMULATED MISSION ALLOCATION</div>
+            <h3 style="font-weight:400">20-token constraint</h3>
+            <p class="muted">Allocate resources across the seven systems. The original classroom challenge uses a total budget of 20 tokens.</p>
+            <div class="budget-top">
+                <span>ALLOCATED</span>
+                <strong id="allocated">0 / 20</strong>
+            </div>
+
+            <div id="budgetControls"></div>
+            <div class="budget-warning" id="budgetMessage">Allocate your resources to begin the mission.</div>
+        </div>
+
+    </div>
+
+    <div style="margin-top:80px">
+        <div class="small">TERRESTRIAL CRISIS ANALOGS</div>
+        <h3 style="font-size:25px;font-weight:400">Eight environments. Eight engineering challenges.</h3>
+
+        <div class="environment-grid" id="earthEnvironments"></div>
+    </div>
+
+    <div style="margin-top:80px">
+        <div class="small">EXTRATERRESTRIAL ENVIRONMENTS</div>
+        <h3 style="font-size:25px;font-weight:400">Where should humanity build?</h3>
+
+        <div class="environment-grid" id="spaceEnvironments"></div>
+    </div>
+
+</section>
+
+<!-- VISUAL ARCHIVE -->
+
+<section id="archive">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-number">05 / SOURCE MEDIA</div>
+            <h2>The Visual Archive.</h2>
+        </div>
+        <p>
+            A catalogue of the visual material supporting the
+            teaching modules, physical demonstrations and
+            Genesis mission narrative.
+        </p>
+    </div>
+
+    <div class="small">37 SOURCE RECORDS / 06 CATEGORIES</div>
+
+    <div class="tabs" style="margin-top:25px">
+        <button class="tab active" data-filter="all">ALL</button>
+        <button class="tab" data-filter="structure">STRUCTURES</button>
+        <button class="tab" data-filter="earth">EARTH</button>
+        <button class="tab" data-filter="planet">PLANETS</button>
+        <button class="tab" data-filter="hud">MISSION HUD</button>
+    </div>
+
+    <div class="archive-grid" id="archiveGrid"></div>
+
+</section>
+
+<!-- RESEARCH FRONTIERS -->
+
+<section id="research">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-number">06 / BEYOND THE CLASSROOM</div>
+            <h2>Research Frontiers.</h2>
+        </div>
+        <p>
+            Questions that extend beyond the teaching modules
+            and connect classroom exploration to contemporary research.
+        </p>
+    </div>
+
+    <div class="frontier">
+        <div class="number">01</div>
+        <div>
+            <h3>Quantum Gravity & Unification</h3>
+            <p>
+                How can the geometric description of gravity in
+                General Relativity be reconciled with quantum
+                mechanics and quantum field theory?
+            </p>
+            <span class="small">THEORETICAL PHYSICS</span>
+        </div>
+    </div>
+
+    <div class="frontier">
+        <div class="number">02</div>
+        <div>
+            <h3>The Earliest Universe</h3>
+            <p>
+                What physical description applies to the Universe
+                during the Planck epoch? What can quantum gravity
+                tell us about the limits of classical cosmology?
+            </p>
+            <span class="small">EARLY UNIVERSE COSMOLOGY</span>
+        </div>
+    </div>
+
+    <div class="frontier">
+        <div class="number">03</div>
+        <div>
+            <h3>Exoplanetary Astrobiology</h3>
+            <p>
+                Could life exist in environments with non-water
+                solvents? What atmospheric signatures could reveal
+                biological activity on distant worlds?
+            </p>
+            <span class="small">ASTROBIOLOGY / PLANETARY SCIENCE</span>
+        </div>
+    </div>
+
+    <div class="frontier">
+        <div class="number">04</div>
+        <div>
+            <h3>Closed-Loop Ecology</h3>
+            <p>
+                How can artificial biospheres maintain long-term
+                stability? What ecological feedback mechanisms
+                determine the resilience of isolated habitats?
+            </p>
+            <span class="small">SYSTEMS ECOLOGY / SPACE ENGINEERING</span>
+        </div>
+    </div>
+
+    <div class="pullquote">
+        Science does not end with an answer.
+        <span>Every model creates another question.</span>
+    </div>
+
+</section>
+
+<footer>
+    <div>
+        <strong>DRAVYA × NAXXATRA</strong><br>
+        RESEARCH / TEACHING / EXPLORATION
+    </div>
+    <div>
+        NAXXATRA FIELD ARCHIVE<br>
+        <span id="year"></span> / FIELD 001
+    </div>
+    <div>
+        <a href="#top">BACK TO THE FIELD ↑</a>
+    </div>
+</footer>
+
+<!-- IMAGE MODAL -->
+
+<div class="modal" id="imageModal">
+    <div class="modal-content">
+        <button class="close" id="closeModal">×</button>
+        <div class="small" id="modalIndex"></div>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+        <img id="modalImage" alt="Archive visual" hidden>
+    </div>
+</div>
+
+<script>
+
+/* MODULE TABS */
+
+document.querySelectorAll('[data-tab]').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+
+        button.classList.add('active');
+        document.getElementById(button.dataset.tab).classList.add('active');
+    });
+});
+
+/* ENVIRONMENT DATABASE */
+
+const earth = [
+    ["Nuclear Winter","Stratospheric soot, reduced sunlight, fallout and cold."],
+    ["Antarctica","Extreme cold, seasonal darkness and low atmospheric moisture."],
+    ["Hyper-Arid Desert","Thermal cycling, abrasive dust and water scarcity."],
+    ["Deep Ocean","Extreme hydrostatic pressure, darkness and corrosion."],
+    ["Earthquake Fault","Ground acceleration, shear stress and structural failure."],
+    ["Tsunami Coast","Hydrodynamic impact, debris and saltwater intrusion."],
+    ["Volcanic Region","Ash loading, abrasive particles and sulfur dioxide."],
+    ["Toxic Industrial Zone","Persistent heavy-metal contamination and chemical exposure."]
+];
+
+const space = [
+    ["Moon","Near-vacuum, low gravity, regolith and thermal extremes."],
+    ["Mars","Thin atmosphere, dust storms, perchlorates and radiation."],
+    ["Martian Lava Tubes","Subsurface shielding and potentially more stable temperatures."],
+    ["Europa","Subsurface ocean and intense radiation from Jupiter."],
+    ["Titan","Dense atmosphere, hydrocarbon lakes and extreme cold."],
+    ["Enceladus","Cryovolcanic plumes, ice and very low gravity."],
+    ["Kepler-186f","Potential habitable-zone exoplanet; environment unconfirmed."],
+    ["O'Neill Cylinder","Artificial gravity, life-support and ecological stability."]
+];
+
+function renderEnvironments(data, id) {
+    document.getElementById(id).innerHTML = data.map((item, i) => `
+        <div class="environment">
+            <div class="index">${String(i+1).padStart(2,'0')} / FIELD</div>
+            <h4>${item[0]}</h4>
+            <p>${item[1]}</p>
+        </div>
+    `).join('');
+}
+
+renderEnvironments(earth, 'earthEnvironments');
+renderEnvironments(space, 'spaceEnvironments');
+
+/* TOKEN ALLOCATION */
+
+const pillars = [
+    "POWER","FOOD","WATER","AIR","WASTE","COMMS","WELLBEING"
+];
+
+const allocations = Object.fromEntries(pillars.map(p => [p,0]));
+
+const controls = document.getElementById('budgetControls');
+
+pillars.forEach(name => {
+    const row = document.createElement('div');
+    row.className = 'budget-row';
+
+    row.innerHTML = `
+        <label>${name}</label>
+        <input type="range" min="0" max="20" value="0" data-pillar="${name}">
+        <output>0</output>
+    `;
+
+    controls.appendChild(row);
+});
+
+function updateBudget(changed) {
+    const total = Object.values(allocations).reduce((a,b) => a+b, 0);
+
+    if (total > 20) {
+        allocations[changed] -= 1;
+    }
+
+    document.querySelectorAll('[data-pillar]').forEach(input => {
+        input.value = allocations[input.dataset.pillar];
+        input.nextElementSibling.textContent = input.value;
+    });
+
+    const current = Object.values(allocations).reduce((a,b) => a+b, 0);
+
+    document.getElementById('allocated').textContent = current + ' / 20';
+
+    const message = document.getElementById('budgetMessage');
+
+    if (current === 20) {
+        message.textContent = "BUDGET COMPLETE. Evaluate your system vulnerabilities.";
+        message.style.color = "#75cfa9";
+    } else if (current > 20) {
+        message.textContent = "BUDGET EXCEEDED.";
+    } else {
+        message.textContent = (20-current) + " TOKENS REMAINING.";
+        message.style.color = "#d5aa76";
+    }
+}
+
+document.querySelectorAll('[data-pillar]').forEach(input => {
+    input.addEventListener('input', () => {
+        const name = input.dataset.pillar;
+        allocations[name] = Number(input.value);
+
+        updateBudget(name);
+    });
+});
+
+/* VISUAL ARCHIVE */
+
+const archive = [
+    ["The Aftermath","Structural failure and crushed wood fibres","structure"],
+    ["Triangulation","Truss forces and geodesic domes","structure"],
+    ["Compression","Inward forces and pressure hulls","structure"],
+    ["Tension","Outward forces and material deformation","structure"],
+    ["Load Path","Force transmission into foundations","structure"],
+    ["Redundancy","Alternative structural load paths","structure"],
+    ["Survival Matrix","Environmental hazards and force profiles","structure"],
+    ["Off-World Transition","Earth to extraterrestrial engineering","planet"],
+
+    ["Nuclear Winter Zone","Soot, cold and radioactive contamination","earth"],
+    ["Antarctica","Permanent winter and extreme dryness","earth"],
+    ["Hyper-Arid Desert","Thermal swings and silica dust","earth"],
+    ["Deep Ocean","Pressure hull and hydrostatic loading","earth"],
+    ["Earthquake Fault","Base isolation and seismic response","earth"],
+    ["Tsunami Coast","Coastal impact and hydrodynamic loading","earth"],
+    ["Volcanic Region","Ash fallout and corrosive gases","earth"],
+    ["Toxic Industrial Zone","Environmental contamination","earth"],
+
+    ["Operation Home Beyond Earth","Launch and deployment","planet"],
+    ["The Moon","Lunar habitat architecture","planet"],
+    ["Mars","Dust storms and surface habitat","planet"],
+    ["Europa","Ice shell and subsurface ocean","planet"],
+    ["Titan","Methane lakes and dense atmosphere","planet"],
+    ["Enceladus","Ice geyser and plume sampling","planet"],
+    ["Kepler-186f","Exoplanet exploration","planet"],
+    ["O'Neill Cylinder","Rotating artificial habitat","planet"],
+    ["Martian Lava Tube","Subsurface habitat and shielding","planet"],
+
+    ["Incoming Transmission","Mission Control communication","hud"],
+    ["Earth Shift","Environmental change and extremophiles","hud"],
+    ["Project Genesis","Habitat assembly schematic","hud"],
+    ["Deployment Test","Deep ocean and Antarctic testing","hud"],
+    ["System Override","Critical mission alert","hud"],
+    ["Target Selection","Exoplanet and habitable zone","hud"],
+    ["New World Selection","Planetary target selector","hud"],
+    ["Threat Matrix","Radiation and environmental threats","hud"],
+    ["Seven Pillars","Survival allocation system","hud"],
+    ["Tribunal of Survival","Habitat vulnerability assessment","hud"],
+    ["Incoming Signal","Oscilloscope and telemetry","hud"],
+    ["Reconstruction","Ecological regeneration","hud"]
+];
+
+const archiveGrid = document.getElementById('archiveGrid');
+
+function renderArchive(filter='all') {
+    archiveGrid.innerHTML = '';
+
+    archive.forEach((item,i) => {
+        if (filter !== 'all' && item[2] !== filter) return;
+
+        const card = document.createElement('div');
+        card.className = 'archive-item';
+
+        card.innerHTML = `
+            <div class="index">SOURCE_IMAGE_${String(i+1).padStart(2,'0')}</div>
+            <h4>${item[0]}</h4>
+            <p>${item[1]}</p>
+        `;
+
+        card.addEventListener('click', () => openArchive(i));
+
+        archiveGrid.appendChild(card);
+    });
+}
+
+renderArchive();
+
+document.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+        renderArchive(button.dataset.filter);
+    });
+});
+
+/* ARCHIVE MODAL */
+
+const modal = document.getElementById('imageModal');
+const modalImage = document.getElementById('modalImage');
+
+function openArchive(i) {
+    const item = archive[i];
+
+    document.getElementById('modalIndex').textContent =
+        'SOURCE_IMAGE_' + String(i+1).padStart(2,'0');
+
+    document.getElementById('modalTitle').textContent = item[0];
+    document.getElementById('modalDescription').textContent = item[1];
+
+    // Expected image location:
+    // assets/naxxatra/source_image_01.jpg
+
+    const imagePath = `assets/naxxatra/source_image_${String(i+1).padStart(2,'0')}.jpg`;
+
+    modalImage.hidden = true;
+    modalImage.onload = () => modalImage.hidden = false;
+    modalImage.onerror = () => modalImage.hidden = true;
+    modalImage.src = imagePath;
+
+    modal.classList.add('open');
+}
+
+document.getElementById('closeModal').addEventListener('click', () => {
+    modal.classList.remove('open');
+});
+
+modal.addEventListener('click', e => {
+    if (e.target === modal) modal.classList.remove('open');
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') modal.classList.remove('open');
+});
+
+/* ACTIVE NAVIGATION */
+
+const sections = document.querySelectorAll('section');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.classList.toggle(
+                    'active',
+                    link.getAttribute('href') === '#' + entry.target.id
+                );
+            });
+        }
+    });
+}, {rootMargin: '-25% 0px -65% 0px'});
+
+sections.forEach(section => observer.observe(section));
+
+/* FOOTER */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
