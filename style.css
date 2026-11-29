@@ -1,701 +1,42 @@
-/* ==========================================================
-   DRAVYA — INDEX
-   SINGLE SCREEN / NO SCROLL
-   ========================================================== */
-
-
-/* 01 — FONTS
-   ========================================================== */
-
-@font-face {
-    font-family: "DRAVYA-INDEX";
-    src: url("assets/fonts/ATSBengaluru-SquareBold.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-
-@font-face {
-    font-family: "DRAVYA-DARK";
-    src: url("assets/fonts/OldNewspaperTypes.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-:root {
-    --dravya-font: "DRAVYA-DARK", sans-serif;
-    --dravya-white: #ffffff;
-}
-
-/* ENTER THE DRAVYA FIELD — DEDICATED FONT */
-
-@font-face {
-    font-family: "DRAVYA-ENTRY";
-    src: url("assets/fonts/four_pixel_caps_outline.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-.enter-field {
-    font-family: "DRAVYA-ENTRY", sans-serif !important;
-    font-size: 24px;
-    letter-spacing: 0.12em;
-    font-weight: normal;
-}
-
-
-/* 02 — RESET
-   ========================================================== */
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-/* DEFAULT: NORMAL WEBSITE SCROLLING */
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-
-body {
-    font-family: var(--dravya-font);
-    background: #000;
-    color: var(--dravya-white);
-}
-
-/* INDEX PAGE: INTENTIONALLY SINGLE SCREEN */
-
-body:has(.dravyafield) {
-    height: 100%;
-    overflow: hidden;
-}
-
-
-/* 03 — BACKGROUND VIDEO
-   ========================================================== */
-
-.background-video {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
-}
-
-
-/* 04 — BACKGROUND OVERLAY
-   ========================================================== */
-
-.background-overlay {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    z-index: 1;
-    pointer-events: none;
-}
-
-
-/* 05 — MAIN INDEX CONTAINER
-   ========================================================== */
-
-.dravyafield {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    overflow: hidden;
-}
-
-
-/* 06 — CONTENT
-   ========================================================== */
-
-.content {
-    width: 100%;
-    max-width: 1050px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    transform: translateY(-1vh);
-}
-
-
-/* 07 — DRAVYA TITLE
-   ========================================================== */
-
-.title {
-    width: 100%;
-    margin: 0;
-    color: #ffffff;
-    font-family: var(--dravya-font);
-    font-size: clamp(6rem, 15vw, 13rem);
-    font-weight: normal;
-    line-height: 1.05;
-    letter-spacing: 0.02em;
-    padding-top: 0.10em;
-}
-
-.index-dravya-title {
-    display: block;
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-    font-family: "DRAVYA-INDEX", sans-serif !important;
-}
-
-
-/* 08 — TAGLINE
-   ========================================================== */
-
-.tagline {
-    width: 100%;
-    margin-top: clamp(12px, 1.8vh, 22px);
-    margin-bottom: clamp(16px, 2.4vh, 30px);
-    color: #ffffff;
-    font-family: "DRAVYA-TAGLINE", sans-serif !important;
-    font-size: clamp(1rem, 1.8vw, 1.65rem);
-    font-weight: normal;
-    line-height: 1.3;
-    letter-spacing: 0.12em;
-    opacity: 0.9;
-}
-
-
-/* 09 — DESCRIPTION
-   ========================================================== */
-
-.description {
-    width: 100%;
-    max-width: 850px;
-    margin: 0 auto clamp(18px, 2.5vh, 30px);
-    color: #ffffff;
-    font-size: clamp(1rem, 1.65vw, 1.5rem);
-    line-height: 1.55;
-    letter-spacing: 0.025em;
-    opacity: 0.82;
-}
-
 
 /* ==========================================================
-   DRAVYA — INTERACTIVE TITLE
-   Keeps the original Kannada heading typography unchanged.
-   ========================================================== */
-
-.title-link {
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    line-height: inherit;
-    text-decoration: none;
-    text-shadow: 0 0 10px rgba(190, 215, 255, 0.16);
-    transition:
-        text-shadow 0.4s ease,
-        filter 0.4s ease;
-}
-
-.title-link:hover {
-    color: inherit;
-    text-shadow:
-        0 0 8px rgba(255, 255, 255, 0.55),
-        0 0 22px rgba(180, 210, 255, 0.35),
-        0 0 42px rgba(130, 180, 255, 0.18);
-    filter: brightness(1.12);
-}
-
-.title-link:focus-visible,
-.description-link:focus-visible {
-    outline: 1px solid rgba(255, 255, 255, 0.75);
-    outline-offset: 5px;
-}
-
-/* The opening DRAVYA in the description */
-
-.description-link {
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    text-decoration: none;
-    text-shadow: 0 0 8px rgba(190, 215, 255, 0.12);
-    transition:
-        text-shadow 0.3s ease,
-        filter 0.3s ease;
-}
-
-.description-link:hover {
-    color: inherit;
-    text-shadow:
-        0 0 7px rgba(255, 255, 255, 0.55),
-        0 0 18px rgba(160, 195, 255, 0.35);
-    filter: brightness(1.12);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .title-link,
-    .description-link {
-        transition: none;
-    }
-}
-
-
-/* 10 — CREATIVE LINKS
-   ========================================================== */
-
-.creative-links {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: clamp(20px, 4vw, 55px);
-    margin-bottom: clamp(16px, 2.2vh, 26px);
-}
-
-.creative-links a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: clamp(0.9rem, 1.2vw, 1.2rem);
-    letter-spacing: 0.55em;
-    white-space: nowrap;
-    opacity: 0.9;
-    transition: opacity 0.3s ease;
-}
-
-.creative-links a:hover {
-    opacity: 0.5;
-}
-
-
-/* 11 — SOCIAL LINKS
-   ========================================================== */
-
-.social-links {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: clamp(20px, 3vw, 40px);
-}
-
-.social-links a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: clamp(0.7rem, 0.85vw, 0.9rem);
-    letter-spacing: 0.16em;
-    white-space: nowrap;
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
-}
-
-.social-links a:hover {
-    opacity: 1;
-}
-
-
-/* 12 — ENTER THE DRAVYA FIELD
-   ========================================================== */
-
-.field-entry {
-    width: 100%;
-    margin-top: clamp(20px, 3vh, 35px);
-    text-align: center;
-}
-
-.enter-field {
-    display: inline-block;
-    max-width: 100%;
-    padding: 17px 38px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    color: #ffffff;
-    text-decoration: none;
-    font-size: clamp(1.1rem, 2vw, 1.7rem);
-    letter-spacing: 0.20em;
-    background: rgba(0, 0, 0, 0.18);
-    transition: all 0.3s ease;
-}
-
-.enter-field:hover {
-    background: rgba(20, 80, 150, 0.22);
-    border-color: rgba(150, 210, 255, 0.75);
-    box-shadow: 0 0 30px rgba(80, 160, 255, 0.18);
-    transform: translateY(-3px);
-}
-
-.enter-field:active {
-    transform: translateY(0);
-}
-
-
-/* ==========================================================
-   13 — LAPTOPS / SHORT DESKTOP SCREENS
-   ========================================================== */
-
-@media (max-height: 800px) and (min-width: 701px) {
-    .content {
-        transform: translateY(-0.5vh);
-    }
-
-    .title {
-        font-size: clamp(5rem, 12vw, 10rem);
-        line-height: 1;
-    }
-
-    .tagline {
-        margin-top: 10px;
-        margin-bottom: 15px;
-    }
-
-    .description {
-        margin-bottom: 16px;
-        line-height: 1.4;
-    }
-
-    .creative-links {
-        margin-bottom: 14px;
-    }
-
-    .field-entry {
-        margin-top: 18px;
-    }
-
-    .enter-field {
-        padding: 13px 30px;
-    }
-}
-
-
-/* ==========================================================
-   14 — MOBILE
-   ========================================================== */
-
-@media (max-width: 700px) {
-    html,
-    body {
-        width: 100%;
-        min-height: 100%;
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
-    }
-
-    /* Keep only the main index locked */
-
-    body:has(.dravyafield) {
-        height: 100%;
-        overflow: hidden;
-    }
-
-    .dravyafield {
-        width: 100%;
-        height: 100vh;
-        height: 100svh;
-        min-height: 0;
-        padding: 18px 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
-
-    .content {
-        width: 100%;
-        max-width: 500px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        transform: translateY(-1vh);
-    }
-
-    /* TITLE — ORIGINAL FONT AND SIZE RULES PRESERVED */
-
-    .title,
-    .index-dravya-title {
-        width: 100%;
-        margin: 0 auto;
-        font-size: clamp(34px, 10vw, 58px);
-        line-height: 1.2 !important;
-        letter-spacing: 0.025em;
-        text-align: center;
-        padding-top: 0.12em;
-    }
-
-    /* TAGLINE */
-
-    .tagline {
-        width: 100%;
-        margin-top: 17px;
-        margin-bottom: 23px;
-        font-size: clamp(0.78rem, 3vw, 1rem);
-        line-height: 1.35;
-        letter-spacing: 0.08em;
-        text-align: center;
-    }
-
-    /* DESCRIPTION */
-
-    .description {
-        width: 100%;
-        max-width: 390px;
-        margin: 0 auto 22px;
-        font-size: clamp(0.78rem, 2.8vw, 0.95rem);
-        line-height: 1.55;
-        letter-spacing: 0.015em;
-        text-align: center;
-    }
-
-    /* CREATIVE LINKS */
-
-    .creative-links {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px 22px;
-        margin-bottom: 18px;
-    }
-
-    .creative-links a {
-        font-size: 0.78rem;
-        letter-spacing: 0.12em;
-        white-space: nowrap;
-    }
-
-    /* SOCIAL LINKS */
-
-    .social-links {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 14px 22px;
-    }
-
-    .social-links a {
-        font-size: 0.68rem;
-        letter-spacing: 0.12em;
-        white-space: nowrap;
-    }
-
-    /* FIELD ENTRY */
-
-    .field-entry {
-        width: 100%;
-        margin-top: 24px;
-        text-align: center;
-    }
-
-    .enter-field {
-        display: inline-block;
-        max-width: 100%;
-        padding: 14px 23px;
-        font-size: clamp(0.85rem, 3.5vw, 1.15rem);
-        letter-spacing: 0.12em;
-        white-space: normal;
-        line-height: 1.5;
-    }
-}
-
-
-/* ==========================================================
-   15 — SMALL PHONES
-   ========================================================== */
-
-@media (max-width: 420px) {
-    .dravyafield {
-        padding: 14px 16px;
-    }
-
-    .title,
-    .index-dravya-title {
-        font-size: clamp(30px, 9vw, 40px);
-        line-height: 1.2 !important;
-    }
-
-    .tagline {
-        margin-top: 12px;
-        margin-bottom: 16px;
-        font-size: 0.76rem;
-    }
-
-    .description {
-        max-width: 340px;
-        margin-bottom: 16px;
-        font-size: 0.76rem;
-        line-height: 1.5;
-    }
-
-    .creative-links {
-        gap: 12px 17px;
-        margin-bottom: 14px;
-    }
-
-    .creative-links a {
-        font-size: 0.69rem;
-    }
-
-    .social-links {
-        gap: 12px 17px;
-    }
-
-    .social-links a {
-        font-size: 0.62rem;
-    }
-
-    .field-entry {
-        margin-top: 18px;
-    }
-
-    .enter-field {
-        padding: 11px 18px;
-        font-size: 0.78rem;
-        letter-spacing: 0.10em;
-    }
-}
-
-
-/* ==========================================================
-   16 — VERY SHORT MOBILE SCREENS
-   ========================================================== */
-
-@media (max-height: 700px) and (max-width: 700px) {
-    .dravyafield {
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-
-    .content {
-        transform: none;
-    }
-
-    .title,
-    .index-dravya-title {
-        font-size: clamp(28px, 8vw, 44px);
-        line-height: 1.15 !important;
-    }
-
-    .tagline {
-        margin-top: 9px;
-        margin-bottom: 12px;
-    }
-
-    .description {
-        margin-bottom: 12px;
-        line-height: 1.4;
-    }
-
-    .creative-links {
-        margin-bottom: 10px;
-        gap: 10px 16px;
-    }
-
-    .social-links {
-        gap: 10px 16px;
-    }
-
-    .field-entry {
-        margin-top: 13px;
-    }
-
-    .enter-field {
-        padding: 9px 17px;
-    }
-}
-
-
-/* DRAVYA — ALWAYS-ON BLUE OUTER GLOW */
-
-.index-dravya-title .title-link {
-    color: inherit !important;
-    text-decoration: none;
-
-    text-shadow:
-        0 0 8px rgba(20, 45, 140, 0.85),
-        0 0 18px rgba(20, 45, 140, 0.75),
-        0 0 35px rgba(20, 45, 140, 0.65),
-        0 0 55px rgba(15, 35, 120, 0.5),
-        0 0 80px rgba(10, 25, 100, 0.35);
-
-    animation: dravya-blue-aura 4s ease-in-out infinite alternate;
-}
-
-@keyframes dravya-blue-aura {
-    from {
-        text-shadow:
-            0 0 8px rgba(20, 45, 140, 0.8),
-            0 0 18px rgba(20, 45, 140, 0.7),
-            0 0 35px rgba(20, 45, 140, 0.6),
-            0 0 55px rgba(15, 35, 120, 0.45),
-            0 0 80px rgba(10, 25, 100, 0.3);
-    }
-
-    to {
-        text-shadow:
-            0 0 12px rgba(35, 65, 190, 1),
-            0 0 25px rgba(35, 65, 190, 0.9),
-            0 0 45px rgba(25, 55, 170, 0.8),
-            0 0 70px rgba(20, 45, 150, 0.65),
-            0 0 100px rgba(15, 35, 130, 0.45);
-    }
-}
-
-
-
-/* ==========================================================
-   DRAVYA — QUANTUM FIELD TYPOGRAPHY
-   GOOGLE FONTS EDITION
+   DRAVYA
+   QUANTUM FIELD DISTURBANCE
    ========================================================== */
 
 
 /* ----------------------------------------------------------
-   GROUND STATE
+   01. CENTRAL GROUND STATE
    ---------------------------------------------------------- */
 
 .index-dravya-title {
+
     position: relative;
+
     isolation: isolate;
+
+    display: inline-block;
+
+    z-index: 2;
+
 }
 
 
-/* Original Kannada title */
+/* Kannada — permanent excitation */
 
 .index-dravya-title .title-link {
 
     position: relative;
+
     z-index: 5;
 
     display: inline-block;
 
     color: inherit;
+
     text-decoration: none;
+
+    cursor: pointer;
 
     text-shadow:
         0 0 8px rgba(20, 45, 140, 0.85),
@@ -706,196 +47,554 @@ body:has(.dravyafield) {
 
     animation: dravya-blue-aura 4s ease-in-out infinite alternate;
 
-    transition: text-shadow 0.8s ease;
+    transition:
+        color 0.8s ease,
+        text-shadow 0.8s ease;
+
 }
 
 
 /* ----------------------------------------------------------
-   MULTILINGUAL FIELD LAYERS
+   02. FIELD VISUALIZATION CONTAINER
    ---------------------------------------------------------- */
 
-.index-dravya-title .script-layer {
+.index-dravya-title .field-visual {
 
     position: absolute;
 
     left: 50%;
+
     top: 50%;
 
-    z-index: 2;
+    width: clamp(260px, 42vw, 460px);
 
-    width: max-content;
+    height: clamp(180px, 27vw, 280px);
 
-    white-space: nowrap;
+    transform: translate(-50%, -50%);
 
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-
-    color: #a9c5ff;
-
-    opacity: 0;
+    z-index: 1;
 
     pointer-events: none;
 
-    transform: translate(-50%, -50%) scale(0.96);
+    overflow: visible;
 
-    filter: blur(2px);
+    opacity: 0;
 
-    mix-blend-mode: screen;
+    transition: opacity 1.2s ease;
+
+}
+
+
+/* ----------------------------------------------------------
+   03. QUANTUM FIELD WAVES
+   ---------------------------------------------------------- */
+
+.field-wave {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 80px;
+
+    height: 80px;
+
+    border: 1px solid rgba(70, 115, 210, 0.0);
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%) scale(0.3);
+
+    opacity: 0;
+
+}
+
+
+.wave-one {
+    --wave-delay: 0s;
+}
+
+.wave-two {
+    --wave-delay: 0.55s;
+}
+
+.wave-three {
+    --wave-delay: 1.1s;
+}
+
+.wave-four {
+    --wave-delay: 1.65s;
+}
+
+
+/* Field propagation */
+
+@keyframes dravya-field-wave {
+
+    0% {
+
+        transform: translate(-50%, -50%) scale(0.3);
+
+        opacity: 0;
+
+        border-color: rgba(70, 115, 210, 0.0);
+
+    }
+
+    20% {
+
+        opacity: 0.55;
+
+        border-color: rgba(70, 115, 210, 0.42);
+
+    }
+
+    75% {
+
+        opacity: 0.28;
+
+        border-color: rgba(70, 115, 210, 0.25);
+
+    }
+
+    100% {
+
+        transform: translate(-50%, -50%) scale(3.1);
+
+        opacity: 0;
+
+        border-color: rgba(70, 115, 210, 0);
+
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   04. CENTRAL FIELD CORE
+   ---------------------------------------------------------- */
+
+.field-core {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 110px;
+
+    height: 110px;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(55, 95, 190, 0.12) 0%,
+        rgba(30, 65, 150, 0.06) 35%,
+        transparent 72%
+    );
+
+    opacity: 0;
+
+    filter: blur(12px);
+
+    transition: opacity 1s ease;
+
+}
+
+
+@keyframes dravya-core-pulse {
+
+    0%, 100% {
+
+        transform: translate(-50%, -50%) scale(0.85);
+
+        opacity: 0.45;
+
+    }
+
+    50% {
+
+        transform: translate(-50%, -50%) scale(1.35);
+
+        opacity: 0.9;
+
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   05. PARTICLE EXCITATIONS
+   ---------------------------------------------------------- */
+
+.field-particle {
+
+    position: absolute;
+
+    width: 3px;
+
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #91b6ff;
+
+    box-shadow:
+        0 0 5px rgba(80, 135, 255, 0.8),
+        0 0 12px rgba(50, 100, 230, 0.5);
+
+    opacity: 0;
+
+}
+
+
+.particle-one {
+    left: 18%;
+    top: 35%;
+    --particle-x: -14px;
+    --particle-y: -25px;
+}
+
+.particle-two {
+    left: 78%;
+    top: 25%;
+    --particle-x: 22px;
+    --particle-y: -16px;
+}
+
+.particle-three {
+    left: 30%;
+    top: 75%;
+    --particle-x: -20px;
+    --particle-y: 20px;
+}
+
+.particle-four {
+    left: 85%;
+    top: 65%;
+    --particle-x: 18px;
+    --particle-y: 25px;
+}
+
+.particle-five {
+    left: 12%;
+    top: 55%;
+    --particle-x: -25px;
+    --particle-y: 8px;
+}
+
+.particle-six {
+    left: 65%;
+    top: 85%;
+    --particle-x: 15px;
+    --particle-y: 20px;
+}
+
+.particle-seven {
+    left: 48%;
+    top: 12%;
+    --particle-x: 5px;
+    --particle-y: -20px;
+}
+
+.particle-eight {
+    left: 92%;
+    top: 45%;
+    --particle-x: 25px;
+    --particle-y: 5px;
+}
+
+
+/* Particle motion */
+
+@keyframes dravya-particle-motion {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translate(0, 0) scale(0.4);
+
+    }
+
+    25% {
+
+        opacity: 0.8;
+
+    }
+
+    70% {
+
+        opacity: 0.65;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(var(--particle-x), var(--particle-y))
+            scale(0.1);
+
+    }
+
+}
+
+
+/* ----------------------------------------------------------
+   06. MULTILINGUAL FIELD EXCITATIONS
+   ---------------------------------------------------------- */
+
+.field-script {
+
+    position: absolute;
+
+    width: max-content;
+
+    color: rgba(137, 171, 235, 0.75);
+
+    font-size: clamp(11px, 1.15vw, 15px);
+
+    font-weight: 400;
+
+    letter-spacing: 0.04em;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    filter: blur(3px);
+
+    transform: translateY(8px) scale(0.94);
 
     text-shadow:
-        0 0 8px rgba(35, 75, 170, 0.5),
-        0 0 20px rgba(30, 65, 160, 0.3);
+        0 0 10px rgba(45, 90, 190, 0.4),
+        0 0 22px rgba(30, 70, 160, 0.2);
 
     transition:
         opacity 1.2s ease,
         transform 1.8s ease,
-        filter 1.4s ease;
+        filter 1.2s ease;
 
 }
 
 
-/* ----------------------------------------------------------
-   SCRIPT FONT ASSIGNMENTS
-   ---------------------------------------------------------- */
+/* Google font families */
 
-.script-english {
+.script-en {
     font-family: 'Noto Sans', sans-serif;
 }
 
-.script-sanskrit,
-.script-hindi {
+.script-sa {
     font-family: 'Noto Sans Devanagari', sans-serif;
 }
 
-.script-telugu {
+.script-te {
     font-family: 'Noto Sans Telugu', sans-serif;
 }
 
-.script-tamil {
+.script-ta {
     font-family: 'Noto Sans Tamil', sans-serif;
 }
 
-.script-bengali {
+.script-bn {
     font-family: 'Noto Sans Bengali', sans-serif;
 }
 
-.script-malayalam {
+.script-ml {
     font-family: 'Noto Sans Malayalam', sans-serif;
 }
 
-.script-chinese {
+.script-zh {
     font-family: 'Noto Sans SC', sans-serif;
 }
 
-.script-japanese {
+.script-ja {
     font-family: 'Noto Sans JP', sans-serif;
 }
 
-.script-korean {
+.script-ko {
     font-family: 'Noto Sans KR', sans-serif;
 }
 
-.script-greek {
+.script-el {
     font-family: 'Noto Sans Greek', sans-serif;
 }
 
 
+/* Position of field excitations */
+
+.script-en {
+    left: 8%;
+    top: 8%;
+}
+
+.script-sa {
+    right: 10%;
+    top: 12%;
+}
+
+.script-te {
+    left: 0%;
+    top: 48%;
+}
+
+.script-ta {
+    right: 0%;
+    top: 45%;
+}
+
+.script-bn {
+    left: 15%;
+    bottom: 8%;
+}
+
+.script-ml {
+    right: 13%;
+    bottom: 8%;
+}
+
+.script-zh {
+    left: 38%;
+    top: -2%;
+}
+
+.script-ja {
+    right: 35%;
+    bottom: -2%;
+}
+
+.script-ko {
+    left: 40%;
+    bottom: 5%;
+}
+
+.script-el {
+    right: 40%;
+    top: 5%;
+}
+
+
 /* ----------------------------------------------------------
-   SUPERPOSITION
+   07. FIELD ACTIVATION — HOVER
    ---------------------------------------------------------- */
 
-.index-dravya-title:hover .script-layer,
-.index-dravya-title:focus-within .script-layer {
+.index-dravya-title:hover .field-visual,
+.index-dravya-title:focus-within .field-visual {
 
-    opacity: 0.22;
+    opacity: 1;
+
+}
+
+
+/* Activate propagating waves */
+
+.index-dravya-title:hover .field-wave,
+.index-dravya-title:focus-within .field-wave {
+
+    animation: dravya-field-wave 4s ease-out infinite;
+
+    animation-delay: var(--wave-delay);
+
+}
+
+
+/* Activate central core */
+
+.index-dravya-title:hover .field-core,
+.index-dravya-title:focus-within .field-core {
+
+    opacity: 1;
+
+    animation: dravya-core-pulse 3s ease-in-out infinite;
+
+}
+
+
+/* Activate particles */
+
+.index-dravya-title:hover .field-particle,
+.index-dravya-title:focus-within .field-particle {
+
+    animation: dravya-particle-motion 2.8s ease-in-out infinite;
+
+}
+
+
+/* Individual particle timings */
+
+.particle-one {
+    animation-delay: 0s;
+}
+
+.particle-two {
+    animation-delay: 0.35s;
+}
+
+.particle-three {
+    animation-delay: 0.7s;
+}
+
+.particle-four {
+    animation-delay: 1.05s;
+}
+
+.particle-five {
+    animation-delay: 1.4s;
+}
+
+.particle-six {
+    animation-delay: 1.75s;
+}
+
+.particle-seven {
+    animation-delay: 2.1s;
+}
+
+.particle-eight {
+    animation-delay: 2.45s;
+}
+
+
+/* Activate multilingual excitations */
+
+.index-dravya-title:hover .field-script,
+.index-dravya-title:focus-within .field-script {
+
+    opacity: 0.48;
 
     filter: blur(0);
 
-    transform: translate(-50%, -50%) scale(1);
+    transform: translateY(0) scale(1);
 
-}
-
-
-/* Individual script fluctuations */
-
-.index-dravya-title:hover .script-english {
-    opacity: 0.28;
-    transform: translate(-53%, -54%) scale(1.02);
-}
-
-.index-dravya-title:hover .script-sanskrit {
-    opacity: 0.22;
-    transform: translate(-47%, -53%) scale(0.98);
-}
-
-.index-dravya-title:hover .script-telugu {
-    opacity: 0.26;
-    transform: translate(-52%, -47%) scale(1.01);
-}
-
-.index-dravya-title:hover .script-tamil {
-    opacity: 0.20;
-    transform: translate(-48%, -49%) scale(0.97);
-}
-
-.index-dravya-title:hover .script-hindi {
-    opacity: 0.22;
-    transform: translate(-51%, -56%) scale(1.03);
-}
-
-.index-dravya-title:hover .script-bengali {
-    opacity: 0.23;
-    transform: translate(-49%, -44%) scale(0.99);
-}
-
-.index-dravya-title:hover .script-malayalam {
-    opacity: 0.25;
-    transform: translate(-54%, -50%) scale(1.01);
-}
-
-.index-dravya-title:hover .script-chinese {
-    opacity: 0.25;
-    transform: translate(-46%, -48%) scale(1.04);
-}
-
-.index-dravya-title:hover .script-japanese {
-    opacity: 0.22;
-    transform: translate(-50%, -57%) scale(0.97);
-}
-
-.index-dravya-title:hover .script-korean {
-    opacity: 0.20;
-    transform: translate(-52%, -43%) scale(1.02);
-}
-
-.index-dravya-title:hover .script-greek {
-    opacity: 0.25;
-    transform: translate(-47%, -46%) scale(0.98);
 }
 
 
 /* ----------------------------------------------------------
-   BLUE FIELD INTERFERENCE
+   08. KANNADA FIELD INTERFERENCE
    ---------------------------------------------------------- */
 
 .index-dravya-title:hover .title-link,
 .index-dravya-title:focus-within .title-link {
 
     text-shadow:
-        0 0 12px rgba(35, 65, 190, 1),
-        0 0 25px rgba(35, 65, 190, 0.9),
-        0 0 45px rgba(25, 55, 170, 0.8),
-        0 0 70px rgba(20, 45, 150, 0.65),
-        0 0 100px rgba(15, 35, 130, 0.45);
-
-    animation: none;
+        0 0 10px rgba(35, 65, 190, 0.95),
+        0 0 22px rgba(35, 65, 190, 0.8),
+        0 0 42px rgba(25, 55, 170, 0.7),
+        0 0 70px rgba(20, 45, 150, 0.5);
 
 }
 
 
 /* ----------------------------------------------------------
-   GROUND STATE BLUE AURA
+   09. ALWAYS-ON GROUND STATE GLOW
    ---------------------------------------------------------- */
 
 @keyframes dravya-blue-aura {
@@ -926,8 +625,17 @@ body:has(.dravyafield) {
 
 
 /* ----------------------------------------------------------
-   ACCESSIBILITY
+   10. ACCESSIBILITY
    ---------------------------------------------------------- */
+
+.index-dravya-title .title-link:focus-visible {
+
+    outline: 1px solid rgba(100, 145, 225, 0.7);
+
+    outline-offset: 8px;
+
+}
+
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -935,9 +643,16 @@ body:has(.dravyafield) {
         animation: none;
     }
 
-    .index-dravya-title .script-layer {
+    .index-dravya-title .field-wave,
+    .index-dravya-title .field-particle,
+    .index-dravya-title .field-core {
+        animation: none !important;
+    }
+
+    .index-dravya-title .script-layer,
+    .index-dravya-title .field-visual,
+    .index-dravya-title .field-script {
         transition: none;
     }
 
 }
-
