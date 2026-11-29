@@ -630,57 +630,39 @@ body:has(.dravyafield) {
     }
 }
 
-/* ==========================================
-   DRAVYA — KANNADA
-   SLOW TWINKLING BLUE OUTER GLOW
-   ========================================== */
+
+/* DRAVYA — ALWAYS-ON BLUE OUTER GLOW */
 
 .index-dravya-title .title-link {
-    color: inherit;
+    color: inherit !important;
     text-decoration: none;
 
     text-shadow:
-        0 0 5px rgba(20, 45, 120, 0.65),
-        0 0 14px rgba(20, 45, 120, 0.55),
-        0 0 28px rgba(15, 35, 110, 0.45),
-        0 0 45px rgba(10, 30, 100, 0.30);
+        0 0 8px rgba(20, 45, 140, 0.85),
+        0 0 18px rgba(20, 45, 140, 0.75),
+        0 0 35px rgba(20, 45, 140, 0.65),
+        0 0 55px rgba(15, 35, 120, 0.5),
+        0 0 80px rgba(10, 25, 100, 0.35);
 
-    animation: dravya-blue-twinkle 5s ease-in-out infinite alternate;
-
-    transition: text-shadow 0.8s ease;
+    animation: dravya-blue-aura 4s ease-in-out infinite alternate;
 }
 
-@keyframes dravya-blue-twinkle {
-
-    0%, 100% {
+@keyframes dravya-blue-aura {
+    from {
         text-shadow:
-            0 0 5px rgba(20, 45, 120, 0.45),
-            0 0 14px rgba(20, 45, 120, 0.35),
-            0 0 28px rgba(15, 35, 110, 0.25),
-            0 0 45px rgba(10, 30, 100, 0.18);
+            0 0 8px rgba(20, 45, 140, 0.8),
+            0 0 18px rgba(20, 45, 140, 0.7),
+            0 0 35px rgba(20, 45, 140, 0.6),
+            0 0 55px rgba(15, 35, 120, 0.45),
+            0 0 80px rgba(10, 25, 100, 0.3);
     }
 
-    50% {
+    to {
         text-shadow:
-            0 0 7px rgba(35, 65, 160, 0.85),
-            0 0 18px rgba(35, 65, 160, 0.75),
-            0 0 36px rgba(25, 50, 145, 0.60),
-            0 0 60px rgba(15, 40, 125, 0.42);
-    }
-}
-
-/* HOVER */
-
-.index-dravya-title .title-link:hover {
-    text-shadow:
-        0 0 8px rgba(45, 75, 180, 0.9),
-        0 0 22px rgba(35, 65, 170, 0.8),
-        0 0 45px rgba(25, 50, 150, 0.65),
-        0 0 75px rgba(15, 35, 120, 0.5);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .index-dravya-title .title-link {
-        animation: none;
+            0 0 12px rgba(35, 65, 190, 1),
+            0 0 25px rgba(35, 65, 190, 0.9),
+            0 0 45px rgba(25, 55, 170, 0.8),
+            0 0 70px rgba(20, 45, 150, 0.65),
+            0 0 100px rgba(15, 35, 130, 0.45);
     }
 }
