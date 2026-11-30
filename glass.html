@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0c">
+<title>DRAVYA SUNGLASS — A Window to Our Star</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #090a0c;
+  --panel: #111317;
+  --text: #f2eee5;
+  --muted: #999a9d;
+  --sun: #ff9b48;
+  --line: #292b30;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: rgba(9,10,12,.94);
+  backdrop-filter: blur(15px);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--sun); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--sun); }
+
+.mono {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sun);
+  text-transform: uppercase;
+}
+
+.hero {
+  min-height: 780px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sun {
+  width: min(44vw, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%,
+    #fff4d0 0%, #ffd18b 17%, #ff9a46 44%,
+    #d34d20 70%, #651d15 100%);
+  box-shadow: 0 0 70px #ff8c3540,
+              0 0 180px #ff6c2425;
+  margin-bottom: 55px;
+  position: relative;
+}
+
+.sun:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(120deg, transparent 45%,
+    rgba(0,0,0,.9) 48%, #090a0c 54%);
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 90px);
+  letter-spacing: -5px;
+  line-height: 1;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: var(--sun); }
+
+.hero p {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 24px;
+  border: 1px solid var(--sun);
+  color: var(--sun);
+  margin-top: 30px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--sun);
+  color: #111;
+}
+
+section {
+  padding: 110px 9%;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 18px 0;
+  max-width: 750px;
+}
+
+.description {
+  color: var(--muted);
+  max-width: 650px;
+  margin-top: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 55px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+  min-height: 260px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--sun);
+  transform: translateY(-4px);
+}
+
+.number {
+  color: var(--sun);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+}
+
+.card h3 {
+  font-size: 21px;
+  margin: 30px 0 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.statement {
+  background: #101114;
+  text-align: center;
+}
+
+.statement h2 {
+  font-size: clamp(30px, 5vw, 58px);
+  max-width: 850px;
+  margin: 25px auto;
+  line-height: 1.2;
+}
+
+.statement h2 span { color: var(--sun); }
+
+.timeline {
+  max-width: 850px;
+  margin-top: 55px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.step strong {
+  color: var(--sun);
+  font-family: 'DM Mono', monospace;
+}
+
+.step p {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-top: 45px;
+}
+
+.partner {
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.partner h3 { margin-bottom: 12px; }
+.partner p { color: var(--muted); font-size: 13px; }
+
+.contribute {
+  background: linear-gradient(145deg, #21150f, #0d0e10 70%);
+  text-align: center;
+}
+
+.contribute h2 {
+  font-size: clamp(35px, 6vw, 68px);
+  margin: 20px auto;
+  max-width: 750px;
+  line-height: 1.1;
+}
+
+.contribute p {
+  color: var(--muted);
+  max-width: 600px;
+  margin: auto;
+}
+
+.contribution-list {
+  max-width: 750px;
+  margin: 45px auto;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.contribution-list div {
+  padding: 18px;
+  border: 1px solid #443126;
+  font-size: 14px;
+}
+
+.contribution-list span { color: var(--sun); }
+
+footer {
+  padding: 45px 8%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.safety {
+  background: #17120e;
+  border-left: 3px solid var(--sun);
+  padding: 22px;
+  margin-top: 35px;
+  color: #c7b8a9;
+  font-size: 13px;
+}
+
+@media(max-width:750px) {
+  .nav-links { gap: 12px; font-size: 10px; }
+  .grid, .partners { grid-template-columns: 1fr; }
+  .contribution-list { grid-template-columns: 1fr; }
+  .hero { min-height: 680px; }
+  .sun { width: 65vw; }
+  section { padding: 75px 7%; }
+  .step { grid-template-columns: 55px 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#">DRAVYA<span>.</span></a>
+  <div class="nav-links">
+    <a href="#mission">MISSION</a>
+    <a href="#project">PROJECT</a>
+    <a href="#research">RESEARCH</a>
+    <a href="#participate">JOIN</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="mono">DRAVYA LABORATORIES / PROJECT 001</div>
+  <h1>DRAVYA <span>SUNGLASS</span></h1>
+  <p>A window to our star. An initiative to design, develop and make safe solar observation accessible to everyone.</p>
+  <a class="button" href="#mission">EXPLORE THE MISSION ↓</a>
+</header>
+
+<section id="mission">
+  <div class="mono">01 / THE OBJECTIVE</div>
+  <h2 class="section-heading">The Sun is not just something we see. It is something we study.</h2>
+  <p class="description">
+    DRAVYA SUNGLASS is a science-led product development initiative
+    dedicated to solar observation, eclipse viewing and public
+    engagement with solar science.
+    <br><br>
+    We want to develop thoughtfully designed solar viewing products
+    that combine optical safety, engineering, scientific research
+    and accessible design.
+  </p>
+</section>
+
+<section id="project">
+  <div class="mono">02 / WHAT WE WANT TO BUILD</div>
+  <h2 class="section-heading">Three directions. One star.</h2>
+
+  <div class="grid">
+    <article class="card">
+      <div class="number">001 / ECLIPSE</div>
+      <h3>Solar Eclipse Viewer</h3>
+      <p>Ergonomic, thoughtfully designed eclipse viewing glasses
+      using verified solar-filter technology and applicable safety standards.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">002 / SOLAR</div>
+      <h3>Solar Observation Kits</h3>
+      <p>Educational kits, safe projection methods, observation
+      accessories and activities to introduce people to solar science.</p>
+    </article>
+
+    <article class="card">
+      <div class="number">003 / SPECTRUM</div>
+      <h3>Beyond Visible Light</h3>
+      <p>An exploratory research direction involving UV, infrared,
+      X-ray and gamma-ray observations through dedicated scientific detectors.</p>
+    </article>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="mono">03 / OUR BELIEF</div>
+  <h2>Science should not remain behind laboratory walls. <span>It should reach people's hands.</span></h2>
+  <p class="description" style="margin:auto">
+    We believe that a product can be a starting point for curiosity,
+    experimentation, scientific literacy and discovery.
+  </p>
+</section>
+
+<section id="research">
+  <div class="mono">04 / DEVELOPMENT ROADMAP</div>
+  <h2 class="section-heading">From an idea to a verified instrument.</h2>
+
+  <div class="timeline">
+    <div class="step">
+      <strong>01</strong>
+      <div><h3>Research</h3><p>Study solar observation, existing products, optical filters and ISO 12312-2 requirements.</p></div>
+    </div>
+    <div class="step">
+      <strong>02</strong>
+      <div><h3>Industrial Design</h3><p>Develop frame concepts, ergonomic designs, material choices and CAD models.</p></div>
+    </div>
+    <div class="step">
+      <strong>03</strong>
+      <div><h3>Prototyping</h3><p>Build physical frames and explore integration with qualified, documented solar-filter components.</p></div>
+    </div>
+    <div class="step">
+      <strong>04</strong>
+      <div><h3>Optical Testing</h3><p>Obtain independent verification of the complete product and applicable safety compliance.</p></div>
+    </div>
+    <div class="step">
+      <strong>05</strong>
+      <div><h3>Public Pilot</h3><p>Conduct supervised solar science activities and gather user feedback before production.</p></div>
+    </div>
+  </div>
+
+  <div class="safety">
+    <strong>SAFETY IS NON-NEGOTIABLE.</strong><br><br>
+    This is a research and development proposal, not a product
+    currently approved for solar viewing. No prototype should be
+    used to look directly at the Sun until its complete optical
+    assembly has passed the appropriate independent safety
+    verification. Ordinary sunglasses are never safe for direct
+    solar observation.
+  </div>
+</section>
+
+<section>
+  <div class="mono">05 / COLLABORATION</div>
+  <h2 class="section-heading">An open initiative. Built together.</h2>
+  <p class="description">
+    We invite institutions, research communities, makers,
+    designers and individuals to participate in the development
+    of DRAVYA SUNGLASS.
+  </p>
+
+  <div class="partners">
+    <div class="partner">
+      <h3>NAXXATRA SCIENCES</h3>
+      <p>Proposed collaboration in scientific research,
+      science communication, learning and public outreach.</p>
+    </div>
+    <div class="partner">
+      <h3>PARAM MAKERSPACE</h3>
+      <p>Proposed collaboration in industrial design,
+      fabrication, CAD and physical prototyping.</p>
+    </div>
+    <div class="partner">
+      <h3>DRAVYA LABORATORIES</h3>
+      <p>Project vision, product identity, documentation,
+      creative direction and open participation.</p>
+    </div>
+  </div>
+  <p class="description" style="font-size:12px">
+    These are proposed collaborations and do not imply formal
+    institutional endorsement or commitment.
+  </p>
+</section>
+
+<section id="participate" class="contribute">
+  <div class="mono">06 / OPEN CALL</div>
+  <h2>We have an idea. Let's build the instrument.</h2>
+  <p>
+    You don't need to be an astrophysicist to contribute.
+    You could be a designer, engineer, maker, researcher,
+    educator, student, manufacturer or simply someone
+    fascinated by the Sun.
+  </p>
+
+  <div class="contribution-list">
+    <div><span>+</span> Optical engineering and research</div>
+    <div><span>+</span> Product and industrial design</div>
+    <div><span>+</span> CAD and 3D prototyping</div>
+    <div><span>+</span> Materials and manufacturing</div>
+    <div><span>+</span> Educational activities and outreach</div>
+    <div><span>+</span> Funding and institutional partnerships</div>
+  </div>
+
+  <a class="button" href="https://dravya.space">EXPLORE DRAVYA ↗</a>
+  <p style="margin-top:25px;font-size:12px">
+    Interested in contributing? Reach out through DRAVYA's
+    official channels and mention DRAVYA SUNGLASS.
+  </p>
+</section>
+
+<footer>
+  <div>
+    <div class="logo">DRAVYA<span>.</span></div>
+    <p style="margin-top:12px">Observe · Disturb · Create.</p>
+  </div>
+  <div>
+    <p>DRAVYA LABORATORIES</p>
+    <p>A window to our star.</p>
+    <p>PROJECT 001 / 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
