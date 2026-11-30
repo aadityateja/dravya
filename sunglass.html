@@ -1,0 +1,1441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DRAVYA SUNGLASS — A Window to Our Star</title>
+
+<meta name="description" content="DRAVYA SUNGLASS is a solar observation eyewear and scientific field guide initiative by DRAVYA Laboratories. Explore the Sun. Understand our star.">
+
+<meta name="theme-color" content="#081326">
+
+<style>
+:root {
+    --background: #081326;
+    --background-deep: #050b17;
+    --surface: #101f38;
+    --surface-light: #172944;
+    --blue: #24466b;
+    --orange: #ff7938;
+    --orange-light: #ffad68;
+    --white: #f1f3f5;
+    --muted: #9baac0;
+    --line: rgba(173, 195, 224, 0.16);
+    --width: 1180px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(var(--width), calc(100% - 48px));
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section {
+    padding: 115px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 580px;
+    font-size: 16px;
+}
+
+.orange {
+    color: var(--orange);
+}
+
+/* NAVIGATION */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 18px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    font-size: 12px;
+    color: #c0cad8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links a:hover {
+    color: var(--orange);
+}
+
+.nav-cta {
+    border: 1px solid var(--orange);
+    padding: 10px 17px;
+    color: var(--orange);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 780px;
+    padding: 150px 0 90px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 76% 48%, rgba(28, 60, 99, 0.32), transparent 38%),
+        linear-gradient(110deg, #081326 25%, #0a1930 100%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 65px 65px;
+    mask-image: linear-gradient(to right, transparent, black);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(58px, 9vw, 112px);
+    font-weight: 500;
+    line-height: .92;
+    letter-spacing: -6px;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--orange);
+}
+
+.hero-description {
+    max-width: 480px;
+    color: #b0bfd2;
+    font-size: 17px;
+    margin-bottom: 34px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 23px;
+    border: 1px solid var(--orange);
+    background: var(--orange);
+    color: #101a29;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .25s ease;
+}
+
+.button:hover {
+    background: transparent;
+    color: var(--orange);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--line);
+}
+
+.button-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.hero-meta {
+    display: flex;
+    gap: 35px;
+    margin-top: 75px;
+    flex-wrap: wrap;
+}
+
+.hero-meta div {
+    border-left: 2px solid var(--orange);
+    padding-left: 13px;
+}
+
+.hero-meta strong {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero-meta small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* SUN VISUAL */
+
+.sun-visual {
+    position: absolute;
+    right: -4%;
+    top: 50%;
+    transform: translateY(-48%);
+    width: min(55vw, 690px);
+    aspect-ratio: 1;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+}
+
+.sun-orbit {
+    position: absolute;
+    width: 96%;
+    height: 96%;
+    border: 1px solid rgba(255, 147, 84, .2);
+    border-radius: 50%;
+}
+
+.sun-orbit::before,
+.sun-orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 147, 84, .13);
+    border-radius: 50%;
+}
+
+.sun-orbit::before {
+    inset: 8%;
+}
+
+.sun-orbit::after {
+    inset: -8%;
+}
+
+.sun {
+    width: 61%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 32%, #fff0c3 0%, #ffbd76 10%, #ff7938 37%, #d94a20 65%, #7b281c 100%);
+    box-shadow:
+        0 0 45px rgba(255, 115, 45, .35),
+        0 0 110px rgba(255, 115, 45, .18),
+        0 0 200px rgba(255, 115, 45, .1);
+    position: relative;
+}
+
+.sun::after {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 146, 76, .35);
+}
+
+.sun-label {
+    position: absolute;
+    bottom: 12%;
+    right: 12%;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    color: var(--orange-light);
+    letter-spacing: 2px;
+}
+
+/* INTRO */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.intro-statement {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.intro-text {
+    color: var(--muted);
+    font-size: 16px;
+    padding-top: 10px;
+}
+
+.intro-text p + p {
+    margin-top: 20px;
+}
+
+/* PRODUCT */
+
+.product-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 430px;
+}
+
+.product-art {
+    min-height: 380px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, rgba(255, 120, 53, .13), transparent 65%),
+        #0d1b31;
+}
+
+.glasses {
+    width: 75%;
+    max-width: 430px;
+    height: 145px;
+    position: relative;
+    transform: perspective(600px) rotateY(-8deg);
+}
+
+.glasses-frame {
+    position: absolute;
+    inset: 12px 0 20px;
+    border: 9px solid #182f51;
+    border-top-width: 13px;
+    border-radius: 42% 42% 28% 28% / 50% 50% 30% 30%;
+    background: rgba(12, 24, 43, .9);
+    box-shadow: 0 15px 30px rgba(0,0,0,.4);
+}
+
+.glasses-frame::before,
+.glasses-frame::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    width: 43%;
+    height: 65px;
+    border: 2px solid var(--orange);
+    background: rgba(255, 120, 53, .08);
+    border-radius: 42% 42% 30% 30%;
+}
+
+.glasses-frame::before {
+    left: 3%;
+}
+
+.glasses-frame::after {
+    right: 3%;
+}
+
+.glasses-bridge {
+    position: absolute;
+    width: 35px;
+    height: 18px;
+    top: 44px;
+    left: calc(50% - 17px);
+    border-top: 6px solid var(--orange);
+    z-index: 2;
+}
+
+.glasses-temple {
+    position: absolute;
+    width: 40px;
+    height: 13px;
+    top: 20px;
+    background: #213c60;
+}
+
+.glasses-temple.left {
+    left: -36px;
+    transform: rotate(-13deg);
+}
+
+.glasses-temple.right {
+    right: -36px;
+    transform: rotate(13deg);
+}
+
+.product-details {
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-details h3 {
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 500;
+    margin: 15px 0 20px;
+}
+
+.product-details p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 15px;
+}
+
+.spec {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+}
+
+.spec small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.spec strong {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* SCIENCE */
+
+.science-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.science-card {
+    min-height: 235px;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: .25s ease;
+}
+
+.science-card:hover {
+    border-color: var(--orange);
+    transform: translateY(-4px);
+}
+
+.science-number {
+    color: var(--orange);
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+}
+
+.science-card h3 {
+    font-size: 21px;
+    font-weight: 500;
+    margin: 45px 0 12px;
+}
+
+.science-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FIELD GUIDE */
+
+.guide {
+    background: #0b192d;
+}
+
+.guide-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.guide-cover {
+    min-height: 440px;
+    padding: 35px;
+    background:
+        radial-gradient(circle at 65% 48%, rgba(255, 119, 55, .22), transparent 38%),
+        linear-gradient(145deg, #172d4c, #071225);
+    border: 1px solid rgba(255,255,255,.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 20px 25px 55px rgba(0,0,0,.25);
+}
+
+.guide-cover .cover-title {
+    font-size: clamp(45px, 6vw, 70px);
+    line-height: .95;
+    letter-spacing: -3px;
+}
+
+.guide-cover .cover-bottom {
+    font-family: "Courier New", monospace;
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.guide-list {
+    list-style: none;
+    margin-top: 30px;
+}
+
+.guide-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.guide-list span {
+    color: var(--orange);
+    font-family: "Courier New", monospace;
+}
+
+/* EXPERIENCE */
+
+.experience {
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(255, 113, 47, .12), transparent 55%),
+        var(--background-deep);
+    text-align: center;
+}
+
+.experience-content {
+    max-width: 760px;
+    margin: auto;
+}
+
+.experience h2 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin: 22px 0;
+}
+
+.experience p {
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto 30px;
+}
+
+/* DEVELOPMENT */
+
+.timeline {
+    max-width: 800px;
+    border-left: 1px solid var(--line);
+    margin-left: 10px;
+}
+
+.timeline-item {
+    padding: 0 0 38px 35px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    left: -5px;
+    top: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.timeline-item small {
+    color: var(--orange);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.timeline-item h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 5px 0;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 600px;
+}
+
+/* SAFETY */
+
+.safety {
+    background: #111d30;
+    border-top: 2px solid var(--orange);
+}
+
+.safety-layout {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 25px;
+}
+
+.safety-icon {
+    color: var(--orange);
+    font-size: 42px;
+    line-height: 1;
+}
+
+.safety h2 {
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.safety p {
+    color: #b2bfd0;
+    max-width: 850px;
+    font-size: 14px;
+}
+
+.safety p + p {
+    margin-top: 15px;
+}
+
+/* COLLABORATION */
+
+.collab {
+    background: var(--surface);
+}
+
+.collab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.collab-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    min-height: 210px;
+}
+
+.collab-card h3 {
+    color: var(--orange);
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.collab-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 0;
+    background: var(--background-deep);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-brand {
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.footer-brand span {
+    color: var(--orange);
+}
+
+.footer-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a:not(.nav-cta) {
+        display: none;
+    }
+
+    .hero {
+        min-height: 780px;
+    }
+
+    .sun-visual {
+        width: 75vw;
+        right: -20%;
+        top: 57%;
+        opacity: .55;
+    }
+
+    .hero-content {
+        max-width: 570px;
+    }
+
+    .intro-grid,
+    .guide-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .science-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .product-details {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .nav {
+        height: 68px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .nav-cta {
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 740px;
+        padding-top: 130px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -4px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .sun-visual {
+        width: 100vw;
+        right: -37%;
+        top: 65%;
+        opacity: .38;
+    }
+
+    .hero-meta {
+        margin-top: 50px;
+        gap: 20px;
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .science-grid,
+    .collab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .science-card {
+        min-height: 180px;
+    }
+
+    .science-card h3 {
+        margin-top: 25px;
+    }
+
+    .product-details {
+        padding: 30px 24px;
+    }
+
+    .product-details h3 {
+        font-size: 34px;
+    }
+
+    .guide-cover {
+        min-height: 370px;
+    }
+
+    .safety-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="#" class="brand">DRAVYA <span>/</span> SUNGLASS</a>
+
+        <nav class="nav-links">
+            <a href="#product">Product</a>
+            <a href="#science">The Sun</a>
+            <a href="#field-guide">Field Guide</a>
+            <a href="#development">Development</a>
+            <a href="#collaborate" class="nav-cta">Collaborate ↗</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                DRAVYA LABORATORIES / SOLAR SERIES 001
+            </div>
+
+            <h1>
+                DRAVYA
+                <span>SUNGLASS</span>
+            </h1>
+
+            <p class="hero-description">
+                A new way to experience our star.
+                Futuristic solar-viewing eyewear, scientific
+                storytelling and a field guide dedicated
+                entirely to the Sun.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#product" class="button">
+                    Explore the concept ↗
+                </a>
+
+                <a href="#science" class="button button-outline">
+                    Discover the Sun
+                </a>
+            </div>
+
+            <div class="hero-meta">
+                <div>
+                    <strong>S01 / SOLAR EXPLORER</strong>
+                    <small>First-generation product concept</small>
+                </div>
+
+                <div>
+                    <strong>OBSERVE / UNDERSTAND</strong>
+                    <small>A scientific exploration initiative</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sun-visual" aria-hidden="true">
+        <div class="sun-orbit"></div>
+        <div class="sun"></div>
+        <div class="sun-label">SOL / 01</div>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section">
+    <div class="container intro-grid">
+
+        <div>
+            <div class="eyebrow">01 / THE IDEA</div>
+
+            <h2 class="intro-statement">
+                A pair of glasses.
+                <span class="orange">An entire star.</span>
+            </h2>
+        </div>
+
+        <div class="intro-text">
+            <p>
+                The Sun is more than a bright object in our sky.
+                It is a dynamic plasma environment, governed by
+                gravity, nuclear fusion, radiation and magnetic fields.
+            </p>
+
+            <p>
+                DRAVYA SUNGLASS is a product-development initiative
+                exploring how solar observation can become a more
+                engaging scientific experience through thoughtful
+                industrial design and accessible science.
+            </p>
+
+            <p>
+                We are building an object that encourages people
+                to look up, ask questions and understand the star
+                that makes life on Earth possible.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PRODUCT -->
+
+<section class="section" id="product">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">02 / THE PRODUCT</div>
+
+            <h2>Meet the <span class="orange">S01.</span></h2>
+
+            <p>
+                Our first product concept: futuristic scientific
+                eyewear designed around safe solar-viewing technology.
+            </p>
+        </div>
+
+        <div class="product-panel">
+
+            <div class="product-art">
+                <div class="glasses">
+                    <div class="glasses-temple left"></div>
+                    <div class="glasses-temple right"></div>
+                    <div class="glasses-frame"></div>
+                    <div class="glasses-bridge"></div>
+                </div>
+            </div>
+
+            <div class="product-details">
+
+                <div class="eyebrow">S01 / SOLAR EXPLORER</div>
+
+                <h3>Engineered for the experience.</h3>
+
+                <p>
+                    A proposed wraparound silhouette combining
+                    a midnight-blue frame, solar-orange details
+                    and a dedicated solar-viewing filter system.
+                    Designed to be distinctive, lightweight
+                    and comfortable.
+                </p>
+
+                <div class="specs">
+                    <div class="spec">
+                        <small>Design language</small>
+                        <strong>Futuristic scientific</strong>
+                    </div>
+
+                    <div class="spec">
+                        <small>Primary colour</small>
+                        <strong>Midnight blue</strong>
+                    </div>
+
+                    <div class="spec">
+                        <small>Accent</small>
+                        <strong>Solar orange</strong>
+                    </div>
+
+                    <div class="spec">
+                        <small>Companion</small>
+                        <strong>Scientific field guide</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- SCIENCE -->
+
+<section class="section" id="science">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">03 / THE SUBJECT</div>
+
+            <h2>Meet our <span class="orange">star.</span></h2>
+
+            <p>
+                A world of plasma, magnetic structures,
+                immense energy and unanswered questions.
+                The Sun is our subject of exploration.
+            </p>
+        </div>
+
+        <div class="science-grid">
+
+            <article class="science-card">
+                <div class="science-number">01 / PLASMA</div>
+                <h3>A plasma world.</h3>
+                <p>
+                    Explore the state of matter that makes
+                    up most of the visible Sun.
+                </p>
+            </article>
+
+            <article class="science-card">
+                <div class="science-number">02 / MAGNETISM</div>
+                <h3>Magnetic Sun.</h3>
+                <p>
+                    Discover sunspots, magnetic fields
+                    and the changing solar surface.
+                </p>
+            </article>
+
+            <article class="science-card">
+                <div class="science-number">03 / ERUPTIONS</div>
+                <h3>Solar eruptions.</h3>
+                <p>
+                    Understand solar flares, prominences
+                    and coronal mass ejections.
+                </p>
+            </article>
+
+            <article class="science-card">
+                <div class="science-number">04 / CORONA</div>
+                <h3>The outer atmosphere.</h3>
+                <p>
+                    Investigate the million-degree corona
+                    and its remarkable physics.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FIELD GUIDE -->
+
+<section class="section guide" id="field-guide">
+    <div class="container guide-layout">
+
+        <div class="guide-cover">
+
+            <div>
+                <div class="eyebrow">DRAVYA / FIELD PUBLICATION 001</div>
+
+                <h2 class="cover-title">
+                    THE<br>
+                    <span class="orange">SUN.</span>
+                </h2>
+            </div>
+
+            <div class="cover-bottom">
+                A SCIENTIFIC FIELD GUIDE<br>
+                DRAVYA LABORATORIES
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">04 / THE COMPANION</div>
+
+            <h2 style="font-size:clamp(35px,5vw,55px);line-height:1.05;margin:18px 0;">
+                More than a product.
+                <span class="orange">A field guide.</span>
+            </h2>
+
+            <p style="color:var(--muted);">
+                Every DRAVYA SUNGLASS package is envisioned
+                with a scientific companion that introduces
+                the reader to the physics of our star.
+            </p>
+
+            <ul class="guide-list">
+                <li>01 — Our Star <span>01</span></li>
+                <li>02 — A Plasma World <span>02</span></li>
+                <li>03 — Magnetic Sun <span>03</span></li>
+                <li>04 — Solar Eruptions <span>04</span></li>
+                <li>05 — Understanding the Corona <span>05</span></li>
+                <li>06 — Observing the Sun Safely <span>06</span></li>
+                <li>07 — Beyond Visible Light <span>07</span></li>
+                <li>08 — The Unsolved Sun <span>08</span></li>
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- DIGITAL EXPERIENCE -->
+
+<section class="section experience">
+    <div class="container experience-content">
+
+        <div class="eyebrow">05 / THE DIGITAL FIELD</div>
+
+        <h2>
+            Explore beyond
+            <span class="orange">the visible.</span>
+        </h2>
+
+        <p>
+            Scientific visualisations, solar imagery, magnetic
+            field structures, mission discoveries and cinematic
+            explorations of our star. The physical product opens
+            the door to a growing digital solar experience.
+        </p>
+
+        <a href="#collaborate" class="button">
+            Become part of the project ↗
+        </a>
+
+    </div>
+</section>
+
+
+<!-- DEVELOPMENT -->
+
+<section class="section" id="development">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">06 / DEVELOPMENT</div>
+
+            <h2>From concept to <span class="orange">instrument.</span></h2>
+
+            <p>
+                A staged product-development process that brings
+                together industrial design, optical engineering,
+                scientific communication and manufacturing.
+            </p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <small>STAGE 01</small>
+                <h3>Research and feasibility</h3>
+                <p>
+                    Study existing solar viewers, safety standards,
+                    filter suppliers, materials and user requirements.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>STAGE 02</small>
+                <h3>Industrial design</h3>
+                <p>
+                    Develop sketches, ergonomics, frame geometry,
+                    colour language and CAD concepts.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>STAGE 03</small>
+                <h3>Physical prototyping</h3>
+                <p>
+                    Explore frame materials, fit, mechanical strength
+                    and filter-retention systems.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>STAGE 04</small>
+                <h3>Optical integration and validation</h3>
+                <p>
+                    Integrate qualified solar-filter material and
+                    arrange independent evaluation of the complete
+                    assembled product.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>STAGE 05</small>
+                <h3>Field guide and experience</h3>
+                <p>
+                    Develop scientific content, packaging,
+                    digital resources and educational material.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <small>STAGE 06</small>
+                <h3>Pilot production</h3>
+                <p>
+                    Prepare manufacturing and distribution only
+                    after applicable safety and conformity
+                    requirements are established.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SAFETY -->
+
+<section class="section safety">
+    <div class="container safety-layout">
+
+        <div class="safety-icon">!</div>
+
+        <div>
+            <div class="eyebrow">IMPORTANT / SOLAR SAFETY</div>
+
+            <h2>Safety before everything.</h2>
+
+            <p>
+                Looking directly at the Sun without appropriate
+                solar-viewing protection can cause serious and
+                permanent eye injury. Ordinary sunglasses are
+                not safe for direct solar observation.
+            </p>
+
+            <p>
+                DRAVYA SUNGLASS is currently a product-development
+                concept. No prototype should be used to look at
+                the Sun unless the complete product has been
+                appropriately evaluated and verified for its
+                intended use. Solar viewers must never be used
+                with telescopes, binoculars or cameras.
+            </p>
+
+            <p>
+                Product development will consider the applicable
+                requirements of ISO 12312-2 and qualified
+                independent testing.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- COLLABORATION -->
+
+<section class="section collab" id="collaborate">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">07 / OPEN COLLABORATION</div>
+
+            <h2>Help us build <span class="orange">S01.</span></h2>
+
+            <p>
+                We are developing an idea that brings together
+                science, industrial design, manufacturing and
+                scientific communication. We welcome people
+                and organisations interested in contributing.
+            </p>
+        </div>
+
+        <div class="collab-grid">
+
+            <article class="collab-card">
+                <h3>INDUSTRIAL DESIGN</h3>
+                <p>
+                    Product designers, CAD specialists,
+                    makers, prototyping facilities and
+                    material researchers.
+                </p>
+            </article>
+
+            <article class="collab-card">
+                <h3>OPTICAL ENGINEERING</h3>
+                <p>
+                    Solar-filter manufacturers, optical
+                    engineers, testing laboratories and
+                    safety specialists.
+                </p>
+            </article>
+
+            <article class="collab-card">
+                <h3>SCIENCE & EDUCATION</h3>
+                <p>
+                    Solar physicists, science communicators,
+                    educators, astronomy communities and
+                    research institutions.
+                </p>
+            </article>
+
+        </div>
+
+        <div style="margin-top:35px;">
+            <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">
+                Interested in contributing, supporting or collaborating?
+                Get in touch with DRAVYA Laboratories.
+            </p>
+
+            <a href="https://dravya.space" class="button">
+                Visit DRAVYA ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div>
+                <div class="footer-brand">
+                    DRAVYA <span>/</span> SUNGLASS
+                </div>
+
+                <p class="footer-note">
+                    An initiative by DRAVYA LABORATORIES.
+                    Dedicated to the Sun.
+                </p>
+            </div>
+
+            <div class="eyebrow">
+                OBSERVE · DISTURB · CREATE
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 DRAVYA LABORATORIES</span>
+            <span>S01 — SOLAR EXPLORER / PRODUCT CONCEPT</span>
+            <a href="#">BACK TO TOP ↑</a>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
