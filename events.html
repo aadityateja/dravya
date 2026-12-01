@@ -275,6 +275,199 @@ footer {
 
 }
 
+   
+/* =========================================
+   PHOTOGRAPH GALLERY / LIGHTBOX
+========================================= */
+
+.event-image {
+    cursor: zoom-in;
+}
+
+/* Viewer background */
+
+.gallery-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(3, 7, 13, 0.97);
+    backdrop-filter: blur(14px);
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.gallery-viewer.active {
+    display: flex;
+}
+
+/* Main viewer */
+
+.gallery-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Image area */
+
+.gallery-image-container {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.gallery-image-container.dragging {
+    cursor: grabbing;
+}
+
+.gallery-image {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    transform-origin: center;
+    transition: transform 0.15s ease;
+}
+
+/* Top controls */
+
+.gallery-topbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #929eaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 0 20px;
+}
+
+.gallery-close {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #e8e8e2;
+    font: inherit;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery-close:hover {
+    background: #d6a96c;
+    color: #101a27;
+}
+
+/* Bottom controls */
+
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 0 5px;
+}
+
+.gallery-controls button,
+.gallery-nav {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e8e8e2;
+    font-family: inherit;
+    font-size: 16px;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.gallery-controls button:hover,
+.gallery-nav:hover {
+    background: #d6a96c;
+    color: #101a27;
+}
+
+.gallery-zoom-level {
+    color: #929eaa;
+    font-size: 12px;
+    min-width: 55px;
+    text-align: center;
+}
+
+/* Navigation arrows */
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 25px;
+    z-index: 2;
+}
+
+.gallery-prev {
+    left: 15px;
+}
+
+.gallery-next {
+    right: 15px;
+}
+
+/* Caption */
+
+.gallery-caption {
+    color: #aab5bf;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding-top: 12px;
+    text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .gallery-viewer {
+        padding: 15px;
+    }
+
+    .gallery-image {
+        max-width: 100%;
+        max-height: 75%;
+    }
+
+    .gallery-nav {
+        top: auto;
+        bottom: 80px;
+        transform: none;
+    }
+
+    .gallery-prev {
+        left: 5px;
+    }
+
+    .gallery-next {
+        right: 5px;
+    }
+
+    .gallery-controls {
+        gap: 7px;
+    }
+}
+
 </style>
 </head>
 
@@ -680,5 +873,302 @@ footer {
 
 </div>
 
+<!-- =====================================
+     NAxxATRA FIELD PHOTO VIEWER
+===================================== -->
+
+<div class="gallery-viewer" id="galleryViewer">
+
+    <div class="gallery-content">
+
+        <div class="gallery-topbar">
+            <span>NAxxATRA FIELD / PHOTOGRAPHIC ARCHIVE</span>
+
+            <button class="gallery-close"
+                    onclick="closeGallery()"
+                    aria-label="Close gallery">
+                ×
+            </button>
+        </div>
+
+        <button class="gallery-nav gallery-prev"
+                onclick="changeImage(-1)"
+                aria-label="Previous image">
+            ‹
+        </button>
+
+        <div class="gallery-image-container"
+             id="galleryImageContainer">
+
+            <img id="galleryImage"
+                 class="gallery-image"
+                 src=""
+                 alt="Gallery photograph">
+
+        </div>
+
+        <button class="gallery-nav gallery-next"
+                onclick="changeImage(1)"
+                aria-label="Next image">
+            ›
+        </button>
+
+        <div class="gallery-caption" id="galleryCaption">
+        </div>
+
+        <div class="gallery-controls">
+
+            <button onclick="zoomGallery(-0.25)"
+                    aria-label="Zoom out">−</button>
+
+            <span class="gallery-zoom-level"
+                  id="galleryZoomLevel">100%</span>
+
+            <button onclick="zoomGallery(0.25)"
+                    aria-label="Zoom in">+</button>
+
+            <button onclick="resetGalleryZoom()">
+                RESET
+            </button>
+
+            <button onclick="toggleGalleryFullscreen()">
+                FULLSCREEN
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+/* =========================================
+   NAxxATRA FIELD GALLERY ENGINE
+========================================= */
+
+const galleryViewer = document.getElementById("galleryViewer");
+const galleryImage = document.getElementById("galleryImage");
+const galleryContainer = document.getElementById("galleryImageContainer");
+
+const galleryCards = Array.from(
+    document.querySelectorAll(".event-card")
+);
+
+let currentImageIndex = 0;
+let zoomLevel = 1;
+let translateX = 0;
+let translateY = 0;
+
+let isDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let lastX = 0;
+let lastY = 0;
+
+const galleryImages = galleryCards.map(card => {
+    const img = card.querySelector(".event-image img");
+
+    return {
+        src: img.src,
+        alt: img.alt,
+        title: card.querySelector("h3")?.textContent || "Photograph",
+        location: card.querySelector(".event-location")?.textContent.trim() || ""
+    };
+});
+
+/* OPEN GALLERY */
+
+document.querySelectorAll(".event-image img").forEach((img, index) => {
+
+    img.addEventListener("click", () => {
+        openGallery(index);
+    });
+
+});
+
+function openGallery(index) {
+
+    currentImageIndex = index;
+
+    galleryViewer.classList.add("active");
+    document.body.style.overflow = "hidden";
+
+    showGalleryImage();
+}
+
+/* DISPLAY IMAGE */
+
+function showGalleryImage() {
+
+    const item = galleryImages[currentImageIndex];
+
+    galleryImage.src = item.src;
+    galleryImage.alt = item.alt;
+
+    document.getElementById("galleryCaption").textContent =
+        `${String(currentImageIndex + 1).padStart(2, "0")} / ` +
+        `${String(galleryImages.length).padStart(2, "0")} — ` +
+        `${item.title} · ${item.location}`;
+
+    resetGalleryZoom();
+}
+
+/* CLOSE */
+
+function closeGallery() {
+
+    galleryViewer.classList.remove("active");
+    document.body.style.overflow = "";
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+}
+
+/* NEXT / PREVIOUS */
+
+function changeImage(direction) {
+
+    currentImageIndex =
+        (currentImageIndex + direction + galleryImages.length)
+        % galleryImages.length;
+
+    showGalleryImage();
+}
+
+/* ZOOM */
+
+function zoomGallery(amount) {
+
+    zoomLevel = Math.min(
+        5,
+        Math.max(1, zoomLevel + amount)
+    );
+
+    updateGalleryTransform();
+}
+
+function resetGalleryZoom() {
+
+    zoomLevel = 1;
+    translateX = 0;
+    translateY = 0;
+
+    updateGalleryTransform();
+}
+
+function updateGalleryTransform() {
+
+    galleryImage.style.transform =
+        `translate(${translateX}px, ${translateY}px) scale(${zoomLevel})`;
+
+    document.getElementById("galleryZoomLevel").textContent =
+        Math.round(zoomLevel * 100) + "%";
+}
+
+/* MOUSE WHEEL ZOOM */
+
+galleryContainer.addEventListener("wheel", event => {
+
+    event.preventDefault();
+
+    zoomGallery(event.deltaY < 0 ? 0.25 : -0.25);
+
+}, { passive: false });
+
+/* DRAG TO MOVE ZOOMED IMAGE */
+
+galleryContainer.addEventListener("pointerdown", event => {
+
+    if (zoomLevel <= 1) return;
+
+    isDragging = true;
+
+    dragStartX = event.clientX - translateX;
+    dragStartY = event.clientY - translateY;
+
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    galleryContainer.classList.add("dragging");
+    galleryContainer.setPointerCapture(event.pointerId);
+
+});
+
+galleryContainer.addEventListener("pointermove", event => {
+
+    if (!isDragging) return;
+
+    translateX = event.clientX - dragStartX;
+    translateY = event.clientY - dragStartY;
+
+    updateGalleryTransform();
+
+});
+
+function stopGalleryDragging() {
+
+    isDragging = false;
+    galleryContainer.classList.remove("dragging");
+
+}
+
+galleryContainer.addEventListener("pointerup", stopGalleryDragging);
+galleryContainer.addEventListener("pointercancel", stopGalleryDragging);
+
+/* FULLSCREEN */
+
+function toggleGalleryFullscreen() {
+
+    if (!document.fullscreenElement) {
+
+        galleryViewer.requestFullscreen().catch(() => {});
+
+    } else {
+
+        document.exitFullscreen().catch(() => {});
+
+    }
+}
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown", event => {
+
+    if (!galleryViewer.classList.contains("active")) return;
+
+    if (event.key === "Escape") closeGallery();
+
+    if (event.key === "ArrowRight") changeImage(1);
+
+    if (event.key === "ArrowLeft") changeImage(-1);
+
+    if (event.key === "+" || event.key === "=") {
+        zoomGallery(0.25);
+    }
+
+    if (event.key === "-") {
+        zoomGallery(-0.25);
+    }
+
+    if (event.key === "0") {
+        resetGalleryZoom();
+    }
+
+});
+
+/* CLICK OUTSIDE IMAGE TO CLOSE */
+
+galleryViewer.addEventListener("click", event => {
+
+    if (event.target === galleryViewer) {
+        closeGallery();
+    }
+
+});
+</script>
+
+</body>
+</html>
 </body>
 </html>
