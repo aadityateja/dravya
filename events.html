@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Naxxatra</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+    --bg: #080a0e;
+    --surface: #10141b;
+    --text: #e8e9e6;
+    --muted: #858b96;
+    --faint: #424954;
+    --accent: #d4b77a;
+    --line: rgba(255,255,255,0.10);
+
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+    --mono: 'DM Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    height: 72px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.nav-brand span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    padding: 130px 7% 100px;
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(212,183,122,0.10);
+    border-radius: 50%;
+    right: 7%;
+    top: 15%;
+    box-shadow:
+        0 0 0 60px rgba(212,183,122,0.015),
+        0 0 0 120px rgba(212,183,122,0.012);
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 11vw, 145px);
+    font-weight: 400;
+    letter-spacing: -8px;
+    line-height: 0.95;
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 490px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 75px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--faint);
+    letter-spacing: 1px;
+}
+
+section {
+    padding: 100px 7%;
+}
+
+.section-label {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 100px;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-copy {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.about-copy p + p {
+    margin-top: 18px;
+}
+
+.featured {
+    border-bottom: 1px solid var(--line);
+}
+
+.featured-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 45px;
+}
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.featured-image {
+    min-height: 400px;
+    background: #151b23;
+    overflow: hidden;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-placeholder {
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.featured-content {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.event-meta {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.featured-content h3 {
+    font-family: var(--serif);
+    font-size: 35px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+.featured-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.event-location {
+    margin-top: 35px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--faint);
+    letter-spacing: 1px;
+}
+
+.archive {
+    border-bottom: 1px solid var(--line);
+}
+
+.archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 55px;
+}
+
+.archive-year {
+    font-family: var(--serif);
+    font-size: 30px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.event-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 160px;
+    gap: 30px;
+    padding: 35px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+    transition: padding 0.3s ease;
+}
+
+.event-row:hover {
+    padding-left: 12px;
+}
+
+.event-date {
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.event-info h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.event-info p {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.event-type {
+    font-family: var(--mono);
+    color: var(--faint);
+    font-size: 10px;
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+.event-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 55px;
+}
+
+.gallery-item {
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.note {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 100px;
+}
+
+.note blockquote {
+    font-family: var(--serif);
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.note-copy {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+footer {
+    padding: 35px 7%;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 750px) {
+    nav {
+        padding: 0 6%;
+    }
+
+    .nav-links {
+        gap: 14px;
+        font-size: 9px;
+    }
+
+    .hero {
+        padding: 100px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .hero::after {
+        width: 220px;
+        height: 220px;
+        right: -60px;
+        top: 25%;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .about,
+    .note {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image,
+    .featured-image img,
+    .image-placeholder {
+        min-height: 250px;
+    }
+
+    .featured-content {
+        padding: 35px 25px;
+    }
+
+    .featured-header,
+    .archive-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .event-row {
+        grid-template-columns: 65px 1fr;
+        gap: 15px;
+    }
+
+    .event-type {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .event-info h3 {
+        font-size: 21px;
+    }
+
+    .event-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        padding: 30px 6%;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#" class="nav-brand">NAXXATRA <span>/</span> FIELD NOTES</a>
+    <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#featured">FEATURED</a>
+        <a href="#archive">ARCHIVE</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="eyebrow">A PERSONAL RECORD · 2026 — ONGOING</div>
+
+    <h1>EVENT<span>S.</span></h1>
+
+    <p class="hero-description">
+        Places I have been. People I have met. Ideas I have encountered.
+        A record of the world beyond my desk, and everything it has made me think about.
+    </p>
+
+    <div class="hero-bottom">
+        <span>FIELD NOTES / 001</span>
+        <span>BENGALURU, INDIA</span>
+    </div>
+</header>
+
+<section class="about reveal" id="about">
+    <div>
+        <div class="section-label">01 / THE PURPOSE</div>
+        <h2 class="section-heading">
+            Beyond the classroom. Beyond the familiar.
+        </h2>
+    </div>
+
+    <div class="about-copy">
+        <p>
+            Being part of Naxxatra has introduced me to a world of conversations,
+            events, institutions, people and ideas that I might not have encountered otherwise.
+        </p>
+
+        <p>
+            Science talks, workshops, conferences, university visits, exhibitions
+            and unexpected conversations — each experience offers a different
+            way of looking at the world.
+        </p>
+
+        <p>
+            This page is where I document those experiences. Not just where I went,
+            but what I observed, what I learned, who I met and what stayed with me.
+        </p>
+    </div>
+</section>
+
+<section class="featured reveal" id="featured">
+    <div class="featured-header">
+        <div>
+            <div class="section-label">02 / IN FOCUS</div>
+            <h2 class="section-heading">A moment worth remembering.</h2>
+        </div>
+        <div class="event-meta">FEATURED EXPERIENCE</div>
+    </div>
+
+    <article class="featured-card">
+        <div class="featured-image">
+            <!-- Replace with your photograph -->
+            <div class="image-placeholder">FEATURED EVENT PHOTOGRAPH</div>
+        </div>
+
+        <div class="featured-content">
+            <div class="event-meta">DATE · EVENT TYPE · LOCATION</div>
+
+            <h3>Your featured event title goes here.</h3>
+
+            <p>
+                Write a short introduction to the event. What was it about?
+                Why did you attend? What was the most interesting moment?
+                What made this experience worth documenting?
+            </p>
+
+            <div class="event-location">
+                LOCATION / INSTITUTION
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="archive reveal" id="archive">
+    <div class="archive-heading">
+        <div>
+            <div class="section-label">03 / THE JOURNAL</div>
+            <h2 class="section-heading">The event archive.</h2>
+        </div>
+        <div class="event-meta">CHRONOLOGICAL RECORD</div>
+    </div>
+
+    <div class="archive-year">2026</div>
+
+    <!-- Duplicate this article for every new event -->
+
+    <article class="event-row">
+        <div class="event-date">DD / MM<br>2026</div>
+
+        <div class="event-info">
+            <h3>Event title goes here</h3>
+            <p>
+                A brief description of the event and your experience.
+                Mention an interesting discussion, a person you encountered,
+                or an idea that made you think.
+            </p>
+        </div>
+
+        <div class="event-type">SCIENCE TALK</div>
+    </article>
+
+    <article class="event-row">
+        <div class="event-date">DD / MM<br>2026</div>
+
+        <div class="event-info">
+            <h3>Another experience</h3>
+            <p>
+                Describe the place, the people, and something you took away
+                from the experience.
+            </p>
+        </div>
+
+        <div class="event-type">WORKSHOP</div>
+    </article>
+
+    <article class="event-row">
+        <div class="event-date">DD / MM<br>2026</div>
+
+        <div class="event-info">
+            <h3>Another event title</h3>
+            <p>
+                Your observations and reflections go here.
+            </p>
+        </div>
+
+        <div class="event-type">INSTITUTIONAL VISIT</div>
+    </article>
+
+</section>
+
+<section class="reveal">
+    <div class="section-label">04 / MOMENTS</div>
+    <h2 class="section-heading">A few frames from the journey.</h2>
+
+    <div class="event-gallery">
+        <div class="gallery-item">
+            <div class="gallery-placeholder">PHOTOGRAPH 01</div>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-placeholder">PHOTOGRAPH 02</div>
+        </div>
+        <div class="gallery-item">
+            <div class="gallery-placeholder">PHOTOGRAPH 03</div>
+        </div>
+    </div>
+</section>
+
+<section class="note reveal">
+    <div>
+        <div class="section-label">05 / A PERSONAL NOTE</div>
+        <h2 class="section-heading">The world is a classroom.</h2>
+    </div>
+
+    <div>
+        <blockquote>
+            "Sometimes the most interesting thing you bring back from an event
+            is not what was presented, but the question you never thought to ask."
+        </blockquote>
+
+        <p class="note-copy" style="margin-top:30px;">
+            These are personal experiences and observations documented during
+            my journey as a Research and Teaching Fellow at Naxxatra Sciences
+            and Collaborative Research. The reflections expressed here are my own.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <span>NAXXATRA / FIELD NOTES</span>
+    <span>PLACES · PEOPLE · IDEAS</span>
+    <span>2026 — ONGOING</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
