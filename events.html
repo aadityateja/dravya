@@ -28,21 +28,27 @@
 ================================ */
 
 :root {
-    --background: #101a27;
-    --surface: #142131;
-    --border: rgba(255,255,255,0.13);
-    --text: #e8e8e2;
-    --muted: #929eaa;
-    --accent: #d6a96c;
-}
+    --background: #08090d;
+    --surface: #111722;
+    --surface-light: #192536;
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    --line: rgba(99, 169, 255, 0.20);
+    --text: #edf1f7;
+    --muted: #a5b2c5;
+
+    --blue: #63a9ff;
+    --orange: #ff8738;
+
+    --width: 1120px;
+}
+   
+:root {
+    --border: var(--line);
+    --accent: var(--orange);
 }
 
 body {
+    margin: 0;
     background: var(--background);
     color: var(--text);
     font-family: "Old Newspaper", Georgia, serif;
@@ -156,7 +162,7 @@ h1 {
 }
 
 .event-card:hover {
-    border-color: rgba(214,169,108,0.6);
+    border-color: rgba(255, 135, 56, 0.65);
     transform: translateY(-3px);
 }
 
@@ -291,13 +297,12 @@ footer {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(3, 7, 13, 0.97);
+    background: rgba(4, 6, 11, 0.98);
     backdrop-filter: blur(14px);
     align-items: center;
     justify-content: center;
     padding: 35px;
 }
-
 .gallery-viewer.active {
     display: flex;
 }
@@ -348,7 +353,7 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #929eaa;
+    color: var(--blue);
     font-size: 12px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -367,9 +372,12 @@ footer {
     transition: 0.3s;
 }
 
-.gallery-close:hover {
-    background: #d6a96c;
-    color: #101a27;
+.gallery-close:hover,
+.gallery-controls button:hover,
+.gallery-nav:hover {
+    background: #ff8738;
+    border-color: #ff8738;
+    color: #08090d;
 }
 
 /* Bottom controls */
@@ -481,7 +489,6 @@ footer {
 
     <div class="topline">
         <a href="index.html">← Naxxatra Field</a>
-        <span>Personal Archive / 01</span>
     </div>
 
     <div class="eyebrow">Places · People · Experiences</div>
