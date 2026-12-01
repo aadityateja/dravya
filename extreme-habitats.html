@@ -758,6 +758,168 @@ a {
     }
 
 }
+    
+/* IMAGE VIEWER */
+
+.image-frame img,
+.gallery figure img {
+    cursor: zoom-in;
+    transition: opacity .2s ease;
+}
+
+.image-frame img:hover,
+.gallery figure img:hover {
+    opacity: .92;
+}
+
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(5, 10, 17, .97);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 30px 35px;
+}
+
+.image-viewer.active {
+    display: flex;
+}
+
+.viewer-image-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.viewer-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transform: scale(1);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: transform .15s ease;
+}
+
+.viewer-image.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.viewer-toolbar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2;
+}
+
+.viewer-toolbar button,
+.viewer-close,
+.viewer-nav {
+    background: rgba(255,255,255,.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,.25);
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: background .2s;
+}
+
+.viewer-toolbar button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.viewer-toolbar button:hover,
+.viewer-close:hover,
+.viewer-nav:hover {
+    background: rgba(255,255,255,.25);
+}
+
+#zoom-level {
+    color: white;
+    font-size: 11px;
+    min-width: 48px;
+    text-align: center;
+    letter-spacing: .08em;
+}
+
+.viewer-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 24px;
+}
+
+.viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 55px;
+    font-size: 25px;
+    border-radius: 4px;
+}
+
+.viewer-prev {
+    left: 20px;
+}
+
+.viewer-next {
+    right: 20px;
+}
+
+.viewer-caption {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #bdc8d0;
+    font-size: 11px;
+    letter-spacing: .08em;
+    pointer-events: none;
+}
+
+@media(max-width: 600px) {
+    .image-viewer {
+        padding: 75px 12px 55px;
+    }
+
+    .viewer-prev {
+        left: 5px;
+    }
+
+    .viewer-next {
+        right: 5px;
+    }
+
+    .viewer-nav {
+        width: 35px;
+        height: 45px;
+    }
+
+    .viewer-close {
+        right: 12px;
+    }
+}
+
 </style>
 </head>
 
@@ -1448,14 +1610,7 @@ a {
 
         <div class="gallery">
 
-            <figure>
-                <img
-                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260722145903.jpg"
-                    alt="Students working during the module"
-                    loading="lazy"
-                >
-                <figcaption>01 — Working through an idea</figcaption>
-            </figure>
+            
 
             <figure>
                 <img
@@ -1463,17 +1618,10 @@ a {
                     alt="Classroom activity"
                     loading="lazy"
                 >
-                <figcaption>02 — In the classroom</figcaption>
+                <figcaption> In the classroom</figcaption>
             </figure>
 
-            <figure>
-                <img
-                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724135627.jpg"
-                    alt="Students collaborating"
-                    loading="lazy"
-                >
-                <figcaption>03 — Collaborative work</figcaption>
-            </figure>
+            
 
             <figure>
                 <img
@@ -1481,7 +1629,7 @@ a {
                     alt="Students developing a project"
                     loading="lazy"
                 >
-                <figcaption>04 — Design in progress</figcaption>
+                <figcaption> Presentation in progress</figcaption>
             </figure>
 
             <figure>
@@ -1490,7 +1638,6 @@ a {
                     alt="Students participating in the module"
                     loading="lazy"
                 >
-                <figcaption>05 — Exploring the challenge</figcaption>
             </figure>
 
             <figure>
@@ -1499,7 +1646,7 @@ a {
                     alt="Students working together"
                     loading="lazy"
                 >
-                <figcaption>06 — Building ideas together</figcaption>
+                <figcaption> Building ideas together</figcaption>
             </figure>
 
             <figure>
@@ -1508,17 +1655,10 @@ a {
                     alt="Students presenting a project"
                     loading="lazy"
                 >
-                <figcaption>07 — Sharing the work</figcaption>
+                <figcaption> Sharing the work</figcaption>
             </figure>
 
-            <figure>
-                <img
-                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG-20260911-WA0040.jpg"
-                    alt="Students presenting their ideas"
-                    loading="lazy"
-                >
-                <figcaption>08 — Presenting a solution</figcaption>
-            </figure>
+            
 
             <figure>
                 <img
@@ -1526,7 +1666,7 @@ a {
                     alt="Classroom presentation"
                     loading="lazy"
                 >
-                <figcaption>09 — Learning through discussion</figcaption>
+                <figcaption>Learning through discussion</figcaption>
             </figure>
 
             <figure>
@@ -1535,7 +1675,7 @@ a {
                     alt="Student presentation"
                     loading="lazy"
                 >
-                <figcaption>10 — Student presentations</figcaption>
+                <figcaption>Design in progress</figcaption>
             </figure>
 
             <figure>
@@ -1544,7 +1684,7 @@ a {
                     alt="Students taking part in a session"
                     loading="lazy"
                 >
-                <figcaption>11 — During the session</figcaption>
+                <figcaption> During the session</figcaption>
             </figure>
 
             <figure>
@@ -1553,7 +1693,7 @@ a {
                     alt="Students engaged in an activity"
                     loading="lazy"
                 >
-                <figcaption>12 — Activity in action</figcaption>
+                <figcaption> Activity in action</figcaption>
             </figure>
 
             <figure>
@@ -1562,7 +1702,7 @@ a {
                     alt="Classroom activity and discussion"
                     loading="lazy"
                 >
-                <figcaption>13 — Ideas in conversation</figcaption>
+                <figcaption>Ideas in conversation</figcaption>
             </figure>
 
         </div>
