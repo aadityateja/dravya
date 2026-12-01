@@ -14,14 +14,14 @@
     }
 
     :root {
-  --background: #f7f5f0;
-  --surface: #ffffff;
-  --surface-light: #fffaf5;
-  --line: rgba(65, 48, 34, 0.14);
-  --text: #252321;
-  --muted: #77716a;
-  --blue: #e87532;
-  --cyan: #f2a36b;
+  --background: #d8c9b8;
+  --surface: #f4eee6;
+  --surface-light: #e8ddd0;
+  --line: rgba(65, 48, 34, 0.20);
+  --text: #29231e;
+  --muted: #71665c;
+  --blue: #d66b2f;
+  --cyan: #ed985d;
   --width: 1120px;
 }
 
@@ -82,7 +82,10 @@
       border-radius: 50%;
       right: -105px;
       top: 70px;
-      box-shadow: 0 0 0 55px rgba(131,181,255,.025), 0 0 0 110px rgba(131,181,255,.018);
+      border: 1px solid rgba(214,107,47,.20);
+box-shadow:
+  0 0 0 55px rgba(214,107,47,.045),
+  0 0 0 110px rgba(214,107,47,.025);
       pointer-events: none;
     }
     .eyebrow {
@@ -149,7 +152,11 @@
       padding: 25px 30px;
       max-width: 760px;
       border-left: 2px solid var(--blue);
-      background: linear-gradient(100deg, rgba(232,117,50,.10), rgba(255,255,255,.55));
+      background: linear-gradient(
+  100deg,
+  rgba(214,107,47,.16),
+  rgba(244,238,230,.55)
+);
       color: #dce9fa;
       font-size: clamp(19px, 2.5vw, 27px);
       line-height: 1.5;
