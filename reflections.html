@@ -1,0 +1,1206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0e">
+
+<title>REFLECTIONS — Aditya | Naxxatra</title>
+
+<meta name="description" content="A personal archive of thoughts, research, teaching, observations and intellectual evolution by Aditya, Research and Teaching Fellow at Naxxatra Sciences and Collaborative Research.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+    --bg: #080a0e;
+    --surface: #10141b;
+    --surface-light: #171d26;
+    --text: #e8e9e6;
+    --muted: #858b96;
+    --faint: #424954;
+    --accent: #d4b77a;
+    --line: rgba(255,255,255,0.10);
+
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Playfair Display', serif;
+    --mono: 'DM Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+::selection {
+    background: var(--accent);
+    color: #080a0e;
+}
+
+/* GLOBAL */
+
+.container {
+    width: min(1120px, 88%);
+    margin: auto;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.section {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+}
+
+.section-label::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,10,14,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.nav-right {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-right a {
+    color: var(--muted);
+    font-size: 11px;
+    transition: color .3s;
+}
+
+.nav-right a:hover {
+    color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 150px 0 100px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border-radius: 50%;
+    right: -180px;
+    top: 8%;
+    background: radial-gradient(
+        circle,
+        rgba(76,104,151,0.16),
+        rgba(35,49,77,0.06) 45%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.hero-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.hero h1 {
+    font-size: clamp(65px, 13vw, 155px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -8px;
+    position: relative;
+}
+
+.hero h1 span {
+    color: var(--accent);
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.hero-subtitle {
+    font-family: var(--serif);
+    font-size: clamp(19px, 3vw, 29px);
+    color: #a8adb5;
+    margin-top: 38px;
+    max-width: 570px;
+}
+
+.hero-description {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-top: 100px;
+    gap: 20px;
+}
+
+.hero-index {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+.scroll-link {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+/* INTRODUCTION */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 100px;
+}
+
+.intro-heading {
+    font-family: var(--serif);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.intro-content p {
+    color: #a8adb5;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.intro-signature {
+    margin-top: 38px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+}
+
+.intro-signature strong {
+    display: block;
+    font-weight: 400;
+    font-size: 15px;
+}
+
+.intro-signature span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* JOURNAL ENTRY */
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.entry-number {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.entry-date {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.entry-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 400;
+    line-height: 1.12;
+    max-width: 850px;
+    margin-top: 25px;
+}
+
+.entry-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.entry-body {
+    max-width: 730px;
+    margin-left: auto;
+}
+
+.entry-body h3 {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 400;
+    margin: 65px 0 20px;
+    color: var(--accent);
+}
+
+.entry-body p {
+    font-size: 14px;
+    line-height: 2.05;
+    color: #b6bbc3;
+    margin-bottom: 22px;
+}
+
+.entry-body blockquote {
+    margin: 48px 0;
+    padding: 10px 0 10px 28px;
+    border-left: 1px solid var(--accent);
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.entry-end {
+    margin-top: 65px;
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* NOTE */
+
+.note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 35px;
+    margin-top: 75px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 35px;
+}
+
+.note h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.note p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ARCHIVE */
+
+.archive-intro {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    margin-bottom: 18px;
+}
+
+.archive-description {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 500px;
+    margin-bottom: 55px;
+}
+
+.archive-list {
+    border-top: 1px solid var(--line);
+}
+
+.archive-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 100px;
+    gap: 25px;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding .3s;
+}
+
+.archive-item:hover {
+    padding-left: 12px;
+}
+
+.archive-item .date {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.archive-item h3 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.archive-item p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.archive-item .status {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 75px 0 35px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 40px;
+}
+
+.footer-title {
+    font-family: var(--serif);
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.2;
+    font-weight: 400;
+}
+
+.footer-title em {
+    color: var(--accent);
+}
+
+.footer-quote {
+    max-width: 280px;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-style: italic;
+}
+
+.footer-bottom {
+    margin-top: 100px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    nav {
+        padding: 18px 6%;
+    }
+
+    .nav-right {
+        gap: 15px;
+    }
+
+    .nav-right a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+
+    .hero h1 {
+        letter-spacing: -4px;
+    }
+
+    .hero-bottom {
+        margin-top: 70px;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .entry-header {
+        flex-direction: column;
+    }
+
+    .entry-body {
+        margin-left: 0;
+    }
+
+    .note {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .archive-item {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+    .archive-item .date {
+        grid-column: 1 / -1;
+    }
+
+    .archive-item .status {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .archive-item h3 {
+        font-size: 20px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        gap: 20px;
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#" class="nav-brand">NAXXATRA / REFLECTIONS</a>
+
+    <div class="nav-right">
+        <a href="#about">ABOUT</a>
+        <a href="#entry-zero">JOURNAL</a>
+        <a href="#archive">ARCHIVE</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero container">
+
+    <div class="hero-meta mono">
+        <span class="hero-dot"></span>
+        A PERSONAL INTELLECTUAL ARCHIVE
+    </div>
+
+    <h1>REFLECT<span>IONS.</span></h1>
+
+    <div class="hero-subtitle">
+        The observer is evolving.
+    </div>
+
+    <p class="hero-description">
+        Thoughts, observations, research, teaching and
+        discoveries from my journey at Naxxatra Sciences
+        and Collaborative Research.
+    </p>
+
+    <div class="hero-bottom">
+        <div class="hero-index">
+            FIELD JOURNAL / 2026 — PRESENT
+        </div>
+
+        <a href="#about" class="scroll-link">
+            EXPLORE THE ARCHIVE ↓
+        </a>
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+<div class="container">
+
+    <div class="section-label mono">
+        01 / THE OBSERVER
+    </div>
+
+    <div class="intro-grid reveal">
+
+        <h2 class="intro-heading">
+            An ongoing experiment
+            in <span class="accent">learning.</span>
+        </h2>
+
+        <div class="intro-content">
+
+            <p>
+                This is an evolving collection of thoughts,
+                observations, experiments and experiences
+                from my journey as a Research and Teaching
+                Fellow at Naxxatra Sciences and
+                Collaborative Research.
+            </p>
+
+            <p>
+                Working at the intersection of science,
+                education and research has continuously
+                challenged the way I understand knowledge,
+                communicate ideas and approach problems.
+            </p>
+
+            <p>
+                Some ideas become projects. Some become
+                questions. Some change completely.
+                Others remain unanswered.
+            </p>
+
+            <p>
+                Here, I document that process.
+            </p>
+
+            <p>
+                Not just what I do, but what I learn,
+                what I question, what I create and how
+                my thinking evolves along the way.
+            </p>
+
+            <div class="intro-signature">
+                <strong>Aditya</strong>
+                <span>
+                    Research & Teaching Fellow
+                    <br>
+                    Naxxatra Sciences and Collaborative Research
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+</section>
+
+
+<!-- ENTRY ZERO -->
+
+<section class="section" id="entry-zero">
+<div class="container">
+
+    <div class="section-label mono">
+        02 / FIRST REFLECTION
+    </div>
+
+    <div class="entry-header reveal">
+
+        <div>
+            <div class="entry-number">
+                ENTRY 00
+            </div>
+
+            <h2 class="entry-title">
+                From the Planck Cube
+                to a Wider Universe.
+            </h2>
+
+            <p class="entry-subtitle">
+                The beginning of a journey through research,
+                teaching and unexpected discoveries.
+            </p>
+        </div>
+
+        <div class="entry-date">
+            JULY 2026 — PRESENT
+        </div>
+
+    </div>
+
+
+    <article class="entry-body reveal">
+
+        <h3>The beginning</h3>
+
+        <p>
+            My journey at Naxxatra began in July 2026.
+            I came across an Instagram post announcing
+            that Naxxatra was looking for Research and
+            Teaching Fellows (RATFs). What caught my
+            attention was the opportunity to explore
+            research interests independently, document
+            ideas and become part of an immersive
+            fellowship.
+        </p>
+
+        <p>
+            At that point, I didn't quite know what
+            I was getting into.
+        </p>
+
+        <p>
+            I had never worked in educational design
+            or created learning modules. Until then,
+            my academic life had largely revolved
+            around studying physics.
+        </p>
+
+        <p>
+            During my M.Sc., I was deeply immersed in
+            high-energy physics, fascinated by the
+            theory of the smallest constituents of matter.
+        </p>
+
+        <p>
+            Sometimes, it felt as though I was trapped
+            inside a Planck-scale cube, constantly
+            exploring the microscopic world and its
+            underlying principles.
+        </p>
+
+        <blockquote>
+            If my M.Sc. was an exploration of the
+            smallest scales, Naxxatra offered an
+            opportunity to look outward.
+        </blockquote>
+
+        <p>
+            Then came Naxxatra.
+        </p>
+
+        <p>
+            This new environment introduced me to a
+            much wider perspective of science,
+            education, creativity and the world around us.
+            In a way, Naxxatra took me out of that cube.
+        </p>
+
+
+        <h3>Learning to create learning experiences</h3>
+
+        <p>
+            My initial responsibilities involved
+            creating learning modules and teaching
+            children. My first module was centred around
+            extreme habitats and space architecture.
+        </p>
+
+        <p>
+            Space is one of those subjects where it is
+            easy to lose yourself. The emptiness, the
+            distances, the possibility of other worlds
+            and the sheer scale of the universe can
+            take your imagination far beyond Earth.
+        </p>
+
+        <p>
+            While exploring these subjects, I came
+            across the Overview Effect — the profound
+            shift in perspective often experienced by
+            astronauts when they see Earth from space.
+        </p>
+
+        <p>
+            It made me think about perspective itself.
+            How do we introduce such enormous ideas to
+            children? How do we make them think beyond
+            their immediate surroundings? How do we
+            transform scientific information into an
+            experience that encourages them to ask questions?
+        </p>
+
+        <p>
+            That became an important part of my
+            responsibility: not simply teaching children
+            about space, but creating opportunities for
+            them to imagine, question and explore
+            the bigger picture.
+        </p>
+
+        <p>
+            I was learning how to teach while
+            simultaneously learning how to design
+            the experience of learning.
+        </p>
+
+
+        <h3>Somewhere between physics and everything else</h3>
+
+        <p>
+            My responsibilities have continued to evolve.
+            I have also taken on a lead role in content
+            and curriculum, exploring ways in which we
+            can communicate science, celebrate ideas
+            and create meaningful educational experiences.
+        </p>
+
+        <p>
+            One word that has particularly occupied
+            my mind is <span class="accent">ASYMMETRY.</span>
+        </p>
+
+        <p>
+            We are exploring how to build a learning
+            environment around this idea. For someone
+            whose M.Sc. thesis involved high-energy
+            particle physics, the term immediately
+            brings back familiar questions.
+        </p>
+
+        <p>
+            Matter and antimatter. Their apparent
+            imbalance in the observable universe.
+            Why does the universe contain so much
+            more matter than antimatter?
+        </p>
+
+        <p>
+            I find myself getting carried away by
+            these questions.
+        </p>
+
+        <p>
+            There is something exciting about
+            encountering a concept that connects
+            my previous academic interests with an
+            entirely new educational environment.
+        </p>
+
+        <p>
+            At the same time, I am balancing multiple
+            responsibilities: developing modules,
+            teaching, contributing to content and
+            curriculum, and exploring new ways to
+            communicate scientific ideas.
+        </p>
+
+
+        <h3>Discovering worlds outside physics</h3>
+
+        <p>
+            Before joining Naxxatra, most of my
+            intellectual attention was directed
+            towards physics. My questions revolved
+            around what to pursue next. A Ph.D.?
+            Research? Industry? Or perhaps building
+            something independently?
+        </p>
+
+        <p>
+            Now, my field of curiosity has expanded
+            considerably.
+        </p>
+
+        <p>
+            I find myself exploring economics,
+            kinetic cities, bio-inspired materials,
+            product design, website development
+            and even vibe coding.
+        </p>
+
+        <p>
+            My interactions with students have
+            introduced me to another unexpected
+            territory: Roblox.
+        </p>
+
+        <p>
+            Through friendly conversations and game
+            recommendations from the children I teach,
+            I have found myself exploring a gaming
+            and entertainment platform that I might
+            never have investigated otherwise.
+        </p>
+
+        <p>
+            These interactions remind me that learning
+            is not necessarily a one-directional process.
+            I may enter a classroom with something to
+            teach, but I frequently leave with something
+            new to explore.
+        </p>
+
+        <p>
+            Outside the classroom, attending science
+            talks and engaging with people across
+            Bengaluru has exposed me to conversations
+            about schools, universities, education systems,
+            business, money, communication and the many
+            ways people approach knowledge.
+        </p>
+
+        <p>
+            I am beginning to realise that understanding
+            science also involves understanding the
+            world in which science exists.
+        </p>
+
+
+        <h3>The person behind the designation</h3>
+
+        <p>
+            There have also been changes that are not
+            directly related to research or teaching.
+        </p>
+
+        <p>
+            I have started thinking about how I
+            communicate, how I present an idea,
+            how I organise my day and even how I dress.
+        </p>
+
+        <p>
+            These might seem like small details,
+            but they have become part of understanding
+            professional identity.
+        </p>
+
+        <p>
+            I am also a rapper by passion. Music gives
+            me a different space for expression,
+            sometimes with a language and attitude
+            that contrast with the careful communication
+            expected in science and education.
+        </p>
+
+        <p>
+            I have started thinking about these different
+            forms of expression and how context influences
+            the way we communicate.
+        </p>
+
+        <p>
+            I don't necessarily see them as contradictions.
+            I see them as different environments that
+            require different kinds of awareness.
+        </p>
+
+        <p>
+            Perhaps becoming a better communicator
+            involves understanding not only what we
+            want to say, but also how, where and why
+            we say it.
+        </p>
+
+
+        <h3>What this fellowship means to me</h3>
+
+        <p>
+            Honestly, I am proud of some of the decisions
+            I have been making lately.
+        </p>
+
+        <p>
+            This environment is inspiring, and I feel
+            that I am learning a great deal beyond
+            the boundaries of my formal academic training.
+        </p>
+
+        <p>
+            As an M.Sc. Physics graduate, pursuing
+            a Ph.D. and eventually working on something
+            of my own remain important long-term ambitions.
+        </p>
+
+        <p>
+            I see Naxxatra as a bridge in that journey —
+            an environment where I can develop skills,
+            explore unfamiliar domains, interact with
+            people and understand what it means to
+            translate ideas into something tangible.
+        </p>
+
+        <p>
+            I don't have everything figured out.
+            In fact, I think I have more questions
+            now than when I started.
+        </p>
+
+        <p>
+            But perhaps that is a good sign.
+        </p>
+
+        <p>
+            There is also a small personal connection
+            I find amusing. My name is Aditya, associated
+            with the Sun. Naxxatra brings to mind the
+            celestial world of stars and constellations.
+            Somewhere, I find myself connecting these
+            ideas symbolically.
+        </p>
+
+        <p>
+            Maybe it is just a coincidence, but I like
+            the thought that this chapter of my life
+            has brought me a little closer to exploring
+            the universe from a different perspective.
+        </p>
+
+        <blockquote>
+            The journey is still unfolding.
+            Better days, bigger questions and
+            new discoveries lie ahead.
+        </blockquote>
+
+        <div class="entry-end">
+            <span>END OF ENTRY 00</span>
+            <span>ADITYA / NAXXATRA</span>
+        </div>
+
+    </article>
+
+
+    <div class="note reveal">
+
+        <h3>A note on this archive.</h3>
+
+        <p>
+            REFLECTIONS is a personal record of my
+            experiences, thoughts and evolving
+            perspectives during my time at Naxxatra.
+            These are individual reflections and
+            exploratory ideas, not necessarily
+            institutional positions or official
+            statements of Naxxatra.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- ARCHIVE -->
+
+<section class="section" id="archive">
+<div class="container">
+
+    <div class="section-label mono">
+        03 / THE ARCHIVE
+    </div>
+
+    <h2 class="archive-intro reveal">
+        More questions. More entries.
+    </h2>
+
+    <p class="archive-description">
+        A growing chronological record of research,
+        teaching, ideas, observations and experiences.
+        The archive will evolve as the journey continues.
+    </p>
+
+    <div class="archive-list">
+
+        <div class="archive-item">
+            <div class="date">JUL — DEC 2026</div>
+            <div>
+                <h3>From the Planck Cube to a Wider Universe</h3>
+                <p>The beginning of the Naxxatra journey.</p>
+            </div>
+            <div class="status">PUBLISHED</div>
+        </div>
+
+        <div class="archive-item">
+            <div class="date">COMING NEXT</div>
+            <div>
+                <h3>The Classroom as a Research Environment</h3>
+                <p>Teaching, curiosity and the process of learning.</p>
+            </div>
+            <div class="status">UPCOMING</div>
+        </div>
+
+        <div class="archive-item">
+            <div class="date">COMING NEXT</div>
+            <div>
+                <h3>Asymmetry: A Familiar Mystery in a New Space</h3>
+                <p>Connecting particle physics with educational design.</p>
+            </div>
+            <div class="status">UPCOMING</div>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+    <div class="footer-top">
+
+        <h2 class="footer-title">
+            The work changes.<br>
+            The questions <em>evolve.</em>
+        </h2>
+
+        <p class="footer-quote">
+            "The observer is not outside the process
+            of discovery. The observer evolves with it."
+        </p>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <span>
+            REFLECTIONS / A PERSONAL ARCHIVE
+        </span>
+
+        <span>
+            ADITYA © 2026
+        </span>
+
+        <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
+            BACK TO TOP ↑
+        </a>
+
+    </div>
+
+</div>
+</footer>
+
+
+<!-- SCROLL REVEAL -->
+
+<script>
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
