@@ -1,26 +1,39 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Events — Naxxatra</title>
+<meta name="theme-color" content="#101a27">
+
+<title>Events & Encounters — Naxxatra Field</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* ================================
+   FONT
+================================ */
+
+@font-face {
+    font-family: "Old Newspaper";
+    src: url("https://raw.githubusercontent.com/aadityateja/dravya/main/assets/fonts/OldNewspaperTypes.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ================================
+   BASE
+================================ */
 
 :root {
-    --bg: #080a0e;
-    --surface: #10141b;
-    --text: #e8e9e6;
-    --muted: #858b96;
-    --faint: #424954;
-    --accent: #d4b77a;
-    --line: rgba(255,255,255,0.10);
-
-    --sans: 'DM Sans', sans-serif;
-    --serif: 'Playfair Display', serif;
-    --mono: 'DM Mono', monospace;
+    --background: #101a27;
+    --surface: #142131;
+    --border: rgba(255,255,255,0.13);
+    --text: #e8e8e2;
+    --muted: #929eaa;
+    --accent: #d6a96c;
 }
 
 * {
@@ -29,661 +42,643 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    background: var(--bg);
+    background: var(--background);
     color: var(--text);
-    font-family: var(--sans);
-    -webkit-font-smoothing: antialiased;
+    font-family: "Old Newspaper", Georgia, serif;
+    line-height: 1.7;
+    min-height: 100vh;
 }
 
-a {
-    color: inherit;
+/* ================================
+   PAGE CONTAINER
+================================ */
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* ================================
+   HEADER
+================================ */
+
+header {
+    padding: 75px 0 45px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 55px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.topline a {
+    color: var(--muted);
     text-decoration: none;
 }
 
-nav {
-    height: 72px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-}
-
-.nav-brand {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.nav-brand span {
+.topline a:hover {
     color: var(--accent);
-}
-
-.nav-links {
-    display: flex;
-    gap: 30px;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--muted);
-}
-
-.nav-links a:hover {
-    color: var(--accent);
-}
-
-.hero {
-    padding: 130px 7% 100px;
-    min-height: 570px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-    overflow: hidden;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 430px;
-    height: 430px;
-    border: 1px solid rgba(212,183,122,0.10);
-    border-radius: 50%;
-    right: 7%;
-    top: 15%;
-    box-shadow:
-        0 0 0 60px rgba(212,183,122,0.015),
-        0 0 0 120px rgba(212,183,122,0.012);
-    pointer-events: none;
 }
 
 .eyebrow {
     color: var(--accent);
-    font-family: var(--mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 3px;
-    margin-bottom: 28px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
 }
 
-.hero h1 {
-    font-size: clamp(65px, 11vw, 145px);
-    font-weight: 400;
-    letter-spacing: -8px;
-    line-height: 0.95;
-    position: relative;
-    z-index: 1;
-}
-
-.hero h1 span {
-    color: var(--accent);
-}
-
-.hero-description {
-    max-width: 490px;
-    margin-top: 35px;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.9;
-    font-weight: 300;
-    position: relative;
-    z-index: 1;
-}
-
-.hero-bottom {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 75px;
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--faint);
-    letter-spacing: 1px;
-}
-
-section {
-    padding: 100px 7%;
-}
-
-.section-label {
-    color: var(--accent);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 2px;
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: normal;
+    line-height: 1.1;
+    letter-spacing: -2px;
     margin-bottom: 22px;
 }
 
-.section-heading {
-    font-family: var(--serif);
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 400;
-    line-height: 1.3;
-}
-
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 100px;
-    border-bottom: 1px solid var(--line);
-}
-
-.about-copy {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 2;
-    font-weight: 300;
-}
-
-.about-copy p + p {
-    margin-top: 18px;
-}
-
-.featured {
-    border-bottom: 1px solid var(--line);
-}
-
-.featured-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    margin-bottom: 45px;
-}
-
-.featured-card {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    border: 1px solid var(--line);
-    background: var(--surface);
-}
-
-.featured-image {
-    min-height: 400px;
-    background: #151b23;
-    overflow: hidden;
-}
-
-.featured-image img {
-    width: 100%;
-    height: 100%;
-    min-height: 400px;
-    object-fit: cover;
-    display: block;
-}
-
-.image-placeholder {
-    height: 100%;
-    min-height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--faint);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.featured-content {
-    padding: 55px 45px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.event-meta {
-    font-family: var(--mono);
-    color: var(--accent);
-    font-size: 10px;
-    letter-spacing: 1px;
-    margin-bottom: 22px;
-}
-
-.featured-content h3 {
-    font-family: var(--serif);
-    font-size: 35px;
-    font-weight: 400;
-    line-height: 1.3;
-    margin-bottom: 22px;
-}
-
-.featured-content p {
-    font-size: 14px;
-    color: var(--muted);
+.intro {
+    max-width: 660px;
+    font-size: 17px;
+    color: #b2bdc7;
     line-height: 1.9;
 }
 
-.event-location {
-    margin-top: 35px;
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--faint);
-    letter-spacing: 1px;
-}
-
-.archive {
-    border-bottom: 1px solid var(--line);
-}
+/* ================================
+   SECTION INTRO
+================================ */
 
 .archive-heading {
     display: flex;
     justify-content: space-between;
-    align-items: end;
-    margin-bottom: 55px;
+    align-items: baseline;
+    margin: 40px 0 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
 }
 
-.archive-year {
-    font-family: var(--serif);
-    font-size: 30px;
-    color: var(--accent);
-    margin-bottom: 20px;
+.archive-heading h2 {
+    font-size: 23px;
+    font-weight: normal;
 }
 
-.event-row {
-    display: grid;
-    grid-template-columns: 110px 1fr 160px;
-    gap: 30px;
-    padding: 35px 0;
-    border-top: 1px solid var(--line);
-    align-items: start;
-    transition: padding 0.3s ease;
-}
-
-.event-row:hover {
-    padding-left: 12px;
-}
-
-.event-date {
-    font-family: var(--mono);
+.archive-heading span {
     color: var(--muted);
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.event-info h3 {
-    font-family: var(--serif);
-    font-size: 25px;
-    font-weight: 400;
-    margin-bottom: 12px;
-}
-
-.event-info p {
-    max-width: 600px;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-.event-type {
-    font-family: var(--mono);
-    color: var(--faint);
-    font-size: 10px;
-    text-align: right;
+    font-size: 12px;
     letter-spacing: 1px;
 }
 
-.event-gallery {
+/* ================================
+   PHOTO GRID
+================================ */
+
+.events-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 55px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 28px;
+    padding-bottom: 75px;
 }
 
-.gallery-item {
-    aspect-ratio: 4 / 3;
+.event-card {
+    min-width: 0;
     background: var(--surface);
-    overflow: hidden;
+    border: 1px solid var(--border);
+    padding: 11px;
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
 }
 
-.gallery-item img {
+.event-card:hover {
+    border-color: rgba(214,169,108,0.6);
+    transform: translateY(-3px);
+}
+
+/* IMAGE */
+
+.event-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0b131d;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.event-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
     transition: transform 0.5s ease;
 }
 
-.gallery-item:hover img {
-    transform: scale(1.04);
+.event-card:hover .event-image img {
+    transform: scale(1.025);
 }
 
-.gallery-placeholder {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--faint);
-    font-family: var(--mono);
-    font-size: 10px;
+/* DESCRIPTION */
+
+.event-info {
+    padding: 20px 12px 14px;
 }
 
-.note {
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 100px;
+.event-category {
+    color: var(--accent);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
 }
 
-.note blockquote {
-    font-family: var(--serif);
-    font-size: clamp(25px, 3vw, 36px);
-    line-height: 1.6;
-    font-style: italic;
+.event-info h3 {
+    font-size: 23px;
+    line-height: 1.35;
+    font-weight: normal;
+    margin-bottom: 10px;
 }
 
-.note-copy {
+.event-info p {
+    color: #aab5bf;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.event-location {
+    display: block;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 14px;
-    line-height: 2;
-}
-
-footer {
-    padding: 35px 7%;
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    color: var(--faint);
-    font-family: var(--mono);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 1px;
 }
 
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-@media(max-width: 750px) {
-    nav {
-        padding: 0 6%;
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 45px 0 35px;
     }
 
-    .nav-links {
-        gap: 14px;
-        font-size: 9px;
+    .topline {
+        margin-bottom: 40px;
+        font-size: 11px;
     }
 
-    .hero {
-        padding: 100px 6%;
+    h1 {
+        letter-spacing: -1px;
     }
 
-    .hero h1 {
-        letter-spacing: -4px;
+    .intro {
+        font-size: 15px;
     }
 
-    .hero::after {
-        width: 220px;
-        height: 220px;
-        right: -60px;
-        top: 25%;
-    }
-
-    section {
-        padding: 75px 6%;
-    }
-
-    .about,
-    .note {
+    .events-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 22px;
     }
 
-    .featured-card {
-        grid-template-columns: 1fr;
-    }
-
-    .featured-image,
-    .featured-image img,
-    .image-placeholder {
-        min-height: 250px;
-    }
-
-    .featured-content {
-        padding: 35px 25px;
-    }
-
-    .featured-header,
     .archive-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .event-row {
-        grid-template-columns: 65px 1fr;
-        gap: 15px;
-    }
-
-    .event-type {
-        grid-column: 2;
-        text-align: left;
+        margin-top: 30px;
     }
 
     .event-info h3 {
         font-size: 21px;
     }
 
-    .event-gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    footer {
-        padding: 30px 6%;
-        gap: 20px;
-        flex-wrap: wrap;
-    }
 }
+
 </style>
 </head>
 
 <body>
 
-<nav>
-    <a href="#" class="nav-brand">NAXXATRA <span>/</span> FIELD NOTES</a>
-    <div class="nav-links">
-        <a href="#about">ABOUT</a>
-        <a href="#featured">FEATURED</a>
-        <a href="#archive">ARCHIVE</a>
+<div class="container">
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="topline">
+        <a href="index.html">← Naxxatra Field</a>
+        <span>Personal Archive / 01</span>
     </div>
-</nav>
 
-<header class="hero">
-    <div class="eyebrow">A PERSONAL RECORD · 2026 — ONGOING</div>
+    <div class="eyebrow">Places · People · Experiences</div>
 
-    <h1>EVENT<span>S.</span></h1>
+    <h1>Events & Encounters</h1>
 
-    <p class="hero-description">
-        Places I have been. People I have met. Ideas I have encountered.
-        A record of the world beyond my desk, and everything it has made me think about.
+    <p class="intro">
+        A collection of moments from talks, workshops, screenings,
+        scientific gatherings and unexpected encounters.
+        Photographs from places I visit, people I meet and ideas
+        I come across along the way. Every experience leaves
+        something to think about.
     </p>
 
-    <div class="hero-bottom">
-        <span>FIELD NOTES / 001</span>
-        <span>BENGALURU, INDIA</span>
-    </div>
 </header>
 
-<section class="about reveal" id="about">
-    <div>
-        <div class="section-label">01 / THE PURPOSE</div>
-        <h2 class="section-heading">
-            Beyond the classroom. Beyond the familiar.
-        </h2>
-    </div>
 
-    <div class="about-copy">
-        <p>
-            Being part of Naxxatra has introduced me to a world of conversations,
-            events, institutions, people and ideas that I might not have encountered otherwise.
-        </p>
+<!-- ARCHIVE -->
 
-        <p>
-            Science talks, workshops, conferences, university visits, exhibitions
-            and unexpected conversations — each experience offers a different
-            way of looking at the world.
-        </p>
+<section>
 
-        <p>
-            This page is where I document those experiences. Not just where I went,
-            but what I observed, what I learned, who I met and what stayed with me.
-        </p>
-    </div>
-</section>
-
-<section class="featured reveal" id="featured">
-    <div class="featured-header">
-        <div>
-            <div class="section-label">02 / IN FOCUS</div>
-            <h2 class="section-heading">A moment worth remembering.</h2>
-        </div>
-        <div class="event-meta">FEATURED EXPERIENCE</div>
-    </div>
-
-    <article class="featured-card">
-        <div class="featured-image">
-            <!-- Replace with your photograph -->
-            <div class="image-placeholder">FEATURED EVENT PHOTOGRAPH</div>
-        </div>
-
-        <div class="featured-content">
-            <div class="event-meta">DATE · EVENT TYPE · LOCATION</div>
-
-            <h3>Your featured event title goes here.</h3>
-
-            <p>
-                Write a short introduction to the event. What was it about?
-                Why did you attend? What was the most interesting moment?
-                What made this experience worth documenting?
-            </p>
-
-            <div class="event-location">
-                LOCATION / INSTITUTION
-            </div>
-        </div>
-    </article>
-</section>
-
-<section class="archive reveal" id="archive">
     <div class="archive-heading">
-        <div>
-            <div class="section-label">03 / THE JOURNAL</div>
-            <h2 class="section-heading">The event archive.</h2>
-        </div>
-        <div class="event-meta">CHRONOLOGICAL RECORD</div>
+        <h2>Field Notes</h2>
+        <span>PHOTOGRAPHIC RECORD</span>
     </div>
 
-    <div class="archive-year">2026</div>
 
-    <!-- Duplicate this article for every new event -->
+    <div class="events-grid">
 
-    <article class="event-row">
-        <div class="event-date">DD / MM<br>2026</div>
 
-        <div class="event-info">
-            <h3>Event title goes here</h3>
-            <p>
-                A brief description of the event and your experience.
-                Mention an interesting discussion, a person you encountered,
-                or an idea that made you think.
-            </p>
-        </div>
+        <!-- 01 WHAT IS NOTHING -->
 
-        <div class="event-type">SCIENCE TALK</div>
-    </article>
+        <article class="event-card">
 
-    <article class="event-row">
-        <div class="event-date">DD / MM<br>2026</div>
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/whatisnothingtalkbyjamesaticts.jpg"
+                alt="James Beacham speaking at ICTS"
+                loading="lazy">
+            </div>
 
-        <div class="event-info">
-            <h3>Another experience</h3>
-            <p>
-                Describe the place, the people, and something you took away
-                from the experience.
-            </p>
-        </div>
+            <div class="event-info">
 
-        <div class="event-type">WORKSHOP</div>
-    </article>
+                <div class="event-category">Talk · Storytelling</div>
 
-    <article class="event-row">
-        <div class="event-date">DD / MM<br>2026</div>
+                <h3>What Is Nothing?</h3>
 
-        <div class="event-info">
-            <h3>Another event title</h3>
-            <p>
-                Your observations and reflections go here.
-            </p>
-        </div>
+                <p>
+                    A talk by James Beacham at ICTS that turned
+                    an abstract idea into an extraordinary
+                    storytelling experience. I was fascinated
+                    by how he opened and concluded the talk
+                    through stories. Later, I got to meet him
+                    and share my own interest in storytelling.
+                </p>
 
-        <div class="event-type">INSTITUTIONAL VISIT</div>
-    </article>
+                <span class="event-location">
+                    ICTS · BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 02 MEETING JAMES -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/withjames.jpg"
+                alt="Meeting James Beacham"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">People · Conversations</div>
+
+                <h3>An Encounter with James</h3>
+
+                <p>
+                    A photograph from meeting James Beacham
+                    after his talk. We spoke about storytelling,
+                    communicating science and the art of
+                    bringing an audience into an idea.
+                </p>
+
+                <span class="event-location">
+                    ICTS · BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 03 BLENDER -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/workingonblender.jpg"
+                alt="Working on a Blender project"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Creative Practice · Learning</div>
+
+                <h3>Learning to Expand</h3>
+
+                <p>
+                    Somewhere between physics, imagination
+                    and a 3D workspace. Exploring Blender,
+                    learning new tools and discovering ways
+                    to expand ideas beyond the page.
+                </p>
+
+                <span class="event-location">
+                    WORK IN PROGRESS
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 04 KAAPI WITH KURIOSITY -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/atjnptalk.jpg"
+                alt="A moment at Jawaharlal Nehru Planetarium"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Public Science · Curiosity</div>
+
+                <h3>What's Life, Though?</h3>
+
+                <p>
+                    A still from one of the Kaapi with Kuriosity
+                    gatherings. A question about life, a room
+                    full of curious minds and another afternoon
+                    spent thinking about the universe.
+                </p>
+
+                <span class="event-location">
+                    JAWAHARLAL NEHRU PLANETARIUM · BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 05 SAURABH SINGH -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/atjnptalkbyrrisourabh.jpg"
+                alt="Saurabh Singh speaking at Jawaharlal Nehru Planetarium"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Astronomy · Exploration</div>
+
+                <h3>Chasing the Cosmic Dawn</h3>
+
+                <p>
+                    Saurabh Singh of Raman Research Institute
+                    shared his Arctic research adventure and
+                    the quest to detect signals from the first
+                    stars and galaxies. A glimpse into the
+                    challenges of doing astronomy in one of
+                    Earth's most extreme environments.
+                </p>
+
+                <span class="event-location">
+                    JAWAHARLAL NEHRU PLANETARIUM · BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 06 PARAM / NAXXATRA -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/atparamwithnaxxatrafounder.jpg"
+                alt="Meeting Naxxatra founder Sitara at Parsec"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Naxxatra · Beginnings</div>
+
+                <h3>One of the First Offline Meetings</h3>
+
+                <p>
+                    One of my first offline meetings with
+                    Sitara, founder of Naxxatra Sciences.
+                    Conversations, ideas and the beginning
+                    of getting to know the people behind
+                    the work.
+                </p>
+
+                <span class="event-location">
+                    PARSEC · JAYANAGAR, BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 07 IISc FEYNMAN INTEGRAL -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/iiscfeynmanintegralbootcamp.jpg"
+                alt="Feynman integral bootcamp at IISc"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Physics · Workshop</div>
+
+                <h3>Into the Feynman Integral</h3>
+
+                <p>
+                    Attending a bootcamp on Feynman integrals
+                    at the Centre for High Energy Physics,
+                    IISc. I had always wanted to attend a
+                    lecture at IISc. It was wonderful to
+                    finally experience one.
+                </p>
+
+                <span class="event-location">
+                    CENTRE FOR HIGH ENERGY PHYSICS · IISc
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 08 JAMES STORYTELLING -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/jamesicts.jpg"
+                alt="James Beacham during his storytelling talk"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Science Communication · Stories</div>
+
+                <h3>The Art of Telling a Story</h3>
+
+                <p>
+                    A moment from James Beacham's masterclass
+                    in storytelling. Science is full of
+                    remarkable ideas, but finding the right
+                    way to tell their stories can make
+                    all the difference.
+                </p>
+
+                <span class="event-location">
+                    ICTS · BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 09 JUST SCIENCE GUY THINGS -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/justscienceguythings.jpg"
+                alt="A quiet afternoon at a cafe"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Everyday Moments · Science</div>
+
+                <h3>Just Science Guy Things</h3>
+
+                <p>
+                    A Tuesday forenoon, a cosy café,
+                    ambient music drifting through space
+                    and probably a mind wandering somewhere
+                    between physics and everything else.
+                </p>
+
+                <span class="event-location">
+                    BENGALURU
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- 10 THE PEACE PARTICLE -->
+
+        <article class="event-card">
+
+            <div class="event-image">
+                <img
+                src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/peaceparticlescreeningatjnp.jpg"
+                alt="The Peace Particle documentary screening at JNP"
+                loading="lazy">
+            </div>
+
+            <div class="event-info">
+
+                <div class="event-category">Documentary · Science Diplomacy</div>
+
+                <h3>The Peace Particle</h3>
+
+                <p>
+                    Eighteen years after the LHC's first
+                    beam circulated its 27-kilometre ring,
+                    I watched The Peace Particle at JNP.
+                    The screening was followed by a panel
+                    on science diplomacy featuring
+                    Dr. Archana Sharma and Prof. Annapurni
+                    Subramaniam.
+                </p>
+
+                <span class="event-location">
+                    JAWAHARLAL NEHRU PLANETARIUM · 10 SEPTEMBER 2026
+                </span>
+
+            </div>
+
+        </article>
+
+
+    </div>
 
 </section>
 
-<section class="reveal">
-    <div class="section-label">04 / MOMENTS</div>
-    <h2 class="section-heading">A few frames from the journey.</h2>
 
-    <div class="event-gallery">
-        <div class="gallery-item">
-            <div class="gallery-placeholder">PHOTOGRAPH 01</div>
-        </div>
-        <div class="gallery-item">
-            <div class="gallery-placeholder">PHOTOGRAPH 02</div>
-        </div>
-        <div class="gallery-item">
-            <div class="gallery-placeholder">PHOTOGRAPH 03</div>
-        </div>
-    </div>
-</section>
-
-<section class="note reveal">
-    <div>
-        <div class="section-label">05 / A PERSONAL NOTE</div>
-        <h2 class="section-heading">The world is a classroom.</h2>
-    </div>
-
-    <div>
-        <blockquote>
-            "Sometimes the most interesting thing you bring back from an event
-            is not what was presented, but the question you never thought to ask."
-        </blockquote>
-
-        <p class="note-copy" style="margin-top:30px;">
-            These are personal experiences and observations documented during
-            my journey as a Research and Teaching Fellow at Naxxatra Sciences
-            and Collaborative Research. The reflections expressed here are my own.
-        </p>
-    </div>
-</section>
+<!-- FOOTER -->
 
 <footer>
-    <span>NAXXATRA / FIELD NOTES</span>
-    <span>PLACES · PEOPLE · IDEAS</span>
-    <span>2026 — ONGOING</span>
+
+    <div class="footer-content">
+
+        <span>NAxxATRA FIELD · PERSONAL ARCHIVE</span>
+
+        <span>OBSERVE · LEARN · EXPLORE</span>
+
+    </div>
+
 </footer>
 
-<script>
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach(element => {
-    observer.observe(element);
-});
-</script>
+</div>
 
 </body>
 </html>
