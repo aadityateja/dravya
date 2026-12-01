@@ -1,427 +1,608 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070b12">
-  <meta name="description" content="Naxxatra Field — a personal record of research, teaching, science communication and learning at Naxxatra Sciences and Collaborative Research.">
-  <title>NAXXATRA FIELD — Aditya</title>
-  <style>
-    @font-face {
-      font-family: "Old Newspaper";
-      src: url("https://raw.githubusercontent.com/aadityateja/dravya/main/assets/fonts/OldNewspaperTypes.ttf") format("truetype");
-      font-display: swap;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Naxxatra Field — a personal record of research, teaching, science communication and learning at Naxxatra Sciences and Collaborative Research.">
 
-    :root {
-  --background: #d8c9b8;
-  --surface: #f4eee6;
-  --surface-light: #e8ddd0;
-  --line: rgba(65, 48, 34, 0.20);
-  --text: #29231e;
-  --muted: #71665c;
-  --blue: #d66b2f;
-  --cyan: #ed985d;
-  --width: 1120px;
+<title>Naxxatra Field</title>
+
+<style>
+@font-face {
+    font-family: "Old Newspaper";
+    src: url("https://raw.githubusercontent.com/aadityateja/dravya/main/assets/fonts/OldNewspaperTypes.ttf") format("truetype");
+    font-display: swap;
 }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 15px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .mono, .eyebrow, .top-link, .page-number, .door-index, footer {
-      font-family: "Courier New", Courier, monospace;
-    }
-    .shell { width: min(var(--width), calc(100% - 64px)); margin: 0 auto; }
+/* =================================
+   COLOUR SYSTEM
+================================= */
 
-    header {
-      height: 70px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+:root {
+    --background: #08090d;
+    --surface: #111722;
+    --surface-light: #192536;
+
+    --text: #f4f6fa;
+    --muted: #bdc6d3;
+
+    --orange: #ff8738;
+    --blue: #63a9ff;
+
+    --line: rgba(255,255,255,0.14);
+    --width: 1120px;
+}
+
+/* =================================
+   RESET
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =================================
+   VIDEO BACKGROUND
+================================= */
+
+.background-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    opacity: 0.34;
+    pointer-events: none;
+}
+
+.video-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8,9,13,0.72) 0%,
+            rgba(8,9,13,0.83) 45%,
+            rgba(8,9,13,0.96) 100%
+        ),
+        radial-gradient(
+            circle at 75% 25%,
+            rgba(255,135,56,0.08),
+            transparent 40%
+        );
+}
+
+/* =================================
+   GENERAL LAYOUT
+================================= */
+
+.container {
+    width: min(var(--width), calc(100% - 48px));
+    margin: 0 auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    position: relative;
+    z-index: 5;
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+    width: min(var(--width), calc(100% - 48px));
+    margin: auto;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    font-family: "Old Newspaper", Georgia, serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.top-link {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.25s ease;
+}
+
+.top-link:hover {
+    color: var(--orange);
+}
+
+/* =================================
+   HERO
+================================= */
+
+.hero {
+    min-height: 690px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(var(--width), calc(100% - 48px));
+    margin: 0 auto;
+    padding: 110px 0 120px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 470px;
+    height: 470px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    right: -105px;
+    top: 70px;
+    box-shadow:
+        0 0 0 55px rgba(99,169,255,0.035),
+        0 0 0 110px rgba(255,135,56,0.025);
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-family: "Old Newspaper", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(62px, 10vw, 118px);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    margin: 0;
+    max-width: 850px;
+    color: var(--text);
+}
+
+h1 span {
+    display: block;
+    color: var(--orange);
+}
+
+.hero-copy {
+    max-width: 570px;
+    margin-top: 35px;
+    color: #d0d7e2;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+    color: var(--muted);
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-meta span::before {
+    content: "— ";
+    color: var(--orange);
+}
+
+/* =================================
+   SECTION STRUCTURE
+================================= */
+
+section {
+    position: relative;
+    z-index: 1;
+}
+
+.section {
+    padding: 110px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 35px;
+    margin-bottom: 55px;
+}
+
+.page-number {
+    color: var(--blue);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+}
+
+.section-title {
+    font-family: "Old Newspaper", Georgia, serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--text);
+}
+
+.section-intro {
+    max-width: 600px;
+    color: var(--muted);
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+/* =================================
+   PROSE
+================================= */
+
+.prose {
+    max-width: 760px;
+    margin-left: 215px;
+    color: #d0d7e2;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.prose p {
+    margin: 0 0 22px;
+}
+
+.prose strong {
+    color: var(--orange);
+    font-weight: 500;
+}
+
+.statement {
+    margin: 48px 0 0 215px;
+    padding: 25px 30px;
+    max-width: 760px;
+    border-left: 2px solid var(--orange);
+    background: linear-gradient(
+        100deg,
+        rgba(255,135,56,0.12),
+        rgba(17,23,34,0.65)
+    );
+    color: var(--text);
+    font-size: clamp(19px,2.5vw,27px);
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+.statement span {
+    color: var(--orange);
+}
+
+/* =================================
+   IMAGE
+================================= */
+
+.field-image {
+    margin: 55px 0 0 215px;
+    max-width: 760px;
+    border: 1px solid var(--line);
+    background: rgba(17,23,34,0.7);
+    padding: 12px;
+}
+
+.field-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.field-image figcaption {
+    padding: 13px 5px 3px;
+    color: var(--muted);
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+/* =================================
+   ROLE / DETAILS
+================================= */
+
+.role-list {
+    margin-left: 215px;
+    max-width: 760px;
+    border-top: 1px solid var(--line);
+}
+
+.role-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 25px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.role-item strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.role-item span {
+    color: var(--orange);
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+}
+
+/* =================================
+   DOOR / PAGE LINKS
+================================= */
+
+.door-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 45px;
+}
+
+.door {
+    position: relative;
+    display: block;
+    padding: 30px;
+    min-height: 190px;
+    border: 1px solid var(--line);
+    background: rgba(17,23,34,0.72);
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.door:hover {
+    background: rgba(25,37,54,0.9);
+    border-color: rgba(255,135,56,0.55);
+    transform: translateY(-3px);
+}
+
+.door-index {
+    color: var(--blue);
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+.door-title {
+    display: block;
+    margin-top: 24px;
+    font-family: "Old Newspaper", Georgia, serif;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--text);
+    transition: color 0.25s ease;
+}
+
+.door:hover .door-title {
+    color: var(--orange);
+}
+
+.door-description {
+    display: block;
+    margin-top: 12px;
+    max-width: 380px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.door-arrow {
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    color: var(--orange);
+    font-size: 20px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    position: relative;
+    z-index: 1;
+    padding: 35px 0;
+    color: var(--muted);
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.footer-inner {
+    width: min(var(--width), calc(100% - 48px));
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+footer span {
+    color: var(--orange);
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 760px) {
+
+    .container,
+    .header-inner,
+    .hero-inner,
+    .footer-inner {
+        width: min(100% - 36px, var(--width));
     }
-    .brand {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 13px;
-      letter-spacing: 2.5px;
-      font-weight: bold;
-    }
-    .brand span { color: var(--blue); }
-    .top-link {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-    .top-link:hover, .door:hover .door-title { color: var(--blue); }
 
     .hero {
-      min-height: 590px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 105px 0 90px;
-      position: relative;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
+        min-height: 620px;
     }
+
+    .hero-inner {
+        padding: 100px 0;
+    }
+
     .hero::after {
-      content: "";
-      position: absolute;
-      width: 470px;
-      height: 470px;
-      border: 1px solid rgba(131,181,255,.13);
-      border-radius: 50%;
-      right: -105px;
-      top: 70px;
-      border: 1px solid rgba(214,107,47,.20);
-box-shadow:
-  0 0 0 55px rgba(214,107,47,.045),
-  0 0 0 110px rgba(214,107,47,.025);
-      pointer-events: none;
+        width: 300px;
+        height: 300px;
+        right: -180px;
+        top: 80px;
     }
-    .eyebrow {
-      color: var(--blue);
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-    h1 {
-      position: relative;
-      z-index: 1;
-      margin: 25px 0 22px;
-      font-size: clamp(58px, 10vw, 112px);
-      line-height: .92;
-      letter-spacing: -7px;
-      font-weight: 500;
-      font-family: "Old Newspaper", Georgia, serif;
-      letter-spacing: -2px;
-    }
-    h1 span { display: block; color: #83a9d9; }
-    .hero-copy {
-      position: relative;
-      z-index: 1;
-      max-width: 590px;
-      color: #aab8ca;
-      font-size: 18px;
-      font-weight: 300;
-    }
-    .hero-meta {
-      display: flex;
-      gap: 30px;
-      flex-wrap: wrap;
-      margin-top: 55px;
-      color: var(--muted);
-      font: 10px "Courier New", Courier, monospace;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .hero-meta span::before { content: "— "; color: var(--blue); }
 
-    main section { padding: 90px 0; border-bottom: 1px solid var(--line); }
-    .section-head {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 35px;
-      margin-bottom: 42px;
-      align-items: start;
+    .section {
+        padding: 75px 0;
     }
-    .page-number { color: var(--blue); font-size: 11px; letter-spacing: 1.5px; padding-top: 10px; }
-    h2 {
-      font-family: "Old Newspaper", Georgia, serif;
-      margin: 0 0 14px;
-      font-size: clamp(30px, 4vw, 45px);
-      font-weight: 400;
-      letter-spacing: -1.7px;
-      line-height: 1.15;
-    }
-    .section-intro { max-width: 690px; color: var(--muted); margin: 0; }
-    .prose { max-width: 760px; margin-left: 215px; color: #aebccd; }
-    .prose p { margin: 0 0 20px; }
-    .prose strong { color: var(--text); font-weight: 500; }
-    .statement {
-      margin: 48px 0 0 215px;
-      padding: 25px 30px;
-      max-width: 760px;
-      border-left: 2px solid var(--blue);
-      background: linear-gradient(
-  100deg,
-  rgba(214,107,47,.16),
-  rgba(244,238,230,.55)
-);
-      color: #dce9fa;
-      font-size: clamp(19px, 2.5vw, 27px);
-      line-height: 1.5;
-      font-weight: 300;
-    }
-    .statement span { color: var(--blue); }
 
-    .field-image {
-      margin: 42px 0 0 215px;
-      max-width: 760px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+    .section-heading {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 35px;
     }
-    .field-image img { display:block; width:100%; aspect-ratio: 16 / 7; object-fit:cover; filter:saturate(.82); }
-    .field-image figcaption { padding: 12px 15px; color:var(--muted); font:10px "Courier New",monospace; letter-spacing:1px; text-transform:uppercase; }
 
-    .role-layout {
-      margin-left: 215px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      max-width: 760px;
+    .prose,
+    .statement,
+    .field-image,
+    .role-list {
+        margin-left: 0;
     }
+
+    .door-grid {
+        grid-template-columns: 1fr;
+    }
+
     .role-item {
-      padding: 22px 23px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      min-height: 145px;
+        grid-template-columns: 1fr;
+        gap: 8px;
     }
-    .role-item .eyebrow { font-size: 9px; }
-    .role-item h3 { margin: 13px 0 7px; font-size: 17px; font-weight: 400; }
-    .role-item p { margin: 0; color: var(--muted); font-size: 13px; }
 
-    .doors { padding: 90px 0 100px; }
-    .doors-heading { display: flex; justify-content: space-between; gap: 30px; align-items: end; margin-bottom: 35px; }
-    .doors-heading h2 { margin-bottom: 0; }
-    .doors-heading p { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; }
-    .door-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
-    .door {
-      min-height: 235px;
-      padding: 27px;
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      transition: background .2s ease, border-color .2s ease;
+    .hero-meta {
+        gap: 12px;
+        flex-direction: column;
     }
-    .door:last-child { border-right: 0; }
-    .door:hover { background: var(--surface); }
-    .door-index { color: var(--blue); font-size: 11px; letter-spacing: 1px; }
-    .door-title {
-      font-family: "Old Newspaper", Georgia, serif; font-size: 25px; font-weight: 400; margin: 30px 0 8px; transition: color .2s ease; }
-    .door p { margin: 0; color: var(--muted); font-size: 13px; }
-    .door-arrow { margin-top: auto; padding-top: 25px; color: var(--blue); font: 12px "Courier New", Courier, monospace; }
+}
 
-    footer {
-      padding: 30px 0 40px;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: #6f8096;
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
-    footer strong { color: var(--blue); font-weight: 400; }
 
-    @media (max-width: 760px) {
-      .shell { width: min(100% - 40px, var(--width)); }
-      .hero { min-height: 540px; padding: 90px 0 70px; }
-      .hero::after { width: 300px; height: 300px; right: -190px; top: 100px; }
-      h1 { letter-spacing: -4px; }
-      .section-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
-      .prose, .statement, .role-layout, .field-image { margin-left: 0; }
-      .role-layout { grid-template-columns: 1fr; }
-      .doors-heading { display: block; }
-      .doors-heading p { margin-top: 15px; }
-      .door-grid { grid-template-columns: 1fr; }
-      .door { min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .door:last-child { border-bottom: 0; }
-      footer { flex-direction: column; }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <header class="shell">
-    <a class="brand" href="index.html">NAXXATRA <span>/</span> FIELD</a>
-    <a class="top-link" href="#about">A PERSONAL FIELD RECORD ↘</a>
-  </header>
 
-  <div class="hero shell">
-    <div class="eyebrow">Research · Teaching · Exploration</div>
-    <h1>NAXXATRA <span>FIELD.</span></h1>
-    <p class="hero-copy">
-      A record of my time at Naxxatra Sciences and Collaborative Research —
-      the ideas I explore, the learning experiences I create, the people I meet,
-      and the ways science continues to change how I see the world.
-    </p>
-    <div class="hero-meta">
-      <span>Aditya</span>
-      <span>Research &amp; Teaching Fellow</span>
-      <span>Bengaluru, India</span>
+<!-- VIDEO BACKGROUND -->
+<video class="background-video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/dravya_vacuum_fluctuation_10s.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <a href="index.html" class="brand">NAXXATRA <span>FIELD</span></a>
+        <a href="index.html" class="top-link">Personal Field Archive</a>
     </div>
-  </div>
+</header>
 
-  <main>
-    <section id="about">
-      <div class="shell">
-        <div class="section-head">
-          <div class="page-number">01 / THE PLACE</div>
-          <div>
-            <h2>A constellation of curious minds.</h2>
-            <p class="section-intro">
-              Naxxatra is a space for people who are curious about how the world works —
-              bringing together science, research, education and collaboration.
-            </p>
-          </div>
-        </div>
-        <div class="prose">
-          <p>
-            The idea of a constellation feels fitting: individual minds, questions and
-            interests connected by a shared desire to understand. At Naxxatra Sciences
-            and Collaborative Research, learning is not limited to receiving information.
-            It can begin with a question, grow through discussion, and take shape through
-            experiments, projects and the exchange of ideas.
-          </p>
-          <p>
-            I joined because I wanted to experience science beyond the boundaries of a
-            conventional classroom — to work with curious learners, communicate ideas,
-            design ways to explore them, and keep learning alongside the people I teach.
-          </p>
-        </div>
-        <div class="statement">
-          Curiosity connects the dots. Collaboration turns them into a <span>constellation.</span>
-        </div>
-        <figure class="field-image">
-          <img src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/naxxatralogo.png" 
-        </figure>
-      </div>
-    </section>
+<!-- HERO -->
+<main>
 
-    <section id="physics">
-      <div class="shell">
-        <div class="section-head">
-          <div class="page-number">02 / THE CONNECTION</div>
-          <div>
-            <h2>From studying physics to sharing the process of discovery.</h2>
-            <p class="section-intro">
-              My academic background shapes the questions I bring into teaching, research
-              communication and the design of learning experiences.
-            </p>
-          </div>
-        </div>
-        <div class="prose">
-          <p>
-            I completed my <strong>M.Sc. in Physics</strong>, where I learned to approach
-            nature through observation, mathematical descriptions and physical models.
-            My academic journey brought me close to the language of particles, fields,
-            interactions and the large-scale universe.
-          </p>
-          <p>
-            At Naxxatra, I get to take that way of thinking into a different setting.
-            A concept that appears familiar in a textbook becomes a new challenge when
-            it has to be explained, questioned, visualised or explored by a student.
-            It asks me to return to the fundamentals — and sometimes to understand them
-            more clearly than before.
-          </p>
-          <p>
-            The connection is not simply that I teach physics. It is that physics has
-            influenced how I ask questions, build explanations and stay comfortable
-            with not knowing everything yet.
-          </p>
-        </div>
-      </div>
-    </section>
+<section class="hero">
+    <div class="hero-inner">
 
-    <section id="role">
-      <div class="shell">
-        <div class="section-head">
-          <div class="page-number">03 / MY ROLE</div>
-          <div>
-            <h2>Research &amp; Teaching Fellow.</h2>
-            <p class="section-intro">
-              My role sits at the intersection of scientific learning, educational design
-              and communication.
-            </p>
-          </div>
-        </div>
-        <div class="prose">
-          <p>
-            I work on developing and facilitating science-learning experiences that
-            encourage students to investigate ideas rather than only memorise answers.
-            This involves translating scientific concepts into sessions, activities and
-            resources that invite participation and make room for questions.
-          </p>
-        </div>
-        <div class="role-layout">
-          <article class="role-item">
-            <div class="eyebrow">01 / LEARNING DESIGN</div>
-            <h3>Plan and build modules</h3>
-            <p>Shape session plans, objectives, activities and learning pathways around scientific questions.</p>
-          </article>
-          <article class="role-item">
-            <div class="eyebrow">02 / TEACHING</div>
-            <h3>Facilitate exploration</h3>
-            <p>Guide discussions, demonstrations and collaborative activities with learners.</p>
-          </article>
-          <article class="role-item">
-            <div class="eyebrow">03 / SCIENCE COMMUNICATION</div>
-            <h3>Make ideas accessible</h3>
-            <p>Create presentations and supporting material that help communicate complex ideas clearly.</p>
-          </article>
-          <article class="role-item">
-            <div class="eyebrow">04 / RESEARCH &amp; REFLECTION</div>
-            <h3>Keep asking better questions</h3>
-            <p>Connect classroom ideas to wider scientific thinking, and reflect on what the process teaches me.</p>
-          </article>
-        </div>
-        <div class="statement">
-          I am here not only to explain what we know, but to help create the conditions
-          in which <span>new questions can emerge.</span>
-        </div>
-      </div>
-    </section>
+        <div class="eyebrow">NAXXATRA SCIENCES & COLLABORATIVE RESEARCH</div>
 
-    <section class="doors" id="archive">
-      <div class="shell">
-        <div class="doors-heading">
-          <div>
-            <div class="page-number">04 / EXPLORE THE FIELD</div>
-            <h2>Three ways into the archive.</h2>
-          </div>
-          <p>This field is organised as an evolving record — the work, the learning, and the experiences around it.</p>
-        </div>
-        <div class="door-grid">
-          <a class="door" href="modules.html">
-            <div class="door-index">01 — MODULES</div>
-            <div class="door-title">The Modules</div>
-            <p>Plans, objectives, classroom experiences, presentations, activities, quizzes, images and videos.</p>
-            <div class="door-arrow">ENTER MODULES ↗</div>
-          </a>
-          <a class="door" href="reflections.html">
-            <div class="door-index">02 — REFLECTIONS</div>
-            <div class="door-title">Reflections</div>
-            <p>What I am learning through this role, how my thinking is changing, and questions I am carrying forward.</p>
-            <div class="door-arrow">READ REFLECTIONS ↗</div>
-          </a>
-          <a class="door" href="events.html">
-            <div class="door-index">03 — EVENTS</div>
-            <div class="door-title">Events &amp; Encounters</div>
-            <p>Seminars, visits, talks and scientific gatherings — with notes and photographs from the field.</p>
-            <div class="door-arrow">EXPLORE EVENTS ↗</div>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+        <h1>
+            Naxxatra
+            <span>Field.</span>
+        </h1>
 
-  <footer class="shell">
-    <div><strong>NAXXATRA FIELD</strong> / A PERSONAL RECORD</div>
-    <div>RESEARCH · TEACHING · CONTINUOUS LEARNING</div>
-    <div>ADITYA / 2026</div>
-  </footer>
+        <div class="hero-copy">
+            A personal record of research, teaching, science communication and learning at Naxxatra Sciences and Collaborative Research.
+        </div>
+
+        <div class="hero-meta">
+            <span>Research</span>
+            <span>Teaching</span>
+            <span>Exploration</span>
+        </div>
+
+    </div>
+</section>
+
+<!--
+    IMPORTANT:
+    Keep the original sections and their exact text content below.
+    The CSS above provides the shared black, white and orange visual identity.
+-->
+
+<!-- PASTE YOUR ORIGINAL SECTIONS HERE -->
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div>NAXXATRA FIELD</div>
+        <div>OBSERVE <span>·</span> LEARN <span>·</span> EXPLORE</div>
+    </div>
+</footer>
+
 </body>
 </html>
