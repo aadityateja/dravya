@@ -168,24 +168,31 @@ h1 {
 
 /* IMAGE */
 
+/* IMAGE — ORIGINAL PROPORTIONS */
+
 .event-image {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: auto;
     overflow: hidden;
-    background: #0b131d;
+    background: #08090d;
     border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
 }
 
 .event-image img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
     transition: transform 0.5s ease;
 }
 
 .event-card:hover .event-image img {
-    transform: scale(1.025);
+    transform: scale(1.015);
 }
 
 /* DESCRIPTION */
@@ -510,10 +517,7 @@ footer {
 
 <section>
 
-    <div class="archive-heading">
-        <h2>Field Notes</h2>
-        <span>PHOTOGRAPHIC RECORD</span>
-    </div>
+    
 
 
     <div class="events-grid">
@@ -870,11 +874,11 @@ footer {
 
     <div class="footer-content">
 
-        <span>NAxxATRA FIELD · PERSONAL ARCHIVE</span>
+    <span>NAxxATRA FIELD</span>
 
-        <span>OBSERVE · LEARN · EXPLORE</span>
+    <span>EVENTS & ENCOUNTERS</span>
 
-    </div>
+</div>
 
 </footer>
 
@@ -889,7 +893,7 @@ footer {
     <div class="gallery-content">
 
         <div class="gallery-topbar">
-            <span>NAxxATRA FIELD / PHOTOGRAPHIC ARCHIVE</span>
+            <span>NAxxATRA FIELD </span>
 
             <button class="gallery-close"
                     onclick="closeGallery()"
@@ -1175,7 +1179,5 @@ galleryViewer.addEventListener("click", event => {
 });
 </script>
 
-</body>
-</html>
 </body>
 </html>
