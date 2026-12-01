@@ -1,0 +1,1605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a27">
+
+<title>Extreme Habitats & Space Architecture — Naxxatra Field</title>
+
+<style>
+@font-face {
+    font-family: "Old Newspaper";
+    src: url("https://raw.githubusercontent.com/aadityateja/dravya/main/assets/fonts/OldNewspaperTypes.ttf") format("truetype");
+    font-display: swap;
+}
+
+:root {
+    --ink: #101a27;
+    --ink-light: #1c2b3c;
+    --paper: #f1f0e9;
+    --white: #fffefa;
+    --orange: #e7a15e;
+    --muted: #747e87;
+    --line: #d8d8d0;
+    --serif: "Old Newspaper", Georgia, serif;
+    --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 64px));
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .19em;
+    font-weight: 700;
+}
+
+.serif {
+    font-family: var(--serif);
+    font-weight: 400;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* NAVIGATION */
+
+.topbar {
+    background: var(--ink);
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.topbar-inner {
+    height: 68px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .17em;
+    text-decoration: none;
+}
+
+.back {
+    color: #bdc7d0;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back:hover {
+    color: var(--orange);
+}
+
+/* HERO */
+
+.hero {
+    background: var(--ink);
+    color: white;
+    padding: 100px 0 85px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(55px, 8vw, 105px);
+    letter-spacing: -.065em;
+    line-height: .98;
+    margin: 25px 0;
+}
+
+.hero h1 em {
+    color: var(--orange);
+}
+
+.hero-description {
+    max-width: 660px;
+    color: #c2cbd3;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 55px;
+    margin-top: 48px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.meta-item {
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #9baab7;
+}
+
+.meta-item strong {
+    display: block;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 0;
+    margin-top: 7px;
+    font-weight: 500;
+}
+
+/* HERO PHOTOGRAPH */
+
+.hero-image {
+    margin-top: 65px;
+}
+
+.image-frame {
+    background: white;
+    padding: 10px;
+    border: 1px solid #d4d4cc;
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #e6e6df;
+}
+
+.image-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 3px 2px;
+    color: #65717b;
+    font-size: 11px;
+}
+
+.image-caption span:last-child {
+    text-align: right;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 100px 0;
+}
+
+.section.dark {
+    background: var(--ink);
+    color: white;
+}
+
+.section.alt {
+    background: #e7e6de;
+}
+
+.section-heading {
+    display: grid;
+    grid-template-columns: .65fr 1.35fr;
+    gap: 55px;
+    margin-bottom: 55px;
+}
+
+.section-index {
+    color: #b87942;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    margin-top: 12px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 66px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+    margin: 12px 0 22px;
+}
+
+.section-heading p {
+    max-width: 700px;
+    color: #626e78;
+    font-size: 15px;
+}
+
+.dark .section-heading p {
+    color: #b8c3cc;
+}
+
+/* STORY CARDS */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.story-card {
+    padding: 35px;
+    background: #e4e3db;
+    min-height: 250px;
+}
+
+.story-card.dark-card {
+    background: var(--ink-light);
+    color: white;
+}
+
+.story-card h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.08;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.story-card p {
+    color: #606c76;
+    font-size: 14px;
+}
+
+.story-card.dark-card p {
+    color: #c1cbd3;
+}
+
+/* QUESTIONS */
+
+.question-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.2);
+    margin-top: 40px;
+}
+
+.question {
+    padding: 26px;
+    background: var(--ink);
+}
+
+.question span {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--orange);
+    font-size: 17px;
+}
+
+.question p {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 14px 0 0;
+}
+
+/* QUOTE */
+
+.quote {
+    max-width: 900px;
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 53px);
+    line-height: 1.18;
+    letter-spacing: -.025em;
+    margin: 65px 0;
+}
+
+.quote small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-top: 25px;
+}
+
+/* INDIVIDUAL PHOTOGRAPH BLOCK */
+
+.editorial-photo {
+    margin: 55px 0 0;
+}
+
+.editorial-photo .image-frame {
+    max-width: 100%;
+}
+
+.editorial-photo img {
+    max-height: 650px;
+    object-fit: contain;
+}
+
+/* SESSIONS */
+
+.sessions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.session {
+    background: var(--white);
+    padding: 30px;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--orange);
+}
+
+.session:nth-child(2) {
+    border-color: #85a9c2;
+}
+
+.session:nth-child(3) {
+    border-color: #9eaf94;
+}
+
+.session .tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: #818991;
+}
+
+.session h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.05;
+    font-weight: 400;
+    margin: 25px 0 15px;
+}
+
+.session p {
+    color: #65717b;
+    font-size: 13px;
+}
+
+.session ul {
+    padding-left: 18px;
+    font-size: 13px;
+    color: #344252;
+}
+
+.session .end {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: auto;
+    font-size: 11px;
+    color: #7b858d;
+}
+
+/* ARCHITECTURE */
+
+.architecture-copy {
+    max-width: 750px;
+}
+
+.architecture-copy h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.05em;
+    margin: 18px 0 25px;
+}
+
+.architecture-copy p {
+    color: #626e78;
+    font-size: 15px;
+}
+
+.systems {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.system {
+    background: #deddd5;
+    border-left: 2px solid var(--orange);
+    padding: 19px;
+}
+
+.system b {
+    display: block;
+    font-size: 13px;
+}
+
+.system span {
+    display: block;
+    color: #69747d;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* CHALLENGES */
+
+.challenge-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.challenge {
+    background: white;
+    padding: 35px;
+    min-height: 290px;
+}
+
+.challenge .symbol {
+    color: #c88b52;
+    font-family: var(--serif);
+    font-size: 40px;
+}
+
+.challenge h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.05;
+    font-weight: 400;
+}
+
+.challenge p {
+    color: #65717b;
+    font-size: 14px;
+}
+
+.challenge .mini {
+    font-size: 10px;
+    color: #818b93;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: 25px;
+}
+
+/* CAPSTONE */
+
+.capstone {
+    background: var(--ink-light);
+    color: white;
+    padding: 45px;
+    margin-top: 18px;
+}
+
+.capstone h3 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 57px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin: 20px 0;
+}
+
+.capstone p {
+    color: #c0cad2;
+}
+
+.capstone ul {
+    color: #e1e6e9;
+    font-size: 14px;
+    padding-left: 20px;
+}
+
+.capstone-image {
+    max-width: 760px;
+    margin: 35px auto 0;
+}
+
+/* AUCTION */
+
+.auction-intro {
+    max-width: 760px;
+    margin-bottom: 45px;
+}
+
+.auction-intro h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: .98;
+    letter-spacing: -.05em;
+    margin: 15px 0 25px;
+}
+
+.auction-intro p {
+    color: #bdc8d0;
+    font-size: 14px;
+}
+
+.presentation {
+    background: white;
+    color: var(--ink);
+    border: 1px solid #d8d8d0;
+    padding: 12px;
+}
+
+.presentation-heading {
+    padding: 15px 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: center;
+}
+
+.presentation-heading h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.presentation-heading a {
+    font-size: 11px;
+    text-decoration: none;
+    border-bottom: 1px solid #a8a8a0;
+    padding-bottom: 5px;
+}
+
+.slide-frame {
+    display: block;
+    width: 100%;
+    height: min(75vh, 700px);
+    border: 0;
+    background: #172536;
+}
+
+.auction-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* CLASSROOM PHOTO DOCUMENTATION */
+
+.gallery-intro {
+    max-width: 700px;
+    margin-bottom: 45px;
+}
+
+.gallery-intro h2 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 400;
+    letter-spacing: -.05em;
+    line-height: 1;
+    margin: 15px 0;
+}
+
+.gallery-intro p {
+    color: #66717a;
+    font-size: 14px;
+}
+
+/* Each photograph gets its own independent frame */
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.gallery figure {
+    margin: 0;
+    background: white;
+    padding: 10px;
+    border: 1px solid #d3d3cb;
+}
+
+.gallery figure img {
+    width: 100%;
+    height: auto;
+    max-height: 540px;
+    object-fit: contain;
+    background: #e9e9e3;
+}
+
+.gallery figcaption {
+    padding: 13px 4px 4px;
+    color: #66717a;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--ink);
+    color: white;
+    padding: 40px 0;
+    margin-top: 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer p {
+    color: #a9b4bd;
+    font-size: 11px;
+    margin: 7px 0 0;
+}
+
+.footer a {
+    color: #d0d9df;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+
+    .wrap {
+        width: calc(100% - 36px);
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .section-heading {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .sessions {
+        grid-template-columns: 1fr;
+    }
+
+    .story-grid,
+    .challenge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .question-row {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .auction-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-meta {
+        gap: 25px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media(max-width: 520px) {
+
+    .topbar-inner {
+        height: 60px;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .systems {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card,
+    .challenge,
+    .session {
+        padding: 25px;
+    }
+
+    .capstone {
+        padding: 26px;
+    }
+
+    .presentation-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .slide-frame {
+        height: 480px;
+    }
+
+    .image-caption {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <a class="brand" href="naxxatra-field-index.html">NAXXATRA / FIELD</a>
+        <a class="back" href="naxxatra-field-index.html">← Back to the field</a>
+    </div>
+</header>
+
+
+<main>
+
+<!-- 01 HERO -->
+
+<section class="hero">
+
+    <div class="wrap">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">Learning module · Grades 6–10</div>
+
+            <h1>
+                Extreme habitats
+                <em>&</em><br>
+                space architecture
+            </h1>
+
+            <p class="hero-description">
+                What would it take to make a place habitable when the
+                environment is working against you? From Earth's most
+                unforgiving landscapes to imagined homes beyond our planet,
+                this module turns survival into a design problem.
+            </p>
+
+            <div class="hero-meta">
+
+                <div class="meta-item">
+                    FORMAT
+                    <strong>Three learning sessions + showcase</strong>
+                </div>
+
+                <div class="meta-item">
+                    CORE IDEAS
+                    <strong>Habitability · Systems · Design</strong>
+                </div>
+
+                <div class="meta-item">
+                    OUTCOME
+                    <strong>Design, debate, rebuild</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <div class="image-frame">
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724143553_01.jpg"
+                    alt="Students participating in the extreme habitats module"
+                    loading="eager"
+                >
+                <div class="image-caption">
+                    <span>FIELD DOCUMENTATION / 001</span>
+                    <span>Extreme Habitats & Space Architecture</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 02 THE STARTING POINT -->
+
+<section class="section">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">The starting point</div>
+                <div class="section-index">01 / A question, not a lecture</div>
+            </div>
+
+            <div>
+                <h2>How do humans survive where nature does not make it easy?</h2>
+
+                <p>
+                    The module begins with a fictional possibility: imagine a
+                    nuclear conflict has triggered a nuclear winter, disrupted
+                    food systems and made large parts of Earth difficult to
+                    inhabit. It is a thought experiment—not a prediction.
+                    The point is to make students ask what makes a place
+                    livable in the first place.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="story-grid">
+
+            <article class="story-card dark-card">
+
+                <div class="eyebrow">The imagined scenario</div>
+
+                <h3>Earth is no longer the easy answer.</h3>
+
+                <p>
+                    Sunlight is reduced. Agriculture is disrupted.
+                    Communities face uncertainty. If you had to create a
+                    safe place to live, what would you need to understand
+                    before drawing the first wall?
+                </p>
+
+            </article>
+
+            <article class="story-card">
+
+                <div class="eyebrow">The real-world connection</div>
+
+                <h3>Earth already contains extreme worlds.</h3>
+
+                <p>
+                    Deep oceans, polar regions, deserts, acidic springs
+                    and high-radiation environments reveal how strongly
+                    life depends on its surroundings—and how some organisms
+                    have adapted to conditions humans find hostile.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="question-row">
+
+            <div class="question">
+                <span>01 / Conditions</span>
+                <p>What makes an environment dangerous—or survivable?</p>
+            </div>
+
+            <div class="question">
+                <span>02 / Adaptation</span>
+                <p>What can life teach us about living in extreme places?</p>
+            </div>
+
+            <div class="question">
+                <span>03 / Design</span>
+                <p>Can we engineer a habitat around the environment instead of fighting it?</p>
+            </div>
+
+        </div>
+
+        <!-- Individual classroom photograph -->
+
+        <figure class="editorial-photo">
+            <div class="image-frame">
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260722145903.jpg"
+                    alt="Students exploring the module"
+                    loading="lazy"
+                >
+                <div class="image-caption">
+                    <span>FIELD NOTES / 002</span>
+                    <span>Beginning with observation</span>
+                </div>
+            </div>
+        </figure>
+
+    </div>
+
+</section>
+
+
+<!-- 03 THE CONVERSATION -->
+
+<section class="section dark">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">The conversation in class</div>
+                <div class="section-index">02 / A question with many answers</div>
+            </div>
+
+            <div>
+                <h2>But why go beyond Earth at all?</h2>
+
+                <p>
+                    When I asked this without the fictional disaster scenario,
+                    students offered their own reasons: population growth,
+                    crime and conflict, curiosity, and the idea that people
+                    are already working towards life beyond Earth. Some
+                    answers reflected things they had heard; others opened
+                    up bigger questions. I wanted to keep that range visible
+                    rather than give them one approved reason.
+                </p>
+            </div>
+
+        </div>
+
+        <blockquote class="quote">
+            "Do we want to go to space because we have to, because we can,
+            or because we are curious about what is out there?"
+
+            <small>A question we kept returning to</small>
+        </blockquote>
+
+        <div class="question-row">
+
+            <div class="question">
+                <span>Beyond survival</span>
+                <p>What if space is not only a place to work?</p>
+            </div>
+
+            <div class="question">
+                <span>Beyond research</span>
+                <p>Could there be a school, hospital, hotel or public space?</p>
+            </div>
+
+            <div class="question">
+                <span>Beyond the obvious</span>
+                <p>Could someone design a holiday home, entertainment hub or amusement park in an unusual environment?</p>
+            </div>
+
+        </div>
+
+        <figure class="editorial-photo">
+            <div class="image-frame">
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724135618.jpg"
+                    alt="Classroom discussion"
+                    loading="lazy"
+                >
+                <div class="image-caption">
+                    <span>FIELD NOTES / 003</span>
+                    <span>Questions, opinions and possibilities</span>
+                </div>
+            </div>
+        </figure>
+
+    </div>
+
+</section>
+
+
+<!-- 04 LEARNING JOURNEY -->
+
+<section class="section">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">The learning journey</div>
+                <div class="section-index">03 / Three connected sessions</div>
+            </div>
+
+            <div>
+                <h2>From understanding an environment to designing a place within it.</h2>
+
+                <p>
+                    The sequence moves from observation to engineering,
+                    then brings the learning back to Earth. Students are
+                    not simply asked to imagine a futuristic base; they
+                    have to explain why their design makes sense for the
+                    conditions they are given.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="sessions">
+
+            <article class="session">
+
+                <div class="tag">Session 01 · Explore</div>
+
+                <h3>The great survival challenge</h3>
+
+                <p>
+                    Teams investigate an assigned environment and identify
+                    what could make human survival difficult. They begin
+                    with evidence, not solutions.
+                </p>
+
+                <ul>
+                    <li>Atmosphere, pressure and temperature</li>
+                    <li>Radiation, water, energy and gravity</li>
+                    <li>Threat ranking and survival priorities</li>
+                    <li>One unresolved question to carry forward</li>
+                </ul>
+
+                <div class="end">
+                    From "what kills you first?" to "what do we still not know?"
+                </div>
+
+            </article>
+
+            <article class="session">
+
+                <div class="tag">Session 02 · Design</div>
+
+                <h3>Space architecture</h3>
+
+                <p>
+                    Students turn their outpost into a functioning habitat.
+                    They plan the systems that keep people alive, then
+                    respond when something goes wrong.
+                </p>
+
+                <ul>
+                    <li>Air, water, food, power and waste</li>
+                    <li>Communication and crew wellbeing</li>
+                    <li>Budgets, redundancy and trade-offs</li>
+                    <li>Redesign after a system failure</li>
+                </ul>
+
+                <div class="end">
+                    A habitat is not a drawing. It is a network of systems.
+                </div>
+
+            </article>
+
+            <article class="session">
+
+                <div class="tag">Session 03 · Reconsider</div>
+
+                <h3>The journey home</h3>
+
+                <p>
+                    The story turns. Earth becomes habitable again—but
+                    not unchanged. Teams transfer what they learned in
+                    space to an Earth recovery scenario.
+                </p>
+
+                <ul>
+                    <li>Adapt space systems for Earth</li>
+                    <li>Rebuild a home or community</li>
+                    <li>Discuss belonging and psychological needs</li>
+                    <li>Ask what exploration is ultimately for</li>
+                </ul>
+
+                <div class="end">
+                    The final question: why would we ever want to return home?
+                </div>
+
+            </article>
+
+        </div>
+
+        <figure class="editorial-photo">
+            <div class="image-frame">
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20261106143737.jpg"
+                    alt="Students presenting their work"
+                    loading="lazy"
+                >
+                <div class="image-caption">
+                    <span>FIELD NOTES / 004</span>
+                    <span>Ideas become visible when students explain and defend them</span>
+                </div>
+            </div>
+        </figure>
+
+    </div>
+
+</section>
+
+
+<!-- 05 ENGINEERING -->
+
+<section class="section alt">
+
+    <div class="wrap">
+
+        <div class="architecture-copy">
+
+            <div class="eyebrow">The engineering layer</div>
+
+            <h2>A habitat is a small world that has to work.</h2>
+
+            <p>
+                Space architecture is where the scientific constraints
+                become spatial decisions. Where does the crew sleep?
+                How is the structure protected? What happens when the
+                power supply fails? Where does water go after it has
+                been used? And how do people stay connected when they
+                are isolated?
+            </p>
+
+            <p>
+                Students are encouraged to think beyond a single dome:
+                a habitat can be a connected set of modules, service
+                spaces, shared areas and protective structures. Its
+                shape must respond to its environment, materials and mission.
+            </p>
+
+            <div class="systems">
+
+                <div class="system">
+                    <b>Structure & shielding</b>
+                    <span>Pressure, impact, radiation and thermal protection</span>
+                </div>
+
+                <div class="system">
+                    <b>Closed-loop resources</b>
+                    <span>Water recovery, air revitalisation and waste</span>
+                </div>
+
+                <div class="system">
+                    <b>Energy & food</b>
+                    <span>Power sources, storage and food production</span>
+                </div>
+
+                <div class="system">
+                    <b>People & community</b>
+                    <span>Privacy, health, recreation and communication</span>
+                </div>
+
+                <div class="system">
+                    <b>Transport & access</b>
+                    <span>Airlocks, mobility, logistics and emergency routes</span>
+                </div>
+
+                <div class="system">
+                    <b>Adaptable construction</b>
+                    <span>Modular, inflatable and origami-inspired ideas</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <figure class="editorial-photo">
+            <div class="image-frame">
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724143204_01.jpg"
+                    alt="Students developing habitat ideas"
+                    loading="lazy"
+                >
+                <div class="image-caption">
+                    <span>FIELD NOTES / 005</span>
+                    <span>Engineering begins with an idea</span>
+                </div>
+            </div>
+        </figure>
+
+    </div>
+
+</section>
+
+
+<!-- 06 DESIGN CHALLENGES -->
+
+<section class="section">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <div>
+                <div class="eyebrow">Design challenges</div>
+                <div class="section-index">04 / Make the idea tangible</div>
+            </div>
+
+            <div>
+                <h2>Not just a base for scientists.</h2>
+
+                <p>
+                    One creative turn in the discussion was to question
+                    the default image of a space habitat: a research
+                    station occupied only by scientists. What other
+                    kinds of places might people want or need? This
+                    opens architecture to human needs, public
+                    infrastructure and imagination—while keeping
+                    environmental constraints in view.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="challenge-grid">
+
+            <article class="challenge">
+
+                <div class="symbol">⌂</div>
+
+                <h3>Capstone: build an extreme habitat</h3>
+
+                <p>
+                    Design a habitat for a chosen extreme environment
+                    on Earth or beyond it. The team must explain the
+                    environment, the structure, the resources it uses
+                    and how the people inside can live there over time.
+                </p>
+
+                <div class="mini">
+                    Structure · Closed-loop systems · Resources · Engineering
+                </div>
+
+            </article>
+
+            <article class="challenge">
+
+                <div class="symbol">⌘</div>
+
+                <h3>Impossible beings</h3>
+
+                <p>
+                    Begin with extremophiles on Earth. Study the conditions
+                    they tolerate, then invent a planet and an organism
+                    that could live there. Students decide the world,
+                    its environment and the adaptations their life-form
+                    would need.
+                </p>
+
+                <div class="mini">
+                    Extremophiles · Planetary conditions · Creative biology
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="capstone">
+
+            <div class="eyebrow" style="color:var(--orange)">
+                The habitat design brief
+            </div>
+
+            <h3>Design for the place you have—not the place you wish you had.</h3>
+
+            <p>
+                Every team should be able to connect its design choices
+                to the environment it is responding to. A beautiful
+                dome is only the beginning.
+            </p>
+
+            <ul>
+                <li>Choose and describe an extreme environment</li>
+                <li>Develop a structural concept—dome, modular, buried, inflatable or origami-inspired</li>
+                <li>Map water, air, food, energy and waste</li>
+                <li>Show how resources are reused and where losses occur</li>
+                <li>Include safety, repair, redundancy and human wellbeing</li>
+                <li>Explain what would fail first—and how the habitat adapts</li>
+            </ul>
+
+            <figure class="capstone-image">
+                <div class="image-frame">
+                    <img
+                        src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260812144831.jpg"
+                        alt="Students collaborating on a design challenge"
+                        loading="lazy"
+                    >
+                    <div class="image-caption">
+                        <span>FIELD NOTES / 006</span>
+                        <span>Building ideas together</span>
+                    </div>
+                </div>
+            </figure>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 07 THE GREAT SCIENCE AUCTION -->
+
+<section class="section dark">
+
+    <div class="wrap">
+
+        <div class="auction-intro">
+
+            <div class="eyebrow" style="color:var(--orange)">
+                A different kind of activity
+            </div>
+
+            <h2>The habitat auction.</h2>
+
+            <p>
+                A playful decision-making activity built around competing
+                choices, limited resources and trade-offs. Students consider
+                what is worth choosing, what they can afford and what
+                they are willing to give up. The auction adds a social
+                and strategic layer to the engineering mindset: priorities
+                differ, resources are limited, and every choice has a consequence.
+            </p>
+
+        </div>
+
+        <div class="presentation">
+
+            <div class="presentation-heading">
+
+                <div>
+                    <div class="eyebrow">Interactive presentation · PowerPoint</div>
+                    <h3>The Great Science Auction</h3>
+                </div>
+
+                <a
+                    href="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Faadityateja%2Fdravya%2Fmain%2Fauction%2FThe_Great_Science_Auctionnew.pptx"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Open large viewer ↗
+                </a>
+
+            </div>
+
+            <iframe
+                class="slide-frame"
+                src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Faadityateja%2Fdravya%2Fmain%2Fauction%2FThe_Great_Science_Auctionnew.pptx"
+                title="The Great Science Auction presentation"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <div class="auction-photos">
+
+            <figure>
+                <div class="image-frame">
+                    <img
+                        src="https://raw.githubusercontent.com/aadityateja/dravya/main/auction/IMG20261028145602.jpg"
+                        alt="Winners of The Great Science Auction"
+                        loading="lazy"
+                    >
+                    <div class="image-caption">
+                        <span>THE GREAT SCIENCE AUCTION</span>
+                        <span>Event winners / 01</span>
+                    </div>
+                </div>
+            </figure>
+
+            <figure>
+                <div class="image-frame">
+                    <img
+                        src="https://raw.githubusercontent.com/aadityateja/dravya/main/auction/IMG20261028145647.jpg"
+                        alt="Students at The Great Science Auction"
+                        loading="lazy"
+                    >
+                    <div class="image-caption">
+                        <span>THE GREAT SCIENCE AUCTION</span>
+                        <span>Event winners / 02</span>
+                    </div>
+                </div>
+            </figure>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 08 CLASSROOM DOCUMENTATION -->
+
+<section class="section">
+
+    <div class="wrap">
+
+        <div class="gallery-intro">
+
+            <div class="eyebrow">Inside the classroom</div>
+
+            <h2>Thinking out loud. Making. Testing. Presenting.</h2>
+
+            <p>
+                These photographs are part of the module record:
+                students working together, developing ideas, taking
+                part in activities and sharing what they have made.
+                The learning is in the process as much as the final design.
+            </p>
+
+        </div>
+
+
+        <div class="gallery">
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260722145903.jpg"
+                    alt="Students working during the module"
+                    loading="lazy"
+                >
+                <figcaption>01 — Working through an idea</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724135618.jpg"
+                    alt="Classroom activity"
+                    loading="lazy"
+                >
+                <figcaption>02 — In the classroom</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724135627.jpg"
+                    alt="Students collaborating"
+                    loading="lazy"
+                >
+                <figcaption>03 — Collaborative work</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724143204_01.jpg"
+                    alt="Students developing a project"
+                    loading="lazy"
+                >
+                <figcaption>04 — Design in progress</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260724143553_01.jpg"
+                    alt="Students participating in the module"
+                    loading="lazy"
+                >
+                <figcaption>05 — Exploring the challenge</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20260812144831.jpg"
+                    alt="Students working together"
+                    loading="lazy"
+                >
+                <figcaption>06 — Building ideas together</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG-20260911-WA0039.jpg"
+                    alt="Students presenting a project"
+                    loading="lazy"
+                >
+                <figcaption>07 — Sharing the work</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG-20260911-WA0040.jpg"
+                    alt="Students presenting their ideas"
+                    loading="lazy"
+                >
+                <figcaption>08 — Presenting a solution</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG-20260911-WA0043.jpg"
+                    alt="Classroom presentation"
+                    loading="lazy"
+                >
+                <figcaption>09 — Learning through discussion</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20261106143737.jpg"
+                    alt="Student presentation"
+                    loading="lazy"
+                >
+                <figcaption>10 — Student presentations</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20261106143755.jpg"
+                    alt="Students taking part in a session"
+                    loading="lazy"
+                >
+                <figcaption>11 — During the session</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20261106144111.jpg"
+                    alt="Students engaged in an activity"
+                    loading="lazy"
+                >
+                <figcaption>12 — Activity in action</figcaption>
+            </figure>
+
+            <figure>
+                <img
+                    src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/photos/IMG20261106144121.jpg"
+                    alt="Classroom activity and discussion"
+                    loading="lazy"
+                >
+                <figcaption>13 — Ideas in conversation</figcaption>
+            </figure>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="wrap footer-inner">
+
+        <div>
+            <a class="brand" href="naxxatra-field-index.html">
+                NAXXATRA / FIELD
+            </a>
+
+            <p>Extreme Habitats & Space Architecture</p>
+        </div>
+
+        <a href="naxxatra-field-index.html">
+            Return to Naxxatra Field ↑
+        </a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
