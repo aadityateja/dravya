@@ -10,21 +10,30 @@
 
 <style>
 
+/* DRAVYA NEWSPAPER FONT — SAME AS MAIN CSS */
+
 @font-face {
-    font-family: "OldNewspaper";
-    src: url("./assets/OldNewspaperTypes.ttf") format("truetype");
+    font-family: "DRAVYA-DARK";
+    src: url("assets/fonts/OldNewspaperTypes.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
-* {
+/* RESET */
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html, body {
+/* BASE */
+
+html,
+body {
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -32,11 +41,11 @@ html, body {
 }
 
 body {
-    font-family: "OldNewspaper", serif;
+    font-family: "DRAVYA-DARK", sans-serif;
     color: #dceaff;
 }
 
-/* VIDEO */
+/* VIDEO BACKGROUND */
 
 video {
     position: fixed;
@@ -48,6 +57,8 @@ video {
     opacity: 0.8;
 }
 
+/* OVERLAY */
+
 .overlay {
     position: fixed;
     inset: 0;
@@ -57,15 +68,17 @@ video {
         transparent 15%,
         rgba(2, 6, 18, 0.45) 100%
     );
+    pointer-events: none;
 }
 
-/* CONTENT */
+/* MAIN CONTENT */
 
 .container {
     position: relative;
     z-index: 2;
     width: 100%;
     height: 100vh;
+    height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,7 +94,8 @@ video {
     top: 38px;
     left: 0;
     width: 100%;
-    font-size: 13px;
+    font-family: "DRAVYA-DARK", sans-serif;
+    font-size: 18px;
     letter-spacing: 9px;
     color: #80baff;
     text-shadow: 0 0 18px #237bff;
@@ -90,6 +104,7 @@ video {
 /* MAIN MESSAGE */
 
 h1 {
+    font-family: "DRAVYA-DARK", sans-serif;
     font-size: clamp(42px, 8vw, 100px);
     font-weight: normal;
     letter-spacing: 5px;
@@ -100,22 +115,26 @@ h1 {
     animation: appear 2s ease forwards;
 }
 
+/* SUBTITLE */
+
 .subtitle {
+    font-family: "DRAVYA-DARK", sans-serif;
     margin-top: 25px;
-    font-size: 11px;
+    font-size: 18px;
     letter-spacing: 5px;
     color: #8bbcff;
     opacity: 0.85;
 }
 
-/* BOTTOM */
+/* FOOTER */
 
 .footer {
     position: absolute;
     bottom: 35px;
-    font-size: 10px;
+    font-family: "DRAVYA-DARK", sans-serif;
+    font-size: 15px;
     letter-spacing: 3px;
-    color: rgba(175, 205, 255, 0.55);
+    color: rgba(175, 205, 255, 0.7);
 }
 
 /* ANIMATION */
@@ -125,6 +144,7 @@ h1 {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -134,30 +154,42 @@ h1 {
 /* MOBILE */
 
 @media (max-width: 600px) {
+
     .brand {
         letter-spacing: 6px;
     }
 
     h1 {
+        font-size: clamp(36px, 9vw, 58px);
         letter-spacing: 2px;
     }
 
     .subtitle {
+        font-size: 14px;
         letter-spacing: 3px;
         line-height: 2;
     }
+
+    .footer {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
 }
 
-/* FORCE NEWSPAPER FONT ON EVERY ELEMENT */
+/* FORCE DRAVYA-DARK ON EVERY TEXT ELEMENT */
 
-*, *::before, *::after {
-    font-family: "OldNewspaper", serif !important;
+*,
+*::before,
+*::after {
+    font-family: "DRAVYA-DARK", sans-serif !important;
 }
 
 </style>
 </head>
 
 <body>
+
+<!-- FLUCTUATION BACKGROUND -->
 
 <video autoplay muted loop playsinline>
     <source src="assets/dravya_vacuum_fluctuation_10s.mp4" type="video/mp4">
