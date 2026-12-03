@@ -10,8 +10,6 @@
 
 <style>
 
-/* FONT */
-
 @font-face {
     font-family: "OldNewspaper";
     src: url("./assets/OldNewspaperTypes.ttf") format("truetype");
@@ -19,8 +17,6 @@
     font-style: normal;
     font-display: swap;
 }
-
-/* RESET */
 
 * {
     margin: 0;
@@ -35,23 +31,9 @@ html, body {
     background: #050914;
 }
 
-/* BACKGROUND */
-
 body {
     font-family: "OldNewspaper", serif;
     color: #dceaff;
-}
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background:
-        linear-gradient(
-            rgba(3, 8, 22, 0.42),
-            rgba(3, 8, 22, 0.62)
-        ),
-        url("assets/dravya_vacuum_fluctuation_10s.mp4");
 }
 
 /* VIDEO */
@@ -65,8 +47,6 @@ video {
     z-index: 0;
     opacity: 0.8;
 }
-
-/* OVERLAY */
 
 .overlay {
     position: fixed;
@@ -101,7 +81,6 @@ video {
     top: 38px;
     left: 0;
     width: 100%;
-    font-family: monospace;
     font-size: 13px;
     letter-spacing: 9px;
     color: #80baff;
@@ -123,7 +102,6 @@ h1 {
 
 .subtitle {
     margin-top: 25px;
-    font-family: monospace;
     font-size: 11px;
     letter-spacing: 5px;
     color: #8bbcff;
@@ -135,7 +113,6 @@ h1 {
 .footer {
     position: absolute;
     bottom: 35px;
-    font-family: monospace;
     font-size: 10px;
     letter-spacing: 3px;
     color: rgba(175, 205, 255, 0.55);
@@ -171,12 +148,16 @@ h1 {
     }
 }
 
+/* FORCE NEWSPAPER FONT ON EVERY ELEMENT */
+
+*, *::before, *::after {
+    font-family: "OldNewspaper", serif !important;
+}
+
 </style>
 </head>
 
 <body>
-
-<!-- FLUCTUATION BACKGROUND -->
 
 <video autoplay muted loop playsinline>
     <source src="assets/dravya_vacuum_fluctuation_10s.mp4" type="video/mp4">
