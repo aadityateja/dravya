@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADIONIC — Field Oscillator</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #07111c;
+  color: #d9edff;
+  font-family: Consolas, monospace;
+  padding: 35px;
+}
+
+h1 {
+  color: #65baff;
+  letter-spacing: 8px;
+}
+
+.panel {
+  max-width: 850px;
+  margin: 30px auto;
+  border: 1px solid #24425c;
+  padding: 25px;
+  background: #0b1c2b;
+}
+
+.control {
+  margin: 25px 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  color: #83bde9;
+}
+
+input, select {
+  width: 100%;
+  accent-color: #ff8b35;
+}
+
+select, button {
+  background: #142d43;
+  color: white;
+  border: 1px solid #315875;
+  padding: 12px;
+}
+
+.keyboard {
+  display: flex;
+  gap: 5px;
+  margin-top: 35px;
+}
+
+.key {
+  flex: 1;
+  height: 130px;
+  background: #e1e9ef;
+  border: none;
+  border-radius: 3px;
+  color: #111;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.key.active {
+  background: #ff963d;
+}
+
+small {
+  color: #7796ad;
+}
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <h1>ADIONIC</h1>
+  <small>FIELD OSCILLATOR / 001</small>
+
+  <div class="control">
+    <label>WAVEFORM</label>
+    <select id="wave">
+      <option value="sine">Sine</option>
+      <option value="square">Square</option>
+      <option value="sawtooth">Sawtooth</option>
+      <option value="triangle">Triangle</option>
+    </select>
+  </div>
+
+  <div class="control">
+    <label>FILTER FREQUENCY</label>
+    <input id="filter" type="range"
+      min="100" max="10000" value="5000">
+  </div>
+
+  <div class="control">
+    <label>MASTER VOLUME</label>
+    <input id="volume" type="range"
+      min="0" max="1" step="0.01" value="0.3">
+  </div>
+
+  <div class="control">
+    <label>ATTACK</label>
+    <input id="attack" type="range"
+      min="0.01" max="2" step="0.01" value="0.05">
+  </div>
+
+  <div class="control">
+    <label>RELEASE</label>
+    <input id="release" type="range"
+      min="0.05" max="3" step="0.05" value="0.3">
+  </div>
+
+  <div class="keyboard" id="keyboard"></div>
+
+  <p><small>Play with your mouse or keyboard: A W S E D F T G Y H U J</small></p>
+</div>
+
+<script>
+let ctx;
+let master;
+let filter;
+let voices = {};
+
+const notes = [
+  ["A",261.63], ["W",277.18],
+  ["S",293.66], ["E",311.13],
+  ["D",329.63], ["F",349.23],
+  ["T",369.99], ["G",392.00],
+  ["Y",415.30], ["H",440.00],
+  ["U",466.16], ["J",493.88]
+];
+
+function initAudio() {
+  if (ctx) {
+    if (ctx.state === "suspended") ctx.resume();
+    return;
+  }
+
+  ctx = new AudioContext();
+
+  master = ctx.createGain();
+  filter = ctx.createBiquadFilter();
+
+  filter.type = "lowpass";
+  filter.frequency.value = 5000;
+
+  master.gain.value = 0.3;
+
+  filter.connect(master);
+  master.connect(ctx.destination);
+}
+
+function startNote(key, frequency) {
+  initAudio();
+
+  if (voices[key]) return;
+
+  const osc = ctx.createOscillator();
+  const amp = ctx.createGain();
+
+  osc.type = document.getElementById("wave").value;
+  osc.frequency.value = frequency;
+
+  filter.frequency.value =
+    Number(document.getElementById("filter").value);
+
+  const now = ctx.currentTime;
+  const attack = Number(
+    document.getElementById("attack").value
+  );
+
+  amp.gain.setValueAtTime(0, now);
+  amp.gain.linearRampToValueAtTime(
+    1, now + attack
+  );
+
+  osc.connect(amp);
+  amp.connect(filter);
+
+  osc.start();
+
+  voices[key] = { osc, amp };
+
+  document.querySelectorAll(".key").forEach(el => {
+    if (el.dataset.note === key)
+      el.classList.add("active");
+  });
+}
+
+function stopNote(key) {
+  if (!voices[key] || !ctx) return;
+
+  const voice = voices[key];
+  const now = ctx.currentTime;
+  const release = Number(
+    document.getElementById("release").value
+  );
+
+  voice.amp.gain.cancelScheduledValues(now);
+  voice.amp.gain.setValueAtTime(
+    voice.amp.gain.value, now
+  );
+  voice.amp.gain.linearRampToValueAtTime(
+    0, now + release
+  );
+
+  voice.osc.stop(now + release + 0.05);
+
+  delete voices[key];
+
+  document.querySelectorAll(".key").forEach(el => {
+    if (el.dataset.note === key)
+      el.classList.remove("active");
+  });
+}
+
+const keyboard = document.getElementById("keyboard");
+
+notes.forEach(([key, freq]) => {
+  const btn = document.createElement("button");
+  btn.className = "key";
+  btn.textContent = key;
+  btn.dataset.note = key;
+
+  btn.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    btn.setPointerCapture(e.pointerId);
+    startNote(key, freq);
+  });
+
+  btn.addEventListener("pointerup", () => stopNote(key));
+  btn.addEventListener("pointercancel", () => stopNote(key));
+
+  keyboard.appendChild(btn);
+});
+
+const pressed = new Set();
+
+document.addEventListener("keydown", e => {
+  if (e.repeat || pressed.has(e.key.toUpperCase())) return;
+
+  const key = e.key.toUpperCase();
+  const note = notes.find(n => n[0] === key);
+
+  if (note) {
+    pressed.add(key);
+    startNote(note[0], note[1]);
+  }
+});
+
+document.addEventListener("keyup", e => {
+  const key = e.key.toUpperCase();
+  pressed.delete(key);
+  stopNote(key);
+});
+
+window.addEventListener("blur", () => {
+  [...pressed].forEach(stopNote);
+  pressed.clear();
+});
+
+document.getElementById("volume").addEventListener(
+  "input", e => {
+    if (master) master.gain.value = Number(e.target.value);
+  }
+);
+
+document.getElementById("filter").addEventListener(
+  "input", e => {
+    if (filter) filter.frequency.value = Number(e.target.value);
+  }
+);
+</script>
+
+</body>
+</html>
