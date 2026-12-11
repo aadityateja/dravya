@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DWAARA — A DRAVYA Experiment</title>
+
+<style>
+@font-face {
+  font-family: Newspaper;
+  src: url("assets/OldNewspaperTypes.ttf");
+}
+
+@font-face {
+  font-family: Square;
+  src: url("assets/ATSBengaluru-SquareBold.ttf");
+}
+
+:root {
+  --blue: #071a30;
+  --white: #e7edf4;
+  --muted: #9aafc5;
+  --orange: #e58b43;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--blue);
+  color: var(--white);
+  font-family: Newspaper, Georgia, serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.brand {
+  font-family: Square, sans-serif;
+  font-size: 21px;
+  letter-spacing: 5px;
+}
+
+.header-right {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.scene {
+  min-height: 100vh;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 110px 7% 65px;
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+.scene.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.eyebrow {
+  font-family: monospace;
+  color: var(--orange);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: Square, sans-serif;
+  font-size: clamp(55px, 10vw, 125px);
+  font-weight: normal;
+  letter-spacing: 5px;
+}
+
+h2 {
+  font-family: Square, sans-serif;
+  font-size: clamp(28px, 5vw, 58px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.description {
+  max-width: 650px;
+  color: #d0dce8;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.8;
+  margin: 20px auto 35px;
+}
+
+.small {
+  font-family: monospace;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* FIRST CUBE */
+
+.cube-container {
+  width: 260px;
+  height: 220px;
+  perspective: 900px;
+  margin: 45px 0;
+}
+
+.cube {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: auto;
+  transform-style: preserve-3d;
+  transform: rotateX(-23deg) rotateY(-35deg);
+  animation: floatCube 12s linear infinite;
+}
+
+@keyframes floatCube {
+  from { transform: rotateX(-23deg) rotateY(0deg); }
+  to { transform: rotateX(-23deg) rotateY(360deg); }
+}
+
+.face {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #8fb2d2;
+  background: rgba(13, 43, 70, 0.18);
+}
+
+.front { transform: translateZ(75px); }
+.back { transform: rotateY(180deg) translateZ(75px); }
+.right { transform: rotateY(90deg) translateZ(75px); }
+.left { transform: rotateY(-90deg) translateZ(75px); }
+.top { transform: rotateX(90deg) translateZ(75px); }
+.bottom { transform: rotateX(-90deg) translateZ(75px); }
+
+.people {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 15px;
+}
+
+.person {
+  width: 4px;
+  height: 12px;
+  background: #b9d0e7;
+  border-radius: 50% 50% 0 0;
+  opacity: .8;
+}
+
+/* BUTTONS */
+
+.action {
+  background: transparent;
+  border: 1px solid #91b5d6;
+  color: var(--white);
+  padding: 16px 27px;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+  margin: 8px;
+}
+
+.action:hover {
+  background: #dceafa;
+  color: var(--blue);
+}
+
+.action.primary {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.action.primary:hover {
+  background: var(--orange);
+  color: #101a25;
+}
+
+/* PLANET SELECTION */
+
+.planet-list {
+  width: min(950px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 35px 55px;
+  margin: 45px auto;
+  text-align: left;
+}
+
+.planet {
+  padding: 10px 0 20px;
+  border-bottom: 1px solid #54718e;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.planet:hover,
+.planet.selected {
+  border-color: var(--orange);
+  transform: translateX(7px);
+}
+
+.planet-number {
+  color: var(--orange);
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.planet h3 {
+  font-family: Square, sans-serif;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.planet p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.planet-detail {
+  width: min(650px, 100%);
+  margin: 20px auto;
+  text-align: left;
+  display: none;
+}
+
+.planet-detail.visible {
+  display: block;
+  animation: appear .6s ease;
+}
+
+.detail-line {
+  margin: 17px 0;
+  line-height: 1.7;
+  color: #c4d4e4;
+}
+
+.detail-line strong {
+  color: var(--orange);
+  font-weight: normal;
+}
+
+.question {
+  font-size: clamp(22px, 4vw, 38px);
+  line-height: 1.5;
+  max-width: 750px;
+  margin: 30px auto;
+}
+
+footer {
+  position: relative;
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 650px) {
+  header { padding: 20px 6%; }
+  .planet-list { grid-template-columns: 1fr; gap: 25px; }
+  .scene { padding-left: 6%; padding-right: 6%; }
+  .cube-container { transform: scale(.85); }
+}
+</style>
+</head>
+
+<body>
+
+<video id="universe" autoplay muted loop playsinline>
+  <source src="assets/dravya_vacuum_fluctuation_10s.mp4"
+          type="video/mp4">
+</video>
+
+<div id="app">
+
+<header>
+  <div class="brand">DWAARA</div>
+  <div class="header-right">A DRAVYA EXPERIMENT &nbsp; / &nbsp; 001</div>
+</header>
+
+<!-- SCENE 01 : THE CUBE -->
+
+<section class="scene active" id="scene1">
+
+  <div class="eyebrow">A THOUGHT EXPERIMENT</div>
+
+  <h1>DWAARA</h1>
+
+  <p class="description">
+    Imagine an enormous cube.
+    Inhabited by millions of human beings.
+    Every individual is moving, searching,
+    creating, believing and living.
+  </p>
+
+  <div class="cube-container">
+    <div class="cube">
+      <div class="face front"><div class="people" id="people1"></div></div>
+      <div class="face back"><div class="people" id="people2"></div></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+
+  <p class="small">EVERYONE SEEMS TO BE SEARCHING FOR SOMETHING.</p>
+
+  <button class="action primary" onclick="nextScene(2)">
+    ENTER THE WORLD →
+  </button>
+
+</section>
+
+
+<!-- SCENE 02 : THE REALIZATION -->
+
+<section class="scene" id="scene2">
+
+  <div class="eyebrow">WORLD 001 / REALIZATION</div>
+
+  <h2>But nobody knows<br>what they're searching for.</h2>
+
+  <p class="description">
+    They follow laws.
+    They inherit beliefs.
+    They study, work, compete, entertain,
+    marry, reproduce and repeat.
+
+    They call this life.
+
+    Nobody questions the cube itself.
+  </p>
+
+  <p class="question">
+    What if there is a door?
+  </p>
+
+  <button class="action primary" onclick="nextScene(3)">
+    LOOK FOR THE DOOR →
+  </button>
+
+</section>
+
+
+<!-- SCENE 03 : THE DOOR -->
+
+<section class="scene" id="scene3">
+
+  <div class="eyebrow">AN UNEXPECTED DISCOVERY</div>
+
+  <h2>There was always<br>a way out.</h2>
+
+  <p class="description">
+    He did not find it by following the crowd.
+
+    He found it by questioning what he had
+    always been told, pursuing what genuinely
+    interested him and meeting people who
+    questioned the world alongside him.
+  </p>
+
+  <p class="small">AGE 27 / THE FIRST DOOR</p>
+
+  <div style="margin:35px 0">
+    <div style="
+      width:115px;
+      height:170px;
+      border:2px solid #b4d0e9;
+      margin:auto;
+      position:relative;
+      cursor:pointer;
+    " onclick="nextScene(4)">
+      <div style="
+        position:absolute;
+        width:8px;
+        height:8px;
+        border-radius:50%;
+        background:#e58b43;
+        right:12px;
+        top:85px;
+      "></div>
+    </div>
+  </div>
+
+  <button class="action primary" onclick="nextScene(4)">
+    OPEN THE DOOR →
+  </button>
+
+</section>
+
+
+<!-- SCENE 04 : THE OTHER SIDE -->
+
+<section class="scene" id="scene4">
+
+  <div class="eyebrow">BEYOND WORLD 001</div>
+
+  <h2>Another cube.</h2>
+
+  <p class="description">
+    Different planet.
+    Different people.
+    Different laws.
+
+    Different ways of governing,
+    learning, creating, loving and living.
+
+    Yet they are searching too.
+  </p>
+
+  <p class="question">
+    If humanity could begin again,
+    what kind of civilization would you create?
+  </p>
+
+  <button class="action primary" onclick="nextScene(5)">
+    CHOOSE YOUR WORLD →
+  </button>
+
+</section>
+
+
+<!-- SCENE 05 : PLANET SELECTION -->
+
+<section class="scene" id="scene5">
+
+  <div class="eyebrow">THE CIVILIZATION EXPERIMENT / 001</div>
+
+  <h2>Choose your planet.</h2>
+
+  <p class="description">
+    Imagine humanity has developed the technology
+    to establish independent, self-sustaining
+    planetary settlements.
+
+    You have been invited to begin again.
+
+    Where would you choose to live?
+  </p>
+
+  <div class="planet-list">
+
+    <div class="planet" onclick="selectPlanet('collective',this)">
+      <div class="planet-number">PLANET 001</div>
+      <h3>COLLECTIVA</h3>
+      <p>
+        A civilization built around shared resources,
+        collective responsibility and participatory
+        governance.
+      </p>
+    </div>
+
+    <div class="planet" onclick="selectPlanet('individual',this)">
+      <div class="planet-number">PLANET 002</div>
+      <h3>INDIVIDUA</h3>
+      <p>
+        A world where personal freedom, ownership,
+        independence and individual achievement
+        shape society.
+      </p>
+    </div>
+
+    <div class="planet" onclick="selectPlanet('science',this)">
+      <div class="planet-number">PLANET 003</div>
+      <h3>SCIENTIA</h3>
+      <p>
+        A civilization that places scientific literacy,
+        research and evidence-based institutions
+        at the centre of development.
+      </p>
+    </div>
+
+    <div class="planet" onclick="selectPlanet('creative',this)">
+      <div class="planet-number">PLANET 004</div>
+      <h3>CREATIVA</h3>
+      <p>
+        A world that prioritizes imagination,
+        exploration, art, experimentation
+        and creative freedom.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="planet-detail" id="planetDetail">
+    <div class="eyebrow">YOUR SELECTED CIVILIZATION</div>
+    <h2 id="selectedName"></h2>
+    <p class="description" id="selectedDescription"></p>
+
+    <div class="detail-line">
+      <strong>GOVERNANCE</strong>
+      <p id="governance"></p>
+    </div>
+
+    <div class="detail-line">
+      <strong>ECONOMY</strong>
+      <p id="economy"></p>
+    </div>
+
+    <div class="detail-line">
+      <strong>EDUCATION</strong>
+      <p id="education"></p>
+    </div>
+
+    <div class="detail-line">
+      <strong>SOCIETY</strong>
+      <p id="society"></p>
+    </div>
+
+    <button class="action primary" onclick="enterPlanet()">
+      ENTER MY PLANET →
+    </button>
+  </div>
+
+</section>
+
+
+<!-- SCENE 06 : ARRIVAL -->
+
+<section class="scene" id="scene6">
+
+  <div class="eyebrow">CIVILIZATION ESTABLISHED</div>
+
+  <h1 id="arrivalName"></h1>
+
+  <p class="description">
+    Welcome to your new world.
+
+    You are among the first inhabitants
+    of this civilization.
+
+    Its future is not yet written.
+  </p>
+
+  <p class="question">
+    What would you change first?
+  </p>
+
+  <button class="action" onclick="nextScene(5)">
+    EXPLORE OTHER WORLDS
+  </button>
+
+  <button class="action primary" onclick="nextScene(7)">
+    BEGIN THE EXPERIMENT →
+  </button>
+
+</section>
+
+
+<!-- SCENE 07 : OPEN QUESTION -->
+
+<section class="scene" id="scene7">
+
+  <div class="eyebrow">DWAARA / OPEN EXPERIMENT</div>
+
+  <h2>What would you change?</h2>
+
+  <p class="description">
+    Would you change the government?
+    The education system?
+    The economy?
+    Marriage?
+    The definition of success?
+
+    Or would you change something
+    that humanity has never questioned?
+  </p>
+
+  <textarea id="idea" placeholder="Describe the civilization you would build..."
+  style="
+    width:min(600px,100%);
+    min-height:130px;
+    padding:20px;
+    background:transparent;
+    border:1px solid #91b5d6;
+    color:white;
+    font:17px Newspaper,Georgia,serif;
+    resize:vertical;
+  "></textarea>
+
+  <button class="action primary" onclick="saveIdea()">
+    RECORD MY IDEA →
+  </button>
+
+  <p id="saved" class="small" style="margin-top:20px"></p>
+
+  <button class="action" onclick="nextScene(1)">
+    RETURN TO THE FIRST CUBE
+  </button>
+
+</section>
+
+<footer>
+  DRAVYA LABORATORIES &nbsp; · &nbsp; OBSERVE · DISTURB · CREATE
+</footer>
+
+</div>
+
+
+<script>
+
+// PEOPLE INSIDE THE CUBE
+
+for (let i = 0; i < 55; i++) {
+  const person = document.createElement("div");
+  person.className = "person";
+  document.getElementById("people1").appendChild(person.cloneNode());
+  document.getElementById("people2").appendChild(person.cloneNode());
+}
+
+
+// SCENE NAVIGATION
+
+function nextScene(number) {
+  document.querySelectorAll(".scene").forEach(scene => {
+    scene.classList.remove("active");
+  });
+
+  document.getElementById("scene" + number).classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// PLANET DATA
+
+const planets = {
+
+  collective: {
+    name: "COLLECTIVA",
+    description: "A society experimenting with collective prosperity.",
+    governance: "Participatory councils and shared decision-making.",
+    economy: "Collective resource management and universal access to essential resources.",
+    education: "Open, publicly accessible and collaborative learning.",
+    society: "Community responsibility and individual well-being."
+  },
+
+  individual: {
+    name: "INDIVIDUA",
+    description: "A society experimenting with individual autonomy.",
+    governance: "Limited government and strong individual rights.",
+    economy: "Private ownership and competitive markets.",
+    education: "Freedom to choose educational paths and institutions.",
+    society: "Personal independence and voluntary association."
+  },
+
+  science: {
+    name: "SCIENTIA",
+    description: "A society experimenting with scientific approaches to public life.",
+    governance: "Democratic institutions informed by scientific evidence.",
+    economy: "Research-driven development and technological innovation.",
+    education: "Universal scientific literacy and lifelong research.",
+    society: "Critical thinking, transparency and public knowledge."
+  },
+
+  creative: {
+    name: "CREATIVA",
+    description: "A society experimenting with creativity as a central human pursuit.",
+    governance: "Participatory cultural and civic institutions.",
+    economy: "Automation-supported production and creative enterprise.",
+    education: "Exploration, artistic expression and interdisciplinary learning.",
+    society: "Freedom of expression and experimentation."
+  }
+
+};
+
+let selected = null;
+
+
+// PLANET SELECTION
+
+function selectPlanet(key, element) {
+
+  selected = key;
+
+  document.querySelectorAll(".planet").forEach(planet => {
+    planet.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+
+  const data = planets[key];
+
+  document.getElementById("selectedName").textContent = data.name;
+  document.getElementById("selectedDescription").textContent = data.description;
+  document.getElementById("governance").textContent = data.governance;
+  document.getElementById("economy").textContent = data.economy;
+  document.getElementById("education").textContent = data.education;
+  document.getElementById("society").textContent = data.society;
+
+  document.getElementById("planetDetail").classList.add("visible");
+}
+
+
+// ENTER PLANET
+
+function enterPlanet() {
+
+  if (!selected) return;
+
+  document.getElementById("arrivalName").textContent =
+    planets[selected].name;
+
+  nextScene(6);
+}
+
+
+// RECORD IDEA
+
+function saveIdea() {
+
+  const idea = document.getElementById("idea").value.trim();
+
+  if (!idea) {
+    document.getElementById("saved").textContent =
+      "Write something before recording your idea.";
+    return;
+  }
+
+  document.getElementById("saved").textContent =
+    "YOUR IDEA HAS BEEN RECORDED IN THIS SESSION.";
+
+  // Download the visitor's idea as a text file.
+  const blob = new Blob(
+    ["DWAARA — MY CIVILIZATION\n\n" + idea],
+    { type: "text/plain" }
+  );
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "dwaara-my-civilization.txt";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+
+</script>
+
+</body>
+</html>
