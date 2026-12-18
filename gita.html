@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06172d">
+
+<title>The Gita: A Question of Origin | DRAVYA</title>
+
+<style>
+@font-face {
+    font-family: "OldNewspaper";
+    src: url("assets/OldNewspaperTypes.ttf");
+}
+
+@font-face {
+    font-family: "ATSBengaluru";
+    src: url("assets/ATSBengaluru-SquareBold.ttf");
+}
+
+@font-face {
+    font-family: "FourPixel";
+    src: url("assets/four_pixel_caps_outline.ttf");
+}
+
+:root {
+    --blue: #06172d;
+    --white: #e9edf2;
+    --muted: #91a5bd;
+    --orange: #f1a45d;
+    --green: #80d6a1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--blue);
+    color: var(--white);
+    font-family: "OldNewspaper", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+/* Actual DRAVYA fluctuation footage */
+
+#field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Header */
+
+header {
+    padding: 24px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "FourPixel", monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+header a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+header a:hover {
+    color: var(--orange);
+}
+
+.top-label {
+    color: var(--orange);
+}
+
+/* Main */
+
+main {
+    width: min(850px, 88%);
+    margin: auto;
+}
+
+.hero {
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-family: "FourPixel", monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+h1, h2 {
+    font-family: "ATSBengaluru", sans-serif;
+    font-weight: normal;
+    line-height: 1.18;
+    text-shadow: 0 2px 8px #06172d;
+}
+
+h1 {
+    font-size: clamp(43px, 8vw, 83px);
+    max-width: 800px;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: clamp(27px, 4vw, 42px);
+    margin-top: 75px;
+}
+
+h3 {
+    font-family: "ATSBengaluru", sans-serif;
+    font-weight: normal;
+    font-size: 23px;
+    margin-top: 35px;
+}
+
+p, li {
+    text-shadow: 0 1px 5px #06172d;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 21px;
+    max-width: 650px;
+}
+
+.meta {
+    font-family: "FourPixel", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 40px;
+}
+
+/* Text sections */
+
+section {
+    padding: 45px 0;
+    scroll-margin-top: 30px;
+}
+
+.number {
+    color: var(--orange);
+    font-family: "FourPixel", monospace;
+    font-size: 12px;
+}
+
+.highlight {
+    color: var(--orange);
+}
+
+.green {
+    color: var(--green);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+blockquote {
+    margin: 35px 0;
+    padding: 5px 0 5px 24px;
+    border-left: 2px solid var(--orange);
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--white);
+}
+
+blockquote cite {
+    display: block;
+    font-family: "FourPixel", monospace;
+    font-size: 10px;
+    color: var(--muted);
+    font-style: normal;
+    margin-top: 15px;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    padding: 5px 0;
+}
+
+.question {
+    color: var(--orange);
+    font-family: "ATSBengaluru", sans-serif;
+    font-size: 26px;
+    line-height: 1.4;
+    margin-top: 30px;
+}
+
+.small {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.source a {
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+footer {
+    padding: 90px 6% 35px;
+    text-align: center;
+    font-family: "FourPixel", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+footer p {
+    text-shadow: none;
+}
+
+.index {
+    position: fixed;
+    right: 3%;
+    top: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: "FourPixel", monospace;
+    font-size: 10px;
+}
+
+.index a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.index a:hover {
+    color: var(--orange);
+}
+
+@media(max-width: 700px) {
+    .index {
+        display: none;
+    }
+
+    header {
+        padding: 20px 5%;
+        font-size: 9px;
+    }
+
+    main {
+        width: 88%;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    body {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DRAVYA FIELD -->
+<video id="field" autoplay muted loop playsinline>
+    <source src="assets/dravya_vacuum_fluctuation_10s.mp4"
+            type="video/mp4">
+</video>
+
+<header>
+    <a href="index.html">DRAVYA LABORATORIES</a>
+    <span class="top-label">FIELD NOTES / 001</span>
+</header>
+
+<nav class="index">
+    <a href="#question">01</a>
+    <a href="#interpolation">02</a>
+    <a href="#krishna">03</a>
+    <a href="#war">04</a>
+    <a href="#sect">05</a>
+    <a href="#truth">06</a>
+</nav>
+
+<main>
+
+<!-- INTRODUCTION -->
+
+<div class="hero">
+
+    <div class="eyebrow">
+        HISTORY · PHILOSOPHY · TEXTUAL INVESTIGATION
+    </div>
+
+    <h1>THE GITA:<br>A QUESTION OF ORIGIN</h1>
+
+    <p class="subtitle">
+        What if the Bhagavad Gita and the Mahabharata
+        war had different histories?
+    </p>
+
+    <p>
+        In 1897, Swami Vivekananda raised a series of
+        historical questions about one of the most
+        influential philosophical compositions in India.
+    </p>
+
+    <p>
+        Was the Gita originally part of the Mahabharata?
+        Was Krishna a historical personality?
+        Did the Kurukshetra war take place?
+        And were Arjuna and the other characters historical?
+    </p>
+
+    <div class="meta">
+        SWAMI VIVEKANANDA / THOUGHTS ON THE GITA / 1897
+    </div>
+
+</div>
+
+
+<!-- CONTEXT -->
+
+<section id="question">
+
+    <div class="number">01 / THE INVESTIGATION</div>
+
+    <h2>Begin with a question.</h2>
+
+    <p>
+        The Bhagavad Gita is presented within the
+        Bhishma Parva of the Mahabharata.
+        Its narrative setting is the battlefield
+        of Kurukshetra, where Krishna instructs Arjuna.
+    </p>
+
+    <p>
+        But Vivekananda did not consider this literary
+        placement sufficient evidence of historical
+        authenticity.
+    </p>
+
+    <p>
+        He proposed investigating four distinct questions:
+    </p>
+
+    <ul>
+        <li>Was the Gita originally composed as part of the Mahabharata?</li>
+        <li>Was Krishna a historical personality?</li>
+        <li>Did the Kurukshetra war actually occur?</li>
+        <li>Were Arjuna and the other characters historical individuals?</li>
+    </ul>
+
+    <p class="small">
+        These are questions raised in Vivekananda's discourse,
+        not conclusions that have all been historically resolved.
+    </p>
+
+</section>
+
+
+<!-- INTERPOLATION -->
+
+<section id="interpolation">
+
+    <div class="number">02 / TEXTUAL HISTORY</div>
+
+    <h2>Was the Gita interpolated?</h2>
+
+    <p>
+        Vivekananda questions the traditional attribution
+        of the Mahabharata and the Gita to Vyasa.
+    </p>
+
+    <p>
+        He points out that Vyasa was also a title used
+        for composers of Puranic literature.
+        Therefore, identifying the precise author
+        requires historical investigation.
+    </p>
+
+    <p>
+        He also discusses the possibility that
+        Shankaracharya might have introduced the Gita
+        into the Mahabharata.
+    </p>
+
+    <p>
+        Importantly, he presents this as a theory
+        proposed by some people, not as a fact
+        that he has established.
+    </p>
+
+    <blockquote>
+        Was it merely interpolated within the great epic?
+        <cite>VIVEKANANDA / PARAPHRASED QUESTION</cite>
+    </blockquote>
+
+    <p>
+        The underlying question is whether a philosophical
+        composition could have existed independently
+        before becoming part of a larger epic.
+    </p>
+
+</section>
+
+
+<!-- KRISHNA -->
+
+<section id="krishna">
+
+    <div class="number">03 / THE HISTORICAL KRISHNA</div>
+
+    <h2>One name. Different traditions.</h2>
+
+    <p>
+        Vivekananda examines the different representations
+        of Krishna across ancient Indian literature.
+    </p>
+
+    <ul>
+        <li>The Krishna mentioned in the Chandogya Upanishad.</li>
+        <li>Krishna as the king of Dwaraka in the Mahabharata.</li>
+        <li>Krishna in the Vishnu Purana.</li>
+        <li>The devotional traditions of the Bhagavata.</li>
+    </ul>
+
+    <p>
+        He questions how historical individuals acquire
+        supernatural attributes as stories develop
+        around their lives.
+    </p>
+
+    <p>
+        His own assessment is cautious:
+        a historical Krishna, possibly a king,
+        was quite probable in his view.
+        But establishing the details of his life
+        was difficult.
+    </p>
+
+</section>
+
+
+<!-- WAR -->
+
+<section id="war">
+
+    <div class="number">04 / THE KURUKSHETRA QUESTION</div>
+
+    <h2>Did the war happen?</h2>
+
+    <p>
+        This is perhaps the most striking part
+        of Vivekananda's historical discussion.
+    </p>
+
+    <p>
+        He states that no special evidence could be
+        produced in support of the specific Kurukshetra
+        war as described.
+    </p>
+
+    <p>
+        However, he considers a war between the
+        Kurus and the Panchalas to have occurred.
+    </p>
+
+    <blockquote>
+        No special evidence in support of it can be adduced.
+        <cite>VIVEKANANDA / THOUGHTS ON THE GITA</cite>
+    </blockquote>
+
+    <p>
+        He then asks how such an extensive philosophical
+        conversation about Jnana, Bhakti and Yoga could
+        have taken place while two armies waited
+        on the battlefield.
+    </p>
+
+    <p>
+        Was somebody present to record every word
+        exchanged between Krishna and Arjuna?
+    </p>
+
+    <p>
+        Vivekananda also discusses the interpretation
+        of Kurukshetra as an allegory for the internal
+        struggle between good and evil within human beings.
+    </p>
+
+</section>
+
+
+<!-- INDEPENDENT COMPOSITION -->
+
+<section id="sect">
+
+    <div class="number">05 / AN INDEPENDENT SCRIPTURE?</div>
+
+    <h2>A philosophical work before an epic?</h2>
+
+    <p>
+        Here Vivekananda introduces an especially
+        interesting possibility.
+    </p>
+
+    <p>
+        Ancient India witnessed the emergence of
+        different religious and philosophical sects.
+        As these communities developed, they also
+        produced their own scriptures.
+    </p>
+
+    <p>
+        Some communities eventually disappeared,
+        while their literary compositions survived.
+    </p>
+
+    <p>
+        Vivekananda considers it quite probable
+        that the Gita was originally the scripture
+        of such a sect, containing its philosophical
+        and spiritual ideas.
+    </p>
+
+    <blockquote>
+        It was quite probable that the Gita was
+        the scripture of such a sect.
+        <cite>VIVEKANANDA / THOUGHTS ON THE GITA</cite>
+    </blockquote>
+
+    <p>
+        He also suggests that a great teacher in
+        the age of the Mahabharata may have presented
+        Brahma-Jnana in a new form suited to society
+        at that time.
+    </p>
+
+    <p>
+        This raises a fascinating possibility:
+    </p>
+
+    <p class="question">
+        Could the Gita have developed as an independent
+        philosophical composition before being
+        integrated into the Mahabharata?
+    </p>
+
+    <p class="small">
+        This is a possibility Vivekananda explicitly considers.
+        He does not establish the precise circumstances
+        or chronology of such a composition.
+    </p>
+
+</section>
+
+
+<!-- TRUTH -->
+
+<section id="truth">
+
+    <div class="number">06 / THE QUESTION OF TRUTH</div>
+
+    <h2>Does historical uncertainty diminish philosophy?</h2>
+
+    <p>
+        After examining the historical questions,
+        Vivekananda makes an important distinction.
+    </p>
+
+    <p>
+        The historical authenticity of the Gita
+        and its philosophical value are separate matters.
+    </p>
+
+    <p>
+        Even if the historical account were eventually
+        disproved, he argues, the philosophical teachings
+        would not lose their value.
+    </p>
+
+    <p>
+        Yet he insists that historical investigation
+        remains worthwhile.
+    </p>
+
+    <blockquote>
+        We have to get at the truth.
+        <cite>VIVEKANANDA / THOUGHTS ON THE GITA</cite>
+    </blockquote>
+
+    <p>
+        For Vivekananda, a supposedly beneficial idea
+        does not justify presenting something historically
+        uncertain as established fact.
+    </p>
+
+    <p class="question">
+        Truth must not depend on whether it is convenient
+        to our beliefs.
+    </p>
+
+</section>
+
+
+<!-- THE PHILOSOPHY -->
+
+<section>
+
+    <div class="number">07 / BEYOND HISTORY</div>
+
+    <h2>What did Vivekananda find in the Gita?</h2>
+
+    <p>
+        After questioning its historical origins,
+        Vivekananda turns towards its philosophical
+        contribution.
+    </p>
+
+    <p>
+        He identifies two particularly important
+        characteristics.
+    </p>
+
+    <h3>01 — The reconciliation of paths</h3>
+
+    <p>
+        The Gita brings together Jnana Yoga,
+        Bhakti Yoga, Karma Yoga and other approaches
+        to spiritual development.
+    </p>
+
+    <p>
+        Rather than treating these paths as mutually
+        exclusive, Vivekananda sees the Gita as an
+        attempt to harmonise them.
+    </p>
+
+    <h3>02 — Nishkama Karma</h3>
+
+    <p>
+        Action without attachment to personal rewards.
+    </p>
+
+    <p>
+        Vivekananda clarifies that detachment does not
+        mean becoming inactive, indifferent or heartless.
+        True action without attachment comes from
+        an expansive capacity for love and sympathy.
+    </p>
+
+    <p class="small">
+        These are Vivekananda's interpretations of
+        the Gita's philosophical significance.
+    </p>
+
+</section>
+
+
+<!-- CONCLUSION -->
+
+<section>
+
+    <div class="number">08 / AN OPEN QUESTION</div>
+
+    <h2>Perhaps the origin is only one part of the story.</h2>
+
+    <p>
+        Imagine that an ancient conflict occurred.
+        Its memory survived through generations
+        of oral storytelling.
+    </p>
+
+    <p>
+        Imagine that a philosophical composition
+        developed within a different intellectual
+        tradition.
+    </p>
+
+    <p>
+        And imagine that, during the development
+        of the Mahabharata, these traditions
+        became part of one literary work.
+    </p>
+
+    <p>
+        The historical conflict and the philosophical
+        dialogue could then have different origins,
+        while their combination produced something
+        entirely new.
+    </p>
+
+    <p class="question">
+        What happens when history becomes philosophy,
+        and philosophy becomes part of history?
+    </p>
+
+    <p>
+        This is not an established reconstruction.
+        It is an open historical question worth investigating.
+    </p>
+
+</section>
+
+
+<!-- REFERENCE -->
+
+<section class="source">
+
+    <div class="number">PRIMARY SOURCE</div>
+
+    <h2>Read the original discourse.</h2>
+
+    <p>
+        Swami Vivekananda
+        <br>
+        <span class="highlight">Thoughts on the Gita</span>
+    </p>
+
+    <p>
+        Volume 4 — Lectures and Discourses.
+    </p>
+
+    <p>
+        Delivered in Bengali during his stay in
+        Calcutta in 1897. The published English text
+        is a translation of the summary recorded
+        in the Math diary.
+    </p>
+
+    <p>
+        <a href="https://www.ramakrishnavivekananda.info/vivekananda/volume_4/lectures_and_discourses/thoughts_on_the_gita.htm"
+           target="_blank"
+           rel="noopener noreferrer">
+           ACCESS THE ORIGINAL TEXT ↗
+        </a>
+    </p>
+
+</section>
+
+</main>
+
+
+<footer>
+    <p>DRAVYA LABORATORIES</p>
+    <p>OBSERVE · DISTURB · CREATE</p>
+    <p>END OF FIELD NOTE / 001</p>
+</footer>
+
+</body>
+</html>
