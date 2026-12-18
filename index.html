@@ -24,15 +24,30 @@
 
         <div class="content">
 
-            <h1 class="title index-dravya-title">
-                <a href="https://dravya.space/what-is-dravya" class="title-link">
-                    ದ್ರವ್ಯ
-                </a>
-            </h1>
+           <h1 class="title index-dravya-title">
+    <a href="#" class="title-link" id="dravya-trigger">
+        ದ್ರವ್ಯ
+    </a>
+</h1>
+
+<video id="dravya-video" controls playsinline
+       style="display:none; width:100%;">
+    <source src="https://raw.githubusercontent.com/aadityateja/dravya/main/assets/0001-0600.mp4"
+            type="video/mp4">
+</video>
+
+<script>
+document.getElementById("dravya-trigger").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const video = document.getElementById("dravya-video");
+    video.style.display = "block";
+    video.play();
+});
+</script>
 
             <p class="description">
-                <a href="https://dravya.space/what-is-dravya" class="description-link">DRAVYA</a>
-                is an interdisciplinary creative space exploring
+                DRAVYA is an interdisciplinary creative space exploring
                 information - sound - stories - ideas -
                 physics and entertainment through the language
                 of Quantum Field Theory
