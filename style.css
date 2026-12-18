@@ -657,3 +657,7 @@ body:has(.dravyafield) {
         0 0 5px rgba(45, 75, 145, 0.5),
         0 0 15px rgba(45, 75, 145, 0.3);
 }
+
+.title-link {
+    text-decoration: none !important;
+}
