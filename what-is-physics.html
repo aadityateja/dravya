@@ -4,772 +4,1168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What is Physics?</title>
+<title>The Observer — Aditya</title>
 
 <style>
 :root {
-    --bg: #0b0d12;
-    --panel: #131720;
-    --text: #e7e9ee;
-    --muted: #929bab;
-    --accent: #82baff;
-    --line: #282e3a;
-    --green: #a6d8b0;
+  --bg:#090c12;
+  --panel:#111722;
+  --text:#e7e8eb;
+  --muted:#8995a5;
+  --blue:#8dbbdf;
+  --gold:#d9b77b;
+  --line:#28313e;
+  --green:#a5c9a9;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
 
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Georgia, serif;
-    line-height: 1.75;
-}
-
-header {
-    padding: 75px 8% 55px;
-    border-bottom: 1px solid var(--line);
-}
-
-.eyebrow {
-    color: var(--accent);
-    font: 11px monospace;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: clamp(42px, 7vw, 82px);
-    line-height: 1.05;
-    font-weight: normal;
-    max-width: 850px;
-    margin: 25px 0;
-}
-
-.subtitle {
-    color: var(--muted);
-    font-size: 19px;
-    max-width: 620px;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Georgia,serif;
+  line-height:1.85;
 }
 
 nav {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: #0b0d12f2;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-    padding: 13px 8%;
-    display: flex;
-    gap: 25px;
-    overflow-x: auto;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#090c12ed;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:15px 7%;
+  display:flex;
+  gap:25px;
+  overflow-x:auto;
 }
 
 nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font: 11px monospace;
-    white-space: nowrap;
+  color:var(--muted);
+  text-decoration:none;
+  white-space:nowrap;
+  font:10px monospace;
+  letter-spacing:1px;
 }
 
-nav a:hover { color: var(--accent); }
+nav a:hover { color:var(--blue); }
+
+.hero {
+  min-height:85vh;
+  padding:100px 9%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:
+    linear-gradient(90deg,#090c12 0%,#090c12d9 65%,#090c1260),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1800")
+    center/cover;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font:11px monospace;
+  letter-spacing:4px;
+}
+
+h1 {
+  font-size:clamp(60px,11vw,125px);
+  line-height:1;
+  font-weight:normal;
+  margin:25px 0;
+}
+
+.hero p {
+  color:#c3cbd5;
+  max-width:550px;
+  font-size:19px;
+}
 
 main {
-    max-width: 1050px;
-    margin: auto;
-    padding: 40px 25px 100px;
+  max-width:950px;
+  padding:30px 25px 120px;
+  margin:auto;
 }
 
 section {
-    padding: 55px 0;
-    border-bottom: 1px solid var(--line);
-    scroll-margin-top: 55px;
+  padding:85px 0;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:50px;
+}
+
+.chapter {
+  color:var(--blue);
+  font:11px monospace;
+  letter-spacing:3px;
 }
 
 h2 {
-    font-size: 34px;
-    font-weight: normal;
-    margin: 12px 0 25px;
+  font-size:clamp(32px,5vw,48px);
+  font-weight:normal;
+  line-height:1.2;
+  margin:15px 0 35px;
 }
 
 h3 {
-    font-size: 21px;
-    font-weight: normal;
-    color: var(--accent);
+  font-size:22px;
+  font-weight:normal;
+  color:var(--gold);
+  margin-top:40px;
 }
 
-p { max-width: 760px; }
+p { max-width:760px; }
 
-.muted { color: var(--muted); }
+.muted { color:var(--muted); }
 
-.number {
-    color: var(--accent);
-    font: 12px monospace;
+.story {
+  font-size:19px;
+  line-height:2;
+  max-width:780px;
 }
 
-.panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 25px;
-    margin: 25px 0;
+.story p { margin-bottom:26px; }
+
+.question {
+  color:var(--blue);
+  font-size:24px;
+  font-style:italic;
+  padding:15px 25px;
+  border-left:2px solid var(--blue);
+  margin:35px 0;
+}
+
+.science {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:25px;
+  margin:35px 0;
+}
+
+.science-label {
+  color:var(--green);
+  font:10px monospace;
+  letter-spacing:2px;
 }
 
 .equation {
-    font-family: Georgia, serif;
-    font-size: clamp(19px, 3vw, 27px);
-    text-align: center;
-    padding: 18px;
-    overflow-x: auto;
-}
-
-.small-equation {
-    font-size: 19px;
-    color: var(--green);
-    text-align: center;
-    padding: 12px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.domain {
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--panel);
-}
-
-.domain h3 { margin-top: 0; }
-
-.controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-}
-
-label {
-    display: block;
-    color: var(--muted);
-    font: 12px monospace;
-    margin-bottom: 10px;
-}
-
-input[type=range] {
-    width: 100%;
-    accent-color: var(--accent);
-}
-
-.value {
-    color: var(--green);
-    font: 17px monospace;
-}
-
-canvas {
-    display: block;
-    width: 100%;
-    background: #0a0d13;
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    margin: 20px 0;
+  text-align:center;
+  font-size:26px;
+  padding:18px 5px;
+  color:var(--blue);
+  overflow-x:auto;
 }
 
 button {
-    padding: 10px 18px;
-    background: transparent;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    cursor: pointer;
-    font: 12px monospace;
+  background:transparent;
+  border:1px solid var(--blue);
+  color:var(--blue);
+  padding:10px 16px;
+  cursor:pointer;
+  font:11px monospace;
+  margin:8px 5px 8px 0;
 }
 
 button:hover {
-    background: var(--accent);
-    color: var(--bg);
+  background:var(--blue);
+  color:var(--bg);
 }
 
-.question {
-    border-left: 2px solid var(--accent);
-    padding: 8px 20px;
-    margin: 18px 0;
+canvas {
+  width:100%;
+  background:#080b11;
+  border:1px solid var(--line);
+  display:block;
+  margin:20px 0;
+}
+
+input[type=range] {
+  accent-color:var(--blue);
+  width:100%;
+}
+
+.metric {
+  color:var(--green);
+  font:16px monospace;
+}
+
+details {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:17px 20px;
+  margin:12px 0;
+}
+
+summary {
+  cursor:pointer;
+  color:var(--blue);
+}
+
+.reflection {
+  color:var(--gold);
+  font-style:italic;
+  font-size:21px;
+  padding:20px;
 }
 
 footer {
-    padding: 35px 8%;
-    color: var(--muted);
-    font: 11px monospace;
-    border-top: 1px solid var(--line);
+  padding:60px 8%;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font:11px monospace;
+  letter-spacing:2px;
 }
 
-@media(max-width:650px) {
-    .grid, .controls { grid-template-columns: 1fr; }
-    header { padding: 55px 7%; }
-    main { padding: 20px 7% 70px; }
+@media(max-width:600px) {
+  .hero { min-height:75vh; padding:70px 7%; }
+  main { padding:15px 7% 80px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="eyebrow">A personal exploration of fundamental physics</div>
-    <h1>What is Physics?</h1>
-    <p class="subtitle">
-        An exploration of nature, motion, matter, energy,
-        space, time and the mathematical structures
-        through which we understand the universe.
-    </p>
-    <p class="muted">Observe. Understand. Formulate. Question.</p>
-</header>
-
 <nav>
-    <a href="#introduction">INTRODUCTION</a>
-    <a href="#oscillation">01 / SHM</a>
-    <a href="#mathematics">MATHEMATICS</a>
-    <a href="#connections">DOMAINS</a>
-    <a href="#research">RESEARCH</a>
-    <a href="#revision">REVISION</a>
+  <a href="#beginning">BEGINNING</a>
+  <a href="#earth">EARTH</a>
+  <a href="#sun">THE SUN</a>
+  <a href="#elements">MATTER</a>
+  <a href="#cosmos">COSMOS</a>
+  <a href="#past">THE PAST</a>
+  <a href="#humanity">HUMANITY</a>
+  <a href="#communication">COMMUNICATION</a>
 </nav>
+
+<header class="hero">
+  <div class="eyebrow">ADITYA · AN EXPLORATION OF PHYSICS</div>
+  <h1>THE<br>OBSERVER.</h1>
+  <p>
+    We began by observing nature.
+    We developed mathematics to describe it.
+    We constructed theories to understand it.
+    And somewhere along the way, we discovered
+    that we are part of the story.
+  </p>
+  <div class="eyebrow">PHYSICS · FUNDAMENTAL RESEARCH · HUMANITY</div>
+</header>
 
 <main>
 
-<section id="introduction">
-    <div class="number">00 / THE BEGINNING</div>
-    <h2>What are we actually studying?</h2>
+<!-- CHAPTER 1 -->
 
-    <p>
-        Physics is the study of nature and its fundamental
-        principles. It attempts to understand how physical
-        systems behave, how they interact and how their
-        behaviour can be described mathematically.
-    </p>
+<section id="beginning">
 
-    <p>
-        From a falling stone to the evolution of galaxies,
-        from the vibration of a string to the interactions
-        of elementary particles, physics seeks relationships
-        between observable phenomena.
-    </p>
+<div class="chapter">01 / MOTION</div>
+<h2>Everything begins with an observation.</h2>
 
-    <div class="panel">
-        <h3>A fundamental distinction</h3>
-        <p>
-            Nature exists independently of our descriptions.
-            Physics is the human effort to construct models
-            that explain and predict aspects of that nature.
-        </p>
-        <p>
-            Our theories are powerful, but they are not
-            necessarily complete. They have domains of
-            validity, assumptions and limitations.
-        </p>
-    </div>
+<div class="story">
 
-    <p>
-        We begin with a familiar phenomenon: oscillation.
-    </p>
+<p>
+Imagine a spring.
+Attach a small mass to it, pull it away
+from its equilibrium position and release it.
+</p>
+
+<p>
+It moves back and forth.
+We call this simple harmonic motion.
+</p>
+
+<p>
+We can describe this motion using Newton's
+laws, differential equations and mathematics.
+We can calculate its amplitude, frequency,
+period and energy.
+</p>
+
+<p>
+But before all of that, there was simply
+something moving.
+</p>
+
+<div class="question">
+And someone wondered why.
+</div>
+
+<p>
+That is where I think physics begins.
+Not necessarily with an equation or a laboratory,
+but with an observation and a question.
+</p>
+
+<p>
+Let us leave that spring for a moment.
+</p>
+
+</div>
+
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / CLASSICAL MECHANICS</div>
+  <div class="equation">F = −kx</div>
+  <p>Hooke's law for an ideal linear spring.</p>
+  <div class="equation">mẍ + kx = 0</div>
+  <div class="equation">ω = √(k/m)</div>
+  <div class="equation">x(t) = A cos(ωt + φ)</div>
+
+  <p class="muted">
+    Assumptions: ideal spring, constant mass,
+    negligible damping, small enough displacement
+    for linear behaviour.
+  </p>
+</div>
+
+<h3>Explore the mathematics</h3>
+
+<label>Mass: <span id="massV">2</span> kg</label>
+<input id="mass" type="range" min="0.5" max="10"
+       step="0.5" value="2">
+
+<label>Spring constant: <span id="springV">20</span> N/m</label>
+<input id="spring" type="range" min="1" max="100"
+       value="20">
+
+<p class="metric" id="frequency">Frequency: 0.503 Hz</p>
+<p class="metric" id="period">Period: 1.987 s</p>
+
+<canvas id="oscillator" width="850" height="230"></canvas>
+
+<button id="pause">PAUSE</button>
+<button id="reset">RESET</button>
+
+<p class="muted">
+  The mathematics of periodic motion will become
+  important again when we begin observing the sky.
+</p>
+
 </section>
 
-<section id="oscillation">
-    <div class="number">01 / CLASSICAL MECHANICS</div>
-    <h2>Simple Harmonic Motion</h2>
+<!-- CHAPTER 2 -->
 
-    <p>
-        Imagine a mass attached to a spring. Pull it away
-        from its resting position and release it.
-        It moves back and forth around an equilibrium position.
-    </p>
+<section id="earth">
 
-    <h3>The human explanation</h3>
-    <p>
-        The spring resists being stretched or compressed.
-        When displaced, it exerts a force that tends to
-        restore it to its original length.
-        The mass moves through equilibrium because it
-        possesses momentum, and the process repeats.
-    </p>
+<div class="chapter">02 / THE OBSERVER MOVES</div>
+<h2>Then we looked up.</h2>
 
-    <h3>The physical explanation</h3>
-    <p>
-        For an ideal linear spring, the restoring force
-        is proportional to displacement and directed
-        towards equilibrium.
-    </p>
+<div class="story">
 
-    <div class="panel">
-        <div class="equation">F = −kx</div>
-        <p class="muted">
-            Hooke's law. Here k is the spring constant
-            and x is displacement from equilibrium.
-        </p>
-    </div>
+<p>
+Imagine standing outside and watching the Sun rise.
+It appears to travel across the sky.
+It sets, darkness arrives, and eventually
+the cycle repeats.
+</p>
 
-    <h3>Connecting it to Newtonian mechanics</h3>
+<p>
+We have another repeating phenomenon.
+But what exactly is moving?
+</p>
 
-    <div class="equation">F = ma = m d²x/dt²</div>
+<p>
+Perhaps the Sun is revolving around Earth?
+</p>
 
-    <p>Combining both equations:</p>
+<p>
+For centuries, humans developed models of
+the heavens to explain their observations.
+But as observations became more precise,
+our understanding of our place in the
+solar system changed.
+</p>
 
-    <div class="panel">
-        <div class="equation">
-            d²x/dt² + (k/m)x = 0
-        </div>
-        <div class="equation">
-            ω² = k/m
-        </div>
-        <div class="equation">
-            x(t) = A cos(ωt + φ)
-        </div>
-    </div>
+<p>
+Earth rotates about its own axis.
+It also revolves around the Sun.
+</p>
 
-    <p>
-        This is the differential equation of an ideal
-        simple harmonic oscillator.
-    </p>
+<div class="question">
+But how do we know that we are moving
+when we cannot simply step outside Earth
+and watch it rotate?
+</div>
 
-    <h3>Explore the oscillator</h3>
-    <p class="muted">
-        Change the mass and spring stiffness to see
-        how the motion changes.
-    </p>
+<p>
+We look for evidence.
+The Foucault pendulum demonstrates Earth's
+rotation. Stellar aberration and annual
+stellar parallax provide evidence of
+Earth's orbital motion.
+</p>
 
-    <div class="panel">
-        <div class="controls">
-            <div>
-                <label> MASS (kg)</label>
-                <input id="mass" type="range"
-                       min="0.5" max="10" step="0.5" value="2">
-                <div class="value" id="massValue">2 kg</div>
-            </div>
+<p>
+This is an important principle:
+we can investigate something that cannot
+be directly observed by studying its
+measurable consequences.
+</p>
 
-            <div>
-                <label> SPRING CONSTANT (N/m)</label>
-                <input id="spring" type="range"
-                       min="1" max="100" step="1" value="20">
-                <div class="value" id="springValue">20 N/m</div>
-            </div>
-        </div>
+<p>
+Now we have another question.
+If Earth is moving around the Sun,
+why doesn't it simply fly away?
+</p>
 
-        <div class="small-equation" id="omega">ω = 3.162 rad/s</div>
-        <div class="small-equation" id="period">T = 1.987 s</div>
-        <div class="small-equation" id="frequency">f = 0.503 Hz</div>
+<p>
+We encounter gravity.
+</p>
 
-        <canvas id="graph" width="850" height="260"></canvas>
+<p>
+Kepler's laws described planetary orbits.
+Newton showed how the same gravitational
+principle could describe both falling objects
+on Earth and celestial motion.
+</p>
 
-        <button id="toggle">PAUSE</button>
-        <button id="reset">RESET</button>
-    </div>
+</div>
 
-    <h3>What did we learn?</h3>
-    <ul>
-        <li>Force causes acceleration.</li>
-        <li>Restoring forces can produce oscillatory motion.</li>
-        <li>Mass and stiffness determine the natural frequency.</li>
-        <li>Mathematics allows us to predict future motion.</li>
-        <li>An ideal model can be extended to more complex systems.</li>
-    </ul>
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / GRAVITATION</div>
+  <div class="equation">F = Gm₁m₂/r²</div>
+  <p>Newton's universal law of gravitation.</p>
+  <div class="equation">v = √(GM/r)</div>
+  <p>
+    Orbital speed for an ideal circular orbit.
+  </p>
+  <div class="equation">T² ∝ a³</div>
+  <p>Kepler's third law for objects orbiting the same central mass.</p>
+</div>
+
+<h3>Two motions, one planet</h3>
+
+<p class="muted">
+Rotation produces the daily cycle of day and night.
+Earth's revolution, combined with its axial tilt,
+produces the annual seasonal cycle.
+</p>
+
 </section>
 
-<section id="mathematics">
-    <div class="number">02 / MATHEMATICAL LANGUAGE</div>
-    <h2>Why mathematics?</h2>
+<!-- CHAPTER 3 -->
 
-    <p>
-        Mathematics provides a language for expressing
-        relationships between physical quantities.
-        It allows us to construct models, derive
-        consequences and compare predictions with
-        observations.
-    </p>
+<section id="sun">
 
-    <div class="panel">
-        <h3>From observation to prediction</h3>
+<div class="chapter">03 / A STAR IN OUR SKY</div>
+<h2>Why does the Sun shine?</h2>
 
-        <p>1. Observe a physical phenomenon.</p>
-        <p>2. Identify the relevant quantities.</p>
-        <p>3. Establish relationships between them.</p>
-        <p>4. Construct mathematical equations.</p>
-        <p>5. Solve the equations under stated assumptions.</p>
-        <p>6. Compare the predictions with experiments.</p>
-    </div>
+<div class="story">
 
-    <h3>Mathematical concepts introduced by SHM</h3>
+<p>
+At the centre of our planetary system is a star.
+The Sun.
+</p>
 
-    <div class="grid">
-        <div class="domain">
-            <h3>Calculus</h3>
-            <p>Velocity, acceleration, derivatives and rates of change.</p>
-        </div>
-        <div class="domain">
-            <h3>Differential equations</h3>
-            <p>Equations describing how physical quantities evolve.</p>
-        </div>
-        <div class="domain">
-            <h3>Trigonometry</h3>
-            <p>Periodic functions, phase and oscillations.</p>
-        </div>
-        <div class="domain">
-            <h3>Linear algebra</h3>
-            <p>Coupled oscillators, eigenvalues and normal modes.</p>
-        </div>
-    </div>
+<p>
+It provides light and energy.
+It influences the climate and supports
+the ecosystems of our planet.
+</p>
+
+<p>
+But how has it continued to shine for
+billions of years?
+</p>
+
+<p>
+It is not burning like wood or coal.
+Deep inside its extremely hot and dense core,
+hydrogen nuclei participate in nuclear fusion.
+They ultimately produce helium.
+</p>
+
+<p>
+A small difference in mass is released
+as energy, according to Einstein's
+mass-energy relation.
+</p>
+
+<div class="question">
+The light reaching our eyes is connected
+to nuclear processes happening inside a star.
+</div>
+
+<p>
+And now we have entered nuclear physics,
+plasma physics, thermodynamics and
+electromagnetism.
+</p>
+
+</div>
+
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / NUCLEAR ASTROPHYSICS</div>
+  <div class="equation">E = mc²</div>
+  <p>
+    The proton-proton chain is the dominant
+    energy-producing fusion process in the Sun.
+    Four hydrogen nuclei ultimately produce
+    one helium-4 nucleus, with energy released
+    through mass difference and other products.
+  </p>
+  <div class="equation">
+    4¹H → ⁴He + energy
+  </div>
+  <p class="muted">
+    This is a schematic net reaction, not
+    a single elementary reaction.
+  </p>
+</div>
+
+<h3>Questions to investigate</h3>
+<details>
+<summary>Why does gravity not collapse the Sun completely?</summary>
+The Sun is approximately in hydrostatic equilibrium:
+the inward gravitational force is balanced by
+the outward pressure gradient.
+</details>
+
+<details>
+<summary>What is plasma?</summary>
+A state of matter containing free electrons
+and ions. The solar interior is predominantly plasma.
+</details>
+
+<details>
+<summary>How do we know what happens inside the Sun?</summary>
+Through solar neutrinos, helioseismology,
+solar observations and theoretical models
+of stellar interiors.
+</details>
+
 </section>
 
-<section id="connections">
-    <div class="number">03 / THE CONNECTED UNIVERSE</div>
-    <h2>Where does this take us?</h2>
+<!-- CHAPTER 4 -->
 
-    <p>
-        A single mathematical idea can appear in
-        several physical domains. The following
-        connections are our roadmap.
-    </p>
+<section id="elements">
 
-    <div class="grid">
+<div class="chapter">04 / THE ORIGIN OF MATTER</div>
+<h2>Where did we come from?</h2>
 
-        <div class="domain">
-            <h3>01. Classical Mechanics</h3>
-            <p>
-                Motion, force, energy, momentum,
-                rotational dynamics, oscillations
-                and gravitation.
-            </p>
-        </div>
+<div class="story">
 
-        <div class="domain">
-            <h3>02. Mathematical Physics</h3>
-            <p>
-                Calculus, vector analysis, tensors,
-                differential equations, Fourier
-                analysis and complex numbers.
-            </p>
-        </div>
+<p>
+There is something remarkable about the
+material that makes up our bodies.
+</p>
 
-        <div class="domain">
-            <h3>03. Theoretical Physics</h3>
-            <p>
-                Lagrangian mechanics, Hamiltonian
-                mechanics, symmetry, conservation laws
-                and variational principles.
-            </p>
-        </div>
+<p>
+Carbon, oxygen, calcium, iron.
+Where did these elements originate?
+</p>
 
-        <div class="domain">
-            <h3>04. Electromagnetism</h3>
-            <p>
-                Electric and magnetic fields,
-                Maxwell's equations, electromagnetic
-                waves and radiation.
-            </p>
-        </div>
+<p>
+The early universe produced primarily
+hydrogen and helium, along with small
+amounts of lithium.
+</p>
 
-        <div class="domain">
-            <h3>05. Thermodynamics and Statistical Physics</h3>
-            <p>
-                Temperature, entropy, probability,
-                ensembles, microscopic and
-                macroscopic behaviour.
-            </p>
-        </div>
+<p>
+As stars formed, nuclear reactions began
+manufacturing heavier elements.
+Helium fusion, for instance, can produce
+carbon through the triple-alpha process.
+</p>
 
-        <div class="domain">
-            <h3>06. Quantum Mechanics</h3>
-            <p>
-                Wavefunctions, operators,
-                uncertainty, quantisation,
-                quantum states and harmonic oscillators.
-            </p>
-        </div>
+<p>
+Stars evolve. Some shed their outer layers.
+Massive stars can end in supernovae.
+Other astrophysical environments,
+including neutron-star mergers,
+produce many heavy elements through
+rapid neutron capture.
+</p>
 
-        <div class="domain">
-            <h3>07. Quantum Field Theory</h3>
-            <p>
-                Fields, particles, interactions,
-                symmetries, perturbation theory
-                and the Standard Model.
-            </p>
-        </div>
+<p>
+Their material returns to space,
+where it can become part of future
+stars, planets and eventually living systems.
+</p>
 
-        <div class="domain">
-            <h3>08. Nuclear Physics</h3>
-            <p>
-                Nuclear structure, binding energy,
-                radioactive decay, nuclear reactions
-                and collective excitations.
-            </p>
-        </div>
+<div class="question">
+The universe did not simply provide us
+with a place to live. It also provided
+the material from which we are made.
+</div>
 
-        <div class="domain">
-            <h3>09. Particle Physics</h3>
-            <p>
-                Elementary particles, fundamental
-                interactions, detectors and
-                experimental evidence.
-            </p>
-        </div>
+</div>
 
-        <div class="domain">
-            <h3>10. Condensed Matter</h3>
-            <p>
-                Solids, crystals, phonons, electronic
-                structure, superconductivity
-                and emergent phenomena.
-            </p>
-        </div>
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / STELLAR NUCLEOSYNTHESIS</div>
+  <div class="equation">
+    3⁴He → ¹²C + energy
+  </div>
+  <p>
+    The triple-alpha process builds carbon
+    from three helium-4 nuclei.
+  </p>
+  <p>
+    Stellar nucleosynthesis, supernovae,
+    neutron capture and other processes
+    contribute to the cosmic abundance
+    of elements.
+  </p>
+</div>
 
-        <div class="domain">
-            <h3>11. Astrophysics</h3>
-            <p>
-                Stars, stellar interiors, plasma,
-                radiation, stellar evolution
-                and observational astronomy.
-            </p>
-        </div>
-
-        <div class="domain">
-            <h3>12. Relativity and Cosmology</h3>
-            <p>
-                Spacetime, gravity, black holes,
-                expansion of the universe,
-                dark matter and dark energy.
-            </p>
-        </div>
-    </div>
 </section>
 
-<section id="research">
-    <div class="number">04 / THE RESEARCH MINDSET</div>
-    <h2>Where does knowledge end?</h2>
+<!-- CHAPTER 5 -->
 
-    <p>
-        Learning a theory is not the same as understanding
-        the frontier of that theory.
-    </p>
+<section id="cosmos">
 
-    <p>
-        Every physical model makes assumptions.
-        A theory may work extremely well under certain
-        conditions and fail when those conditions change.
-    </p>
+<div class="chapter">05 / COSMOLOGY</div>
+<h2>How far back can we look?</h2>
 
-    <div class="panel">
-        <h3>Questions a researcher should ask</h3>
+<div class="story">
 
-        <div class="question">
-            What assumptions did we make?
-        </div>
+<p>
+If stars have histories, galaxies have histories.
+And if the universe contains a history,
+perhaps we can investigate it.
+</p>
 
-        <div class="question">
-            Under what conditions is this model valid?
-        </div>
+<p>
+We observe distant galaxies.
+Their light carries information about
+their motion and physical conditions.
+Measurements of redshift reveal that
+the universe is expanding on large scales.
+</p>
 
-        <div class="question">
-            What happens when the assumptions are relaxed?
-        </div>
+<p>
+This leads us to the question of how the
+universe evolved.
+</p>
 
-        <div class="question">
-            Can the predictions be experimentally tested?
-        </div>
+<p>
+The Big Bang model describes an early,
+hot and dense universe that has expanded
+and cooled over time.
+</p>
 
-        <div class="question">
-            What remains unexplained?
-        </div>
-    </div>
+<p>
+But it was not the only proposal.
+The steady-state model suggested that
+the universe could expand while maintaining
+the same average properties through
+continuous creation of matter.
+</p>
 
-    <p>
-        Fundamental research begins with questions
-        about the underlying principles of nature.
-        It may not have an immediate technological
-        application, but it expands our understanding
-        of what the universe is and how it works.
-    </p>
+<p>
+These were competing scientific models.
+What mattered was not which one sounded
+more appealing, but which one could
+explain the evidence.
+</p>
+
+<p>
+The discovery of the cosmic microwave
+background changed the debate.
+</p>
+
+<p>
+It is relic radiation released when the
+universe became transparent, approximately
+380,000 years after the Big Bang.
+Cosmic expansion has stretched that
+radiation into the microwave region.
+</p>
+
+<div class="question">
+The universe has left us a record of
+its earlier conditions.
+We learned to read it.
+</div>
+
+</div>
+
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / COSMOLOGY</div>
+  <div class="equation">v = H₀d</div>
+  <p>Hubble-Lemaître relation in its simple nearby form.</p>
+  <div class="equation">T(CMB) ≈ 2.725 K</div>
+  <p>
+    The CMB is observed today as an almost
+    uniform microwave background with tiny
+    temperature fluctuations.
+  </p>
+  <p>
+    The Big Bang model is supported by
+    multiple independent observations:
+    expansion, light-element abundances,
+    and the CMB.
+  </p>
+</div>
+
+<h3>Questions for deeper investigation</h3>
+
+<details>
+<summary>What exactly was the CMB?</summary>
+Radiation that last interacted strongly
+with matter around the epoch of recombination.
+It gives us an image of the early universe
+when it became transparent to light.
+</details>
+
+<details>
+<summary>Why did the steady-state model lose support?</summary>
+The CMB, the observed evolution of
+galaxies and radio sources, and the
+success of Big Bang nucleosynthesis
+were major challenges to steady-state cosmology.
+</details>
+
+<details>
+<summary>Was the Big Bang an explosion into empty space?</summary>
+No. It describes the expansion of space itself.
+The standard cosmological model does not
+describe an ordinary explosion from a central
+location into pre-existing space.
+</details>
+
 </section>
 
-<section id="revision">
-    <div class="number">05 / PERSONAL REVISION</div>
-    <h2>Can I explain it?</h2>
+<!-- CHAPTER 6 -->
 
-    <p>
-        The objective is not to memorise a paragraph.
-        It is to develop the ability to reconstruct
-        an explanation from first principles.
-    </p>
+<section id="quantum">
 
-    <h3>SHM: Self-assessment</h3>
+<div class="chapter">06 / THE MICROSCOPIC UNIVERSE</div>
+<h2>What is matter made of?</h2>
 
-    <details class="panel">
-        <summary>Why is there a negative sign in Hooke's law?</summary>
-        The restoring force acts in the opposite direction
-        to displacement from equilibrium.
-    </details>
+<div class="story">
 
-    <details class="panel">
-        <summary>Why does mass affect the period?</summary>
-        Greater inertia means a given restoring force
-        produces less acceleration. For an ideal spring,
-        T = 2π√(m/k).
-    </details>
+<p>
+We have travelled across galaxies,
+studied stars and investigated
+the evolution of the universe.
+</p>
 
-    <details class="panel">
-        <summary>What happens when spring stiffness increases?</summary>
-        The natural angular frequency increases,
-        while the oscillation period decreases.
-    </details>
+<p>
+But what happens when we investigate
+matter at increasingly smaller scales?
+</p>
 
-    <details class="panel">
-        <summary>Is every oscillation simple harmonic?</summary>
-        No. SHM requires a restoring force linear
-        in displacement. Other oscillations may be
-        nonlinear, damped or driven.
-    </details>
+<p>
+Atoms contain nuclei and electrons.
+Nuclei contain protons and neutrons.
+Protons and neutrons are made of quarks,
+bound together by the strong interaction.
+</p>
 
-    <details class="panel">
-        <summary>What is the connection to quantum mechanics?</summary>
-        The quantum harmonic oscillator is a fundamental
-        exactly solvable quantum system with discrete
-        energy levels. It also provides a foundation
-        for understanding quantised field modes.
-    </details>
+<p>
+At this scale, classical intuition
+is no longer sufficient.
+We encounter quantum mechanics.
+</p>
 
-    <h3>My explanation</h3>
+<p>
+Particles are described using quantum
+states. Physical quantities are represented
+by operators. Interactions can be
+described through quantum fields.
+</p>
 
-    <p class="muted">
-        Try explaining simple harmonic motion in your
-        own words without looking at the notes.
-    </p>
+<p>
+Quantum field theory provides the framework
+behind the Standard Model of particle physics.
+</p>
 
-    <textarea id="myExplanation"
-        placeholder="Explain SHM as if you were speaking to another human..."
-        style="width:100%; min-height:160px;
-        padding:15px; background:#131720;
-        color:#e7e9ee; border:1px solid #282e3a;
-        font:16px Georgia; resize:vertical;">
-    </textarea>
+<div class="question">
+The same universe that produces galaxies
+also contains an intricate microscopic
+structure that makes matter possible.
+</div>
 
-    <p class="muted">
-        Your writing stays in this page while it is open.
-        Copy it somewhere permanent when finished.
-    </p>
+</div>
 
-    <button onclick="
-        navigator.clipboard.writeText(
-            document.getElementById('myExplanation').value
-        ).then(() => alert('Explanation copied!'));
-    ">COPY MY EXPLANATION</button>
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / QUANTUM PHYSICS</div>
+  <div class="equation">iℏ ∂ψ/∂t = Ĥψ</div>
+  <p>
+    The time-dependent Schrödinger equation.
+  </p>
+  <p>
+    The Standard Model describes fundamental
+    fermions and gauge bosons, together with
+    the Higgs field and its associated particle.
+  </p>
+  <p>
+    Gravity is not incorporated into the
+    Standard Model as a quantum interaction.
+  </p>
+</div>
+
+</section>
+
+<!-- CHAPTER 7 -->
+
+<section id="past">
+
+<div class="chapter">07 / THE PAST ON EARTH</div>
+<h2>We are also investigators of time.</h2>
+
+<div class="story">
+
+<p>
+Let us return to Earth.
+Imagine an archaeological excavation.
+</p>
+
+<p>
+Someone discovers a fragment of charcoal,
+a bone, a tool or a piece of pottery.
+How old is it?
+Who used it?
+What was happening when it was last touched?
+</p>
+
+<p>
+Scientists have learned to use radioactive
+decay as a clock.
+</p>
+
+<p>
+Carbon-14 dating helps determine the age
+of suitable once-living materials.
+Other isotopic systems help geologists
+investigate rocks and events billions
+of years old.
+</p>
+
+<p>
+Astronomers use light to investigate
+the distant past.
+Archaeologists and geologists use
+physical evidence to investigate
+the history of Earth and life.
+</p>
+
+<div class="question">
+We are reconstructing histories from
+evidence that survives in the present.
+</div>
+
+<p>
+We study fossils, DNA, geological layers
+and archaeological remains to understand
+the evolution of life and humanity.
+</p>
+
+</div>
+
+<div class="science">
+  <div class="science-label">PHYSICS NOTE / RADIOACTIVE DECAY</div>
+  <div class="equation">N(t) = N₀e⁻λᵗ</div>
+  <p>
+    Radioactive decay follows an exponential
+    probability law for a large population
+    of unstable nuclei.
+  </p>
+  <div class="equation">t½ = ln(2)/λ</div>
+  <p>
+    Carbon-14 has a half-life of approximately
+    5,730 years. Its useful dating range is
+    generally up to around 50,000 years,
+    depending on sample and measurement conditions.
+  </p>
+  <p class="muted">
+    Radiocarbon dating is for suitable organic
+    material, not ordinary rocks. Older geological
+    samples require other isotope systems.
+  </p>
+</div>
+
+<h3>A connection between two sciences</h3>
+
+<p>
+When a telescope receives light from a distant
+galaxy, we are observing that galaxy as it was
+when the light began its journey.
+</p>
+
+<p>
+When an archaeologist analyses a material
+from an ancient site, they are reconstructing
+a past event from surviving physical evidence.
+</p>
+
+<p>
+The methods are different, but both depend
+on measurement, physical models, uncertainties
+and evidence.
+</p>
+
+</section>
+
+<!-- CHAPTER 8 -->
+
+<section id="humanity">
+
+<div class="chapter">08 / THE HUMAN CONNECTION</div>
+<h2>And eventually, we arrive at ourselves.</h2>
+
+<div class="story">
+
+<p>
+We are human beings who evolved on one planet,
+around one star, in one galaxy, within an
+enormous universe.
+</p>
+
+<p>
+We have different languages, cultures,
+professions, interests and ways of expressing
+ourselves.
+Yet we share this planet and depend on
+the same natural systems.
+</p>
+
+<p>
+The study of nature has also taught us
+about our vulnerabilities.
+We understand the climate, natural hazards,
+disease, radiation, energy systems and
+the effects of our actions on the environment.
+</p>
+
+<p>
+Scientific knowledge cannot automatically
+make humanity wiser.
+But it can give us better tools to understand
+consequences, question assumptions and
+make informed decisions.
+</p>
+
+<div class="question">
+Perhaps understanding nature should also
+make us more thoughtful about how we
+live within it.
+</div>
+
+</div>
+
+</section>
+
+<!-- CHAPTER 9 -->
+
+<section id="communication">
+
+<div class="chapter">09 / SCIENCE COMMUNICATION</div>
+<h2>What do we do with what we discover?</h2>
+
+<div class="story">
+
+<p>
+Imagine a poet studying astronomy.
+Perhaps, after experiencing heartbreak,
+they discover a lonely planet orbiting
+a distant star.
+</p>
+
+<p>
+The scientific discovery does not erase
+their emotions. It gives them another
+language through which to explore them.
+</p>
+
+<p>
+Imagine a musician studying pulsars.
+These rapidly rotating neutron stars
+produce extraordinarily regular signals.
+Perhaps the musician finds inspiration
+in their periodicity and creates a composition.
+</p>
+
+<p>
+Imagine someone looking at the rhythmic
+movement of the universe and remembering
+the symbolism of Shiva's Damaru or the
+cosmic dance.
+</p>
+
+<p>
+That is a poetic and cultural interpretation,
+not a physical theory. But it can become
+a beautiful starting point for a conversation.
+</p>
+
+<p>
+A scientist might discover something
+and write an equation.
+An artist might discover the same thing
+and create a painting, poem or piece of music.
+</p>
+
+<p>
+Neither needs to replace the other.
+</p>
+
+<p>
+This is why I am interested not only
+in doing physics, but also in communicating it.
+I want to understand nature, but I also
+want to share what I learn.
+</p>
+
+<p>
+Science should not feel like an exclusive
+language spoken only inside universities
+or research laboratories.
+</p>
+
+<p>
+It belongs to everyone willing to ask a question.
+</p>
+
+</div>
+
+<div class="reflection">
+  "Science does not have to make us less human.
+  Perhaps understanding more about nature can
+  help us become more thoughtful about how we
+  live within it."
+</div>
+
+</section>
+
+<section id="ending">
+
+<div class="chapter">10 / THE RETURN</div>
+<h2>We began with a spring.</h2>
+
+<div class="story">
+
+<p>
+A simple mass moving back and forth.
+</p>
+
+<p>
+And somehow, that motion brought us here.
+</p>
+
+<p>
+To the Sun, to the stars, to the origin
+of matter, to the history of Earth,
+to humanity, and to the ways we express
+what we discover.
+</p>
+
+<p>
+There are still questions we cannot answer.
+There are theories we have yet to develop,
+observations we have yet to make,
+and mysteries that may take generations
+to understand.
+</p>
+
+<p>
+I don't think that is a reason to be discouraged.
+It is a reason to keep observing.
+</p>
+
+<div class="question">
+We are all observers of the universe.
+And we are all part of what we observe.
+</div>
+
+<p>
+This is why I do physics.
+And this is why I want to communicate it.
+</p>
+
+</div>
 
 </section>
 
 </main>
 
 <footer>
-    WHAT IS PHYSICS? — A CONTINUOUS EXERCISE IN UNDERSTANDING.
-    <br><br>
-    OBSERVE · UNDERSTAND · FORMULATE · QUESTION
+THE OBSERVER / ADITYA
+<br><br>
+PHYSICS · FUNDAMENTAL RESEARCH · SCIENCE COMMUNICATION
+<br><br>
+OBSERVE. QUESTION. UNDERSTAND. SHARE.
 </footer>
 
 <script>
 const mass = document.getElementById("mass");
 const spring = document.getElementById("spring");
-
-const canvas = document.getElementById("graph");
+const canvas = document.getElementById("oscillator");
 const ctx = canvas.getContext("2d");
 
-let running = true;
 let elapsed = 0;
-let previous = performance.now();
+let running = true;
+let last = performance.now();
 
-function parameters() {
-    const m = Number(mass.value);
-    const k = Number(spring.value);
+function update() {
+  const m = Number(mass.value);
+  const k = Number(spring.value);
+  const omega = Math.sqrt(k/m);
+  const T = 2*Math.PI/omega;
 
-    const omega = Math.sqrt(k / m);
-    const period = 2 * Math.PI / omega;
-    const frequency = 1 / period;
+  document.getElementById("massV").textContent = m;
+  document.getElementById("springV").textContent = k;
+  document.getElementById("frequency").textContent =
+    "Frequency: " + (1/T).toFixed(3) + " Hz";
+  document.getElementById("period").textContent =
+    "Period: " + T.toFixed(3) + " s";
 
-    document.getElementById("massValue").textContent =
-        m + " kg";
-
-    document.getElementById("springValue").textContent =
-        k + " N/m";
-
-    document.getElementById("omega").textContent =
-        "ω = " + omega.toFixed(3) + " rad/s";
-
-    document.getElementById("period").textContent =
-        "T = " + period.toFixed(3) + " s";
-
-    document.getElementById("frequency").textContent =
-        "f = " + frequency.toFixed(3) + " Hz";
-
-    return { m, k, omega, period };
+  return omega;
 }
 
 function draw(time) {
-    const width = canvas.width;
-    const height = canvas.height;
+  const w = canvas.width;
+  const h = canvas.height;
+  const mid = h/2;
+  const omega = update();
 
-    ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0,0,w,h);
 
-    const mid = height / 2;
-    const { omega } = parameters();
+  ctx.strokeStyle="#28313e";
+  ctx.beginPath();
+  ctx.moveTo(0,mid);
+  ctx.lineTo(w,mid);
+  ctx.stroke();
 
-    ctx.strokeStyle = "#28303e";
-    ctx.lineWidth = 1;
+  ctx.strokeStyle="#8dbbdf";
+  ctx.lineWidth=2;
+  ctx.beginPath();
 
-    ctx.beginPath();
-    ctx.moveTo(0, mid);
-    ctx.lineTo(width, mid);
-    ctx.stroke();
+  for(let x=0;x<w;x++) {
+    const t=time-(w-x)/100;
+    const y=mid-75*Math.cos(omega*t);
+    if(x===0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  }
 
-    ctx.strokeStyle = "#82baff";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-
-    for (let x = 0; x < width; x++) {
-        const t = time - (width - x) / 100;
-        const y = mid - 85 * Math.cos(omega * t);
-
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-    }
-
-    ctx.stroke();
-
-    ctx.fillStyle = "#929bab";
-    ctx.font = "12px monospace";
-    ctx.fillText("DISPLACEMENT", 15, 22);
-    ctx.fillText("TIME →", width - 90, height - 15);
+  ctx.stroke();
 }
 
 function animate(now) {
-    const dt = Math.min((now - previous) / 1000, 0.05);
-    previous = now;
+  const dt=Math.min((now-last)/1000,0.05);
+  last=now;
 
-    if (running) elapsed += dt;
+  if(running) elapsed+=dt;
 
-    draw(elapsed);
-    requestAnimationFrame(animate);
+  draw(elapsed);
+  requestAnimationFrame(animate);
 }
 
-mass.addEventListener("input", parameters);
-spring.addEventListener("input", parameters);
+mass.addEventListener("input",update);
+spring.addEventListener("input",update);
 
-document.getElementById("toggle").onclick = function() {
-    running = !running;
-    this.textContent = running ? "PAUSE" : "RESUME";
+document.getElementById("pause").onclick=function(){
+  running=!running;
+  this.textContent=running?"PAUSE":"RESUME";
 };
 
-document.getElementById("reset").onclick = function() {
-    elapsed = 0;
-    running = true;
-    document.getElementById("toggle").textContent = "PAUSE";
+document.getElementById("reset").onclick=function(){
+  elapsed=0;
+  running=true;
+  document.getElementById("pause").textContent="PAUSE";
 };
 
-parameters();
+update();
 requestAnimationFrame(animate);
 </script>
 
