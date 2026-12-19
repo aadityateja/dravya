@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is Physics?</title>
+
+<style>
+:root {
+    --bg: #0b0d12;
+    --panel: #131720;
+    --text: #e7e9ee;
+    --muted: #929bab;
+    --accent: #82baff;
+    --line: #282e3a;
+    --green: #a6d8b0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, serif;
+    line-height: 1.75;
+}
+
+header {
+    padding: 75px 8% 55px;
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font: 11px monospace;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 82px);
+    line-height: 1.05;
+    font-weight: normal;
+    max-width: 850px;
+    margin: 25px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 620px;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #0b0d12f2;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 13px 8%;
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font: 11px monospace;
+    white-space: nowrap;
+}
+
+nav a:hover { color: var(--accent); }
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 25px 100px;
+}
+
+section {
+    padding: 55px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 55px;
+}
+
+h2 {
+    font-size: 34px;
+    font-weight: normal;
+    margin: 12px 0 25px;
+}
+
+h3 {
+    font-size: 21px;
+    font-weight: normal;
+    color: var(--accent);
+}
+
+p { max-width: 760px; }
+
+.muted { color: var(--muted); }
+
+.number {
+    color: var(--accent);
+    font: 12px monospace;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.equation {
+    font-family: Georgia, serif;
+    font-size: clamp(19px, 3vw, 27px);
+    text-align: center;
+    padding: 18px;
+    overflow-x: auto;
+}
+
+.small-equation {
+    font-size: 19px;
+    color: var(--green);
+    text-align: center;
+    padding: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.domain {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+}
+
+.domain h3 { margin-top: 0; }
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font: 12px monospace;
+    margin-bottom: 10px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.value {
+    color: var(--green);
+    font: 17px monospace;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    background: #0a0d13;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 10px 18px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    font: 12px monospace;
+}
+
+button:hover {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.question {
+    border-left: 2px solid var(--accent);
+    padding: 8px 20px;
+    margin: 18px 0;
+}
+
+footer {
+    padding: 35px 8%;
+    color: var(--muted);
+    font: 11px monospace;
+    border-top: 1px solid var(--line);
+}
+
+@media(max-width:650px) {
+    .grid, .controls { grid-template-columns: 1fr; }
+    header { padding: 55px 7%; }
+    main { padding: 20px 7% 70px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="eyebrow">A personal exploration of fundamental physics</div>
+    <h1>What is Physics?</h1>
+    <p class="subtitle">
+        An exploration of nature, motion, matter, energy,
+        space, time and the mathematical structures
+        through which we understand the universe.
+    </p>
+    <p class="muted">Observe. Understand. Formulate. Question.</p>
+</header>
+
+<nav>
+    <a href="#introduction">INTRODUCTION</a>
+    <a href="#oscillation">01 / SHM</a>
+    <a href="#mathematics">MATHEMATICS</a>
+    <a href="#connections">DOMAINS</a>
+    <a href="#research">RESEARCH</a>
+    <a href="#revision">REVISION</a>
+</nav>
+
+<main>
+
+<section id="introduction">
+    <div class="number">00 / THE BEGINNING</div>
+    <h2>What are we actually studying?</h2>
+
+    <p>
+        Physics is the study of nature and its fundamental
+        principles. It attempts to understand how physical
+        systems behave, how they interact and how their
+        behaviour can be described mathematically.
+    </p>
+
+    <p>
+        From a falling stone to the evolution of galaxies,
+        from the vibration of a string to the interactions
+        of elementary particles, physics seeks relationships
+        between observable phenomena.
+    </p>
+
+    <div class="panel">
+        <h3>A fundamental distinction</h3>
+        <p>
+            Nature exists independently of our descriptions.
+            Physics is the human effort to construct models
+            that explain and predict aspects of that nature.
+        </p>
+        <p>
+            Our theories are powerful, but they are not
+            necessarily complete. They have domains of
+            validity, assumptions and limitations.
+        </p>
+    </div>
+
+    <p>
+        We begin with a familiar phenomenon: oscillation.
+    </p>
+</section>
+
+<section id="oscillation">
+    <div class="number">01 / CLASSICAL MECHANICS</div>
+    <h2>Simple Harmonic Motion</h2>
+
+    <p>
+        Imagine a mass attached to a spring. Pull it away
+        from its resting position and release it.
+        It moves back and forth around an equilibrium position.
+    </p>
+
+    <h3>The human explanation</h3>
+    <p>
+        The spring resists being stretched or compressed.
+        When displaced, it exerts a force that tends to
+        restore it to its original length.
+        The mass moves through equilibrium because it
+        possesses momentum, and the process repeats.
+    </p>
+
+    <h3>The physical explanation</h3>
+    <p>
+        For an ideal linear spring, the restoring force
+        is proportional to displacement and directed
+        towards equilibrium.
+    </p>
+
+    <div class="panel">
+        <div class="equation">F = −kx</div>
+        <p class="muted">
+            Hooke's law. Here k is the spring constant
+            and x is displacement from equilibrium.
+        </p>
+    </div>
+
+    <h3>Connecting it to Newtonian mechanics</h3>
+
+    <div class="equation">F = ma = m d²x/dt²</div>
+
+    <p>Combining both equations:</p>
+
+    <div class="panel">
+        <div class="equation">
+            d²x/dt² + (k/m)x = 0
+        </div>
+        <div class="equation">
+            ω² = k/m
+        </div>
+        <div class="equation">
+            x(t) = A cos(ωt + φ)
+        </div>
+    </div>
+
+    <p>
+        This is the differential equation of an ideal
+        simple harmonic oscillator.
+    </p>
+
+    <h3>Explore the oscillator</h3>
+    <p class="muted">
+        Change the mass and spring stiffness to see
+        how the motion changes.
+    </p>
+
+    <div class="panel">
+        <div class="controls">
+            <div>
+                <label> MASS (kg)</label>
+                <input id="mass" type="range"
+                       min="0.5" max="10" step="0.5" value="2">
+                <div class="value" id="massValue">2 kg</div>
+            </div>
+
+            <div>
+                <label> SPRING CONSTANT (N/m)</label>
+                <input id="spring" type="range"
+                       min="1" max="100" step="1" value="20">
+                <div class="value" id="springValue">20 N/m</div>
+            </div>
+        </div>
+
+        <div class="small-equation" id="omega">ω = 3.162 rad/s</div>
+        <div class="small-equation" id="period">T = 1.987 s</div>
+        <div class="small-equation" id="frequency">f = 0.503 Hz</div>
+
+        <canvas id="graph" width="850" height="260"></canvas>
+
+        <button id="toggle">PAUSE</button>
+        <button id="reset">RESET</button>
+    </div>
+
+    <h3>What did we learn?</h3>
+    <ul>
+        <li>Force causes acceleration.</li>
+        <li>Restoring forces can produce oscillatory motion.</li>
+        <li>Mass and stiffness determine the natural frequency.</li>
+        <li>Mathematics allows us to predict future motion.</li>
+        <li>An ideal model can be extended to more complex systems.</li>
+    </ul>
+</section>
+
+<section id="mathematics">
+    <div class="number">02 / MATHEMATICAL LANGUAGE</div>
+    <h2>Why mathematics?</h2>
+
+    <p>
+        Mathematics provides a language for expressing
+        relationships between physical quantities.
+        It allows us to construct models, derive
+        consequences and compare predictions with
+        observations.
+    </p>
+
+    <div class="panel">
+        <h3>From observation to prediction</h3>
+
+        <p>1. Observe a physical phenomenon.</p>
+        <p>2. Identify the relevant quantities.</p>
+        <p>3. Establish relationships between them.</p>
+        <p>4. Construct mathematical equations.</p>
+        <p>5. Solve the equations under stated assumptions.</p>
+        <p>6. Compare the predictions with experiments.</p>
+    </div>
+
+    <h3>Mathematical concepts introduced by SHM</h3>
+
+    <div class="grid">
+        <div class="domain">
+            <h3>Calculus</h3>
+            <p>Velocity, acceleration, derivatives and rates of change.</p>
+        </div>
+        <div class="domain">
+            <h3>Differential equations</h3>
+            <p>Equations describing how physical quantities evolve.</p>
+        </div>
+        <div class="domain">
+            <h3>Trigonometry</h3>
+            <p>Periodic functions, phase and oscillations.</p>
+        </div>
+        <div class="domain">
+            <h3>Linear algebra</h3>
+            <p>Coupled oscillators, eigenvalues and normal modes.</p>
+        </div>
+    </div>
+</section>
+
+<section id="connections">
+    <div class="number">03 / THE CONNECTED UNIVERSE</div>
+    <h2>Where does this take us?</h2>
+
+    <p>
+        A single mathematical idea can appear in
+        several physical domains. The following
+        connections are our roadmap.
+    </p>
+
+    <div class="grid">
+
+        <div class="domain">
+            <h3>01. Classical Mechanics</h3>
+            <p>
+                Motion, force, energy, momentum,
+                rotational dynamics, oscillations
+                and gravitation.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>02. Mathematical Physics</h3>
+            <p>
+                Calculus, vector analysis, tensors,
+                differential equations, Fourier
+                analysis and complex numbers.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>03. Theoretical Physics</h3>
+            <p>
+                Lagrangian mechanics, Hamiltonian
+                mechanics, symmetry, conservation laws
+                and variational principles.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>04. Electromagnetism</h3>
+            <p>
+                Electric and magnetic fields,
+                Maxwell's equations, electromagnetic
+                waves and radiation.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>05. Thermodynamics and Statistical Physics</h3>
+            <p>
+                Temperature, entropy, probability,
+                ensembles, microscopic and
+                macroscopic behaviour.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>06. Quantum Mechanics</h3>
+            <p>
+                Wavefunctions, operators,
+                uncertainty, quantisation,
+                quantum states and harmonic oscillators.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>07. Quantum Field Theory</h3>
+            <p>
+                Fields, particles, interactions,
+                symmetries, perturbation theory
+                and the Standard Model.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>08. Nuclear Physics</h3>
+            <p>
+                Nuclear structure, binding energy,
+                radioactive decay, nuclear reactions
+                and collective excitations.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>09. Particle Physics</h3>
+            <p>
+                Elementary particles, fundamental
+                interactions, detectors and
+                experimental evidence.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>10. Condensed Matter</h3>
+            <p>
+                Solids, crystals, phonons, electronic
+                structure, superconductivity
+                and emergent phenomena.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>11. Astrophysics</h3>
+            <p>
+                Stars, stellar interiors, plasma,
+                radiation, stellar evolution
+                and observational astronomy.
+            </p>
+        </div>
+
+        <div class="domain">
+            <h3>12. Relativity and Cosmology</h3>
+            <p>
+                Spacetime, gravity, black holes,
+                expansion of the universe,
+                dark matter and dark energy.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="research">
+    <div class="number">04 / THE RESEARCH MINDSET</div>
+    <h2>Where does knowledge end?</h2>
+
+    <p>
+        Learning a theory is not the same as understanding
+        the frontier of that theory.
+    </p>
+
+    <p>
+        Every physical model makes assumptions.
+        A theory may work extremely well under certain
+        conditions and fail when those conditions change.
+    </p>
+
+    <div class="panel">
+        <h3>Questions a researcher should ask</h3>
+
+        <div class="question">
+            What assumptions did we make?
+        </div>
+
+        <div class="question">
+            Under what conditions is this model valid?
+        </div>
+
+        <div class="question">
+            What happens when the assumptions are relaxed?
+        </div>
+
+        <div class="question">
+            Can the predictions be experimentally tested?
+        </div>
+
+        <div class="question">
+            What remains unexplained?
+        </div>
+    </div>
+
+    <p>
+        Fundamental research begins with questions
+        about the underlying principles of nature.
+        It may not have an immediate technological
+        application, but it expands our understanding
+        of what the universe is and how it works.
+    </p>
+</section>
+
+<section id="revision">
+    <div class="number">05 / PERSONAL REVISION</div>
+    <h2>Can I explain it?</h2>
+
+    <p>
+        The objective is not to memorise a paragraph.
+        It is to develop the ability to reconstruct
+        an explanation from first principles.
+    </p>
+
+    <h3>SHM: Self-assessment</h3>
+
+    <details class="panel">
+        <summary>Why is there a negative sign in Hooke's law?</summary>
+        The restoring force acts in the opposite direction
+        to displacement from equilibrium.
+    </details>
+
+    <details class="panel">
+        <summary>Why does mass affect the period?</summary>
+        Greater inertia means a given restoring force
+        produces less acceleration. For an ideal spring,
+        T = 2π√(m/k).
+    </details>
+
+    <details class="panel">
+        <summary>What happens when spring stiffness increases?</summary>
+        The natural angular frequency increases,
+        while the oscillation period decreases.
+    </details>
+
+    <details class="panel">
+        <summary>Is every oscillation simple harmonic?</summary>
+        No. SHM requires a restoring force linear
+        in displacement. Other oscillations may be
+        nonlinear, damped or driven.
+    </details>
+
+    <details class="panel">
+        <summary>What is the connection to quantum mechanics?</summary>
+        The quantum harmonic oscillator is a fundamental
+        exactly solvable quantum system with discrete
+        energy levels. It also provides a foundation
+        for understanding quantised field modes.
+    </details>
+
+    <h3>My explanation</h3>
+
+    <p class="muted">
+        Try explaining simple harmonic motion in your
+        own words without looking at the notes.
+    </p>
+
+    <textarea id="myExplanation"
+        placeholder="Explain SHM as if you were speaking to another human..."
+        style="width:100%; min-height:160px;
+        padding:15px; background:#131720;
+        color:#e7e9ee; border:1px solid #282e3a;
+        font:16px Georgia; resize:vertical;">
+    </textarea>
+
+    <p class="muted">
+        Your writing stays in this page while it is open.
+        Copy it somewhere permanent when finished.
+    </p>
+
+    <button onclick="
+        navigator.clipboard.writeText(
+            document.getElementById('myExplanation').value
+        ).then(() => alert('Explanation copied!'));
+    ">COPY MY EXPLANATION</button>
+
+</section>
+
+</main>
+
+<footer>
+    WHAT IS PHYSICS? — A CONTINUOUS EXERCISE IN UNDERSTANDING.
+    <br><br>
+    OBSERVE · UNDERSTAND · FORMULATE · QUESTION
+</footer>
+
+<script>
+const mass = document.getElementById("mass");
+const spring = document.getElementById("spring");
+
+const canvas = document.getElementById("graph");
+const ctx = canvas.getContext("2d");
+
+let running = true;
+let elapsed = 0;
+let previous = performance.now();
+
+function parameters() {
+    const m = Number(mass.value);
+    const k = Number(spring.value);
+
+    const omega = Math.sqrt(k / m);
+    const period = 2 * Math.PI / omega;
+    const frequency = 1 / period;
+
+    document.getElementById("massValue").textContent =
+        m + " kg";
+
+    document.getElementById("springValue").textContent =
+        k + " N/m";
+
+    document.getElementById("omega").textContent =
+        "ω = " + omega.toFixed(3) + " rad/s";
+
+    document.getElementById("period").textContent =
+        "T = " + period.toFixed(3) + " s";
+
+    document.getElementById("frequency").textContent =
+        "f = " + frequency.toFixed(3) + " Hz";
+
+    return { m, k, omega, period };
+}
+
+function draw(time) {
+    const width = canvas.width;
+    const height = canvas.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const mid = height / 2;
+    const { omega } = parameters();
+
+    ctx.strokeStyle = "#28303e";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(0, mid);
+    ctx.lineTo(width, mid);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#82baff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+
+    for (let x = 0; x < width; x++) {
+        const t = time - (width - x) / 100;
+        const y = mid - 85 * Math.cos(omega * t);
+
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+
+    ctx.stroke();
+
+    ctx.fillStyle = "#929bab";
+    ctx.font = "12px monospace";
+    ctx.fillText("DISPLACEMENT", 15, 22);
+    ctx.fillText("TIME →", width - 90, height - 15);
+}
+
+function animate(now) {
+    const dt = Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+
+    if (running) elapsed += dt;
+
+    draw(elapsed);
+    requestAnimationFrame(animate);
+}
+
+mass.addEventListener("input", parameters);
+spring.addEventListener("input", parameters);
+
+document.getElementById("toggle").onclick = function() {
+    running = !running;
+    this.textContent = running ? "PAUSE" : "RESUME";
+};
+
+document.getElementById("reset").onclick = function() {
+    elapsed = 0;
+    running = true;
+    document.getElementById("toggle").textContent = "PAUSE";
+};
+
+parameters();
+requestAnimationFrame(animate);
+</script>
+
+</body>
+</html>
