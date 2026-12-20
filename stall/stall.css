@@ -1,0 +1,219 @@
+
+@font-face {
+    font-family: DRAVYA;
+    src: url("assets/OldNewspaperTypes.ttf");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050609;
+    color: #e8e8e8;
+    font-family: DRAVYA, monospace;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+#universe {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 50%, #111d36 0%, #080d1a 45%, #050609 100%);
+    z-index: -1;
+    transition: background 2s ease;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 7vh 8vw;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+}
+
+/* OPENING */
+
+#opening {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.eyebrow,
+.chapter-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #8294b4;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 100px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    margin: 35px 0;
+}
+
+.subtitle {
+    color: #8e9ab0;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.opening-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 65px 0;
+    color: #687d9f;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+button {
+    border: 1px solid #7185a5;
+    background: transparent;
+    color: #dfe7f3;
+    padding: 15px 25px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #dce7ff;
+    color: #050609;
+}
+
+/* CHAMBERS */
+
+#chamber {
+    justify-content: space-between;
+}
+
+.topline,
+.bottomline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #7386a6;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.chamber-content {
+    text-align: center;
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h2 {
+    font-size: clamp(30px, 5vw, 65px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    margin: 25px 0;
+}
+
+#word-field {
+    position: relative;
+    width: min(850px, 90vw);
+    height: 230px;
+    margin: 10px auto;
+}
+
+.word {
+    position: absolute;
+    color: #a6b8d7;
+    letter-spacing: 4px;
+    font-size: clamp(11px, 1.3vw, 16px);
+    animation: float 7s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: translateY(-18px);
+        opacity: 1;
+    }
+}
+
+#chapter-description {
+    color: #75849e;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+#door-label {
+    color: #7185a5;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ENDING */
+
+#ending {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#ending p {
+    color: #91a1ba;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+.ending-line {
+    margin: 60px 0;
+    color: #e3ad72;
+    letter-spacing: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .screen {
+        padding: 5vh 6vw;
+    }
+
+    .opening-words {
+        gap: 15px;
+    }
+
+    .bottomline {
+        gap: 10px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 10px;
+    }
+
+    #word-field {
+        height: 200px;
+    }
+}
