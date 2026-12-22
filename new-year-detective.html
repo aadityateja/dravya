@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New Year Detective | Frontiers</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg: #07111f;
+    --panel: #101e31;
+    --panel2: #172941;
+    --text: #f2f6ff;
+    --muted: #9aabc2;
+    --blue: #62b5ff;
+    --orange: #ffad62;
+    --green: #70e0a0;
+    --red: #ff777e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 80% 10%, #16365a 0, transparent 30%),
+        radial-gradient(circle at 10% 90%, #172b48 0, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 16px;
+}
+
+.app {
+    width: 100%;
+    max-width: 850px;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.brand {
+    color: var(--orange);
+    font-weight: bold;
+}
+
+.hero {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    line-height: 0.98;
+    letter-spacing: -3px;
+    margin: 0 0 16px;
+}
+
+h1 span { color: var(--orange); }
+
+.subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: #102038;
+    border: 1px solid #263b55;
+    padding: 12px 17px;
+    border-radius: 12px;
+    min-width: 115px;
+}
+
+.stat small {
+    display: block;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.stat strong {
+    font-size: 19px;
+}
+
+.card {
+    background: rgba(16, 30, 49, 0.94);
+    border: 1px solid #29415d;
+    border-radius: 22px;
+    padding: clamp(20px, 5vw, 38px);
+    box-shadow: 0 25px 80px #0005;
+}
+
+.progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 5px;
+    background: #263950;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    transition: width .4s ease;
+}
+
+.q-number {
+    color: var(--orange);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.question {
+    font-size: clamp(22px, 4vw, 32px);
+    line-height: 1.3;
+    letter-spacing: -.8px;
+    margin: 0 0 25px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option {
+    min-height: 75px;
+    padding: 16px;
+    text-align: left;
+    border: 1px solid #314965;
+    border-radius: 13px;
+    background: #14263d;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.option:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: #1b3551;
+    transform: translateY(-2px);
+}
+
+.option:disabled { cursor: default; }
+
+.option .letter {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #263d59;
+    color: var(--blue);
+    font-family: 'DM Mono', monospace;
+}
+
+.option.correct {
+    border-color: var(--green);
+    background: #153a35;
+}
+
+.option.correct .letter {
+    background: var(--green);
+    color: #071a16;
+}
+
+.option.wrong {
+    border-color: var(--red);
+    background: #3b202b;
+}
+
+.option.wrong .letter {
+    background: var(--red);
+    color: #251016;
+}
+
+.feedback {
+    display: none;
+    margin-top: 22px;
+    border-radius: 14px;
+    padding: 19px;
+    background: #142b3a;
+    border: 1px solid #31546a;
+    animation: appear .3s ease;
+}
+
+.feedback.show { display: block; }
+
+.feedback-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.feedback-text {
+    color: #c4d3e5;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.fact {
+    border-left: 3px solid var(--orange);
+    padding: 12px 15px;
+    margin-top: 15px;
+    background: #263044;
+    border-radius: 0 9px 9px 0;
+}
+
+.fact-label {
+    color: var(--orange);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.fact p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e0e8f3;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    gap: 12px;
+}
+
+.keyboard {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+}
+
+.primary {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 21px;
+    background: var(--orange);
+    color: #172030;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.primary:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.result {
+    display: none;
+    text-align: center;
+    padding: 15px 0;
+}
+
+.result.show { display: block; }
+
+.result-symbol {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.result h2 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 0 0 12px;
+    letter-spacing: -2px;
+}
+
+.score-big {
+    color: var(--orange);
+    font-size: 65px;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.result p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.review {
+    margin-top: 25px;
+    text-align: left;
+    border-top: 1px solid #30435b;
+    padding-top: 18px;
+}
+
+.review-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #25384e;
+    font-size: 13px;
+}
+
+.review-item span:last-child {
+    color: var(--green);
+    white-space: nowrap;
+}
+
+.footer {
+    text-align: center;
+    color: #7489a4;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 24px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+    .options { grid-template-columns: 1fr; }
+    .option { min-height: 60px; }
+    .topline { font-size: 9px; }
+    .keyboard { display: none; }
+    .actions { justify-content: flex-end; }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+    <div class="topline">
+        <div class="brand">FRONTIERS / SCIENCE DETECTIVES</div>
+        <div>FIELD INVESTIGATION 002</div>
+    </div>
+
+    <section class="hero">
+        <div class="eyebrow">A NEW YEAR. TEN MYSTERIES.</div>
+        <h1>THE NEW YEAR<br><span>DETECTIVE.</span></h1>
+        <div class="subtitle">
+            The clock strikes twelve. The calendar changes.
+            But what actually happens in the universe?
+            Investigate the science behind our celebration of a new year.
+        </div>
+    </section>
+
+    <div class="stats">
+        <div class="stat">
+            <small>YOUR SCORE</small>
+            <strong id="score">0 / 10</strong>
+        </div>
+        <div class="stat">
+            <small>QUESTIONS</small>
+            <strong>10</strong>
+        </div>
+        <div class="stat">
+            <small>MISSION</small>
+            <strong>Investigate</strong>
+        </div>
+    </div>
+
+    <section class="card" id="quizCard">
+
+        <div class="progress-head">
+            <span id="progressLabel">INVESTIGATION 01 / 10</span>
+            <span id="progressPercent">0% COMPLETE</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="questionArea">
+            <div class="q-number" id="qNumber">QUESTION 01</div>
+            <h2 class="question" id="question"></h2>
+            <div class="options" id="options"></div>
+
+            <div class="feedback" id="feedback">
+                <div class="feedback-title" id="feedbackTitle"></div>
+                <div class="feedback-text" id="feedbackText"></div>
+                <div class="fact">
+                    <div class="fact-label">DID YOU KNOW?</div>
+                    <p id="factText"></p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <span class="keyboard">PRESS 1–4 TO ANSWER</span>
+                <button class="primary" id="nextBtn" disabled>
+                    NEXT MYSTERY →
+                </button>
+            </div>
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-symbol" id="resultSymbol">🔭</div>
+            <h2 id="resultHeading">Investigation complete!</h2>
+            <div class="score-big" id="finalScore">0/10</div>
+            <p id="resultMessage"></p>
+
+            <div class="review" id="review"></div>
+
+            <button class="primary" onclick="restart()" style="margin-top:25px">
+                ↻ INVESTIGATE AGAIN
+            </button>
+        </div>
+
+    </section>
+
+    <div class="footer">
+        OBSERVE · QUESTION · INVESTIGATE · DISCOVER
+    </div>
+
+</main>
+
+<script>
+const questions = [
+
+{
+    q: "At exactly midnight on December 31, what physically happens to Earth?",
+    options: [
+        "Earth suddenly changes its direction",
+        "Earth completes a special rotation",
+        "Earth's motion continues as usual",
+        "Earth moves closer to the Sun"
+    ],
+    answer: 2,
+    explanation: "Nothing special happens to Earth's physical motion at midnight. The date changes because our calendar reaches the next day. Earth continues rotating and orbiting as usual.",
+    fact: "New Year happens at different moments around the world because Earth has different time zones. One planet, many midnight celebrations!"
+},
+
+{
+    q: "What does one year approximately represent on Earth?",
+    options: [
+        "One complete rotation of Earth",
+        "One complete orbit around the Sun",
+        "One complete revolution of the Moon",
+        "One thousand rotations of Earth"
+    ],
+    answer: 1,
+    explanation: "A year is based on Earth's journey around the Sun. More precisely, the tropical year tracks the cycle of seasons and lasts about 365.2422 days.",
+    fact: "Earth travels around the Sun at an average speed of about 30 kilometres every second. That's roughly 108,000 km/h!"
+},
+
+{
+    q: "Imagine a calendar that always has exactly 365 days. What would eventually happen?",
+    options: [
+        "The Moon would stop orbiting Earth",
+        "The seasons would gradually shift against the calendar",
+        "Earth would slowly stop rotating",
+        "Every year would become shorter"
+    ],
+    answer: 1,
+    explanation: "A seasonal year is about 365.2422 days. Leaving out the extra fraction each year causes the calendar to drift relative to the seasons.",
+    fact: "That missing fraction adds up to approximately one full day in about four years. This is why leap years are needed!"
+},
+
+{
+    q: "Which of these years was a leap year in the Gregorian calendar?",
+    options: [
+        "1900",
+        "2023",
+        "2000",
+        "2100"
+    ],
+    answer: 2,
+    explanation: "A century year is a leap year only if it is divisible by 400. The year 2000 meets that rule. The years 1900 and 2100 do not, and 2023 is not divisible by four.",
+    fact: "The Gregorian calendar rule is: divisible by 4, except century years, unless divisible by 400. It is a clever correction to keep our calendar aligned with the seasons!"
+},
+
+{
+    q: "Why does February usually have only 28 days?",
+    options: [
+        "The Moon has a 28-day orbit",
+        "Earth receives less sunlight in February",
+        "It comes from historical Roman calendar decisions",
+        "February is Earth's shortest orbital phase"
+    ],
+    answer: 2,
+    explanation: "February's length comes from the historical development of the Roman calendar and later reforms. Its 28 days are a human calendar convention, not an astronomical requirement.",
+    fact: "In a leap year, February gets a 29th day. That extra day helps the calendar keep up with Earth's seasonal cycle!"
+},
+
+{
+    q: "What is the main reason Earth experiences seasons?",
+    options: [
+        "Earth gets much closer to the Sun in summer",
+        "Earth's axis is tilted",
+        "The Sun becomes hotter every June",
+        "Earth rotates faster in summer"
+    ],
+    answer: 1,
+    explanation: "Earth's axis is tilted by about 23.4 degrees. This changes the angle and duration of sunlight received by each hemisphere during the year.",
+    fact: "When it is summer in the Northern Hemisphere, it is winter in the Southern Hemisphere. Both hemispheres experience opposite seasons!"
+},
+
+{
+    q: "Why do many countries celebrate January 1 as the beginning of the year?",
+    options: [
+        "Earth reaches its closest point to the Sun",
+        "The Sun crosses the equator on that date",
+        "It is a date established by calendar history and convention",
+        "Earth completes exactly one rotation at midnight"
+    ],
+    answer: 2,
+    explanation: "January 1 became the start of the year through historical calendar conventions, including the Roman calendar and later Gregorian reform. It is not tied to a unique astronomical event.",
+    fact: "The Gregorian calendar was introduced in 1582 under Pope Gregory XIII. It is now widely used as the international civil calendar."
+},
+
+{
+    q: "Imagine a planet takes 400 of its own days to orbit its star once. What should its calendar designers investigate?",
+    options: [
+        "How to divide its orbital cycle into useful units",
+        "How to make its year equal to Earth's year",
+        "How to stop its rotation after 400 days",
+        "How to remove its seasons completely"
+    ],
+    answer: 0,
+    explanation: "The planet's orbital period gives us the length of its year. Calendar designers would need to study its rotation, orbital cycle and any seasonal patterns before creating a useful calendar.",
+    fact: "A planet's day and year are not necessarily the same length. Venus, for example, takes longer to rotate once than it takes to orbit the Sun!"
+},
+
+{
+    q: "Which statement best describes a calendar?",
+    options: [
+        "A natural force that controls Earth's motion",
+        "A system humans use to organise and track time",
+        "A map showing the positions of every planet",
+        "A scientific instrument that measures sunlight"
+    ],
+    answer: 1,
+    explanation: "A calendar is a human-made system for organising days, months and years. Many calendars are designed around astronomical cycles, but their structure is a human convention.",
+    fact: "Different cultures have developed solar, lunar and lunisolar calendars. They do not all begin their years on the same date!"
+},
+
+{
+    q: "A festival appears on a different Gregorian calendar date each year. What is the best next research question?",
+    options: [
+        "Does the festival follow a lunar or another astronomical cycle?",
+        "Does Earth stop rotating during the festival?",
+        "Does the Sun change its size every year?",
+        "Does the calendar gain a new month every year?"
+    ],
+    answer: 0,
+    explanation: "A shifting festival date may be linked to a lunar or lunisolar calendar. The next step is to investigate which cycle determines the festival and compare dates using reliable calendar evidence.",
+    fact: "Diwali is one example of a festival whose Gregorian date changes from year to year because its timing is based on a lunisolar calendar."
+}
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let results = [];
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+
+function renderQuestion() {
+    answered = false;
+    const item = questions[current];
+
+    document.getElementById("qNumber").textContent =
+        "QUESTION " + String(current + 1).padStart(2, "0");
+
+    document.getElementById("progressLabel").textContent =
+        "INVESTIGATION " + String(current + 1).padStart(2, "0") + " / 10";
+
+    document.getElementById("progressPercent").textContent =
+        Math.round(current / questions.length * 100) + "% COMPLETE";
+
+    document.getElementById("progressFill").style.width =
+        (current / questions.length * 100) + "%";
+
+    questionEl.textContent = item.q;
+    optionsEl.innerHTML = "";
+    feedbackEl.classList.remove("show");
+    nextBtn.disabled = true;
+
+    item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = index + 1;
+
+        const label = document.createElement("span");
+        label.textContent = option;
+
+        button.append(letter, label);
+        button.addEventListener("click", () => choose(index));
+
+        optionsEl.appendChild(button);
+    });
+
+    nextBtn.textContent =
+        current === questions.length - 1 ? "SEE MY RESULTS →" : "NEXT MYSTERY →";
+
+    document.getElementById("score").textContent = score + " / 10";
+}
+
+function choose(index) {
+    if (answered) return;
+
+    answered = true;
+    const item = questions[current];
+    const buttons = optionsEl.querySelectorAll(".option");
+    const isCorrect = index === item.answer;
+
+    if (isCorrect) score++;
+
+    results.push({
+        question: item.q,
+        correct: isCorrect
+    });
+
+    buttons.forEach((button, i) => {
+        button.disabled = true;
+
+        if (i === item.answer) {
+            button.classList.add("correct");
+        } else if (i === index) {
+            button.classList.add("wrong");
+        }
+    });
+
+    document.getElementById("score").textContent = score + " / 10";
+
+    document.getElementById("feedbackTitle").textContent =
+        isCorrect ? "✓ Excellent detective work!" : "Not quite — here's the science!";
+
+    document.getElementById("feedbackTitle").style.color =
+        isCorrect ? "var(--green)" : "var(--red)";
+
+    document.getElementById("feedbackText").textContent = item.explanation;
+    document.getElementById("factText").textContent = item.fact;
+
+    feedbackEl.classList.add("show");
+    nextBtn.disabled = false;
+}
+
+nextBtn.addEventListener("click", () => {
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+        renderQuestion();
+    } else {
+        showResults();
+    }
+});
+
+function showResults() {
+    document.getElementById("questionArea").style.display = "none";
+
+    const result = document.getElementById("result");
+    result.classList.add("show");
+
+    document.getElementById("progressFill").style.width = "100%";
+    document.getElementById("progressLabel").textContent = "INVESTIGATION COMPLETE";
+    document.getElementById("progressPercent").textContent = "100% COMPLETE";
+
+    document.getElementById("finalScore").textContent = score + " / 10";
+
+    let heading, message, symbol;
+
+    if (score === 10) {
+        heading = "Brilliant investigator!";
+        message = "You have uncovered every mystery. Your understanding of Earth's motion and calendar science is outstanding!";
+        symbol = "🏆";
+    } else if (score >= 7) {
+        heading = "Excellent exploration!";
+        message = "You've connected many ideas about astronomy, time and human history. Keep questioning!";
+        symbol = "🔭";
+    } else if (score >= 4) {
+        heading = "Curious mind detected!";
+        message = "You have some important clues. Revisit the explanations and see how the pieces connect.";
+        symbol = "🧭";
+    } else {
+        heading = "Your investigation begins!";
+        message = "Every scientist starts with questions. Explore the fun facts, challenge assumptions and try again!";
+        symbol = "🚀";
+    }
+
+    document.getElementById("resultHeading").textContent = heading;
+    document.getElementById("resultMessage").textContent = message;
+    document.getElementById("resultSymbol").textContent = symbol;
+
+    const review = document.getElementById("review");
+    review.innerHTML = "<h3>YOUR INVESTIGATION LOG</h3>";
+
+    results.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "review-item";
+
+        const q = document.createElement("span");
+        q.textContent = String(index + 1).padStart(2, "0") + ". " + item.question;
+
+        const status = document.createElement("span");
+        status.textContent = item.correct ? "✓ SOLVED" : "↻ REVISIT";
+        status.style.color = item.correct ? "var(--green)" : "var(--red)";
+
+        row.append(q, status);
+        review.appendChild(row);
+    });
+}
+
+function restart() {
+    current = 0;
+    score = 0;
+    answered = false;
+    results = [];
+
+    document.getElementById("questionArea").style.display = "block";
+    document.getElementById("result").classList.remove("show");
+
+    renderQuestion();
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key >= "1" && event.key <= "4" && !answered) {
+        choose(Number(event.key) - 1);
+    }
+
+    if (event.key === "Enter" && answered &&
+        document.getElementById("questionArea").style.display !== "none") {
+        nextBtn.click();
+    }
+});
+
+renderQuestion();
+</script>
+
+</body>
+</html>
