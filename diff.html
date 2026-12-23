@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIFFERENCE — An unfinished account of why DRAVYA exists</title>
+  <meta name="description" content="DIFFERENCE: An unfinished account of why DRAVYA Laboratories exists. Between emotion, language, physics, and the open experiment.">
+  <meta name="theme-color" content="#080d18">
+  <style>
+    /* ==========================================================================
+       DRAVYA LABORATORIES — FOUNDATIONAL MANUSCRIPT: DIFFERENCE
+       Visual Identity: Deep Old-Computer Navy, Warm Off-White, DRAVYA Orange
+       ========================================================================== */
+
+    @font-face {
+      font-family: 'OldNewspaper';
+      src: url('assets/OldNewspaperTypes.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'ATSBengaluru';
+      src: url('assets/ATSBengaluru-SquareBold.ttf') format('truetype');
+      font-weight: bold;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'FourPixelCaps';
+      src: url('assets/four_pixel_caps_outline.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-navy: #080d18;
+      --bg-navy-elevated: #0c1322;
+      --text-primary: #eae5d9;
+      --text-muted-blue: #7690b2;
+      --text-grey: #848994;
+      --accent-orange: #e85d22;
+      --rule-line: rgba(118, 144, 178, 0.22);
+      --rule-subtle: rgba(234, 229, 217, 0.10);
+
+      --font-narrative: 'OldNewspaper', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-display: 'ATSBengaluru', 'Arial Narrow', 'Impact', system-ui, sans-serif;
+      --font-tech: 'FourPixelCaps', 'Consolas', 'Courier New', monospace;
+      --font-mono: 'Consolas', 'SFMono-Regular', 'Liberation Mono', 'Courier New', monospace;
+
+      --measure: 640px;
+      --measure-wide: 920px;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-navy);
+      color: var(--text-primary);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-navy);
+      color: var(--text-primary);
+      font-family: var(--font-narrative);
+      line-height: 1.75;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    ::selection {
+      background-color: var(--accent-orange);
+      color: var(--bg-navy);
+    }
+
+    /* Accessibility: Skip Link & Focus */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 1000;
+      background: var(--bg-navy);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-orange);
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--accent-orange);
+      outline-offset: 4px;
+    }
+
+    /* ==========================================================================
+       SCROLL PROGRESS & MINIMAL LABORATORY HUD
+       Hidden/whisper-quiet at 0px so the visitor encounters the thought first.
+       ========================================================================== */
+
+    .progress-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(118, 144, 178, 0.12);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-orange);
+      transition: width 0.1s linear;
+    }
+
+    .lab-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.6s var(--ease-editorial), transform 0.6s var(--ease-editorial);
+    }
+
+    .lab-hud.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hud-chapter {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted-blue);
+      background: rgba(8, 13, 24, 0.88);
+      padding: 0.25rem 0.5rem;
+      border-left: 2px solid var(--accent-orange);
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      appearance: none;
+      background: rgba(8, 13, 24, 0.9);
+      border: 1px solid var(--rule-line);
+      color: var(--text-grey);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hud-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-muted-blue);
+    }
+
+    .hud-btn[aria-pressed="true"] {
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & REVEAL SYSTEM
+       ========================================================================== */
+
+    .container {
+      width: 100%;
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .container-wide {
+      width: 100%;
+      max-width: var(--measure-wide);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .tech-stamp {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted-blue);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .meta-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--text-grey);
+      text-transform: uppercase;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .narrative-p {
+      font-family: var(--font-narrative);
+      font-size: clamp(1.125rem, 2.2vw, 1.35rem);
+      line-height: 1.8;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+    }
+
+    .narrative-p.muted {
+      color: var(--text-grey);
+    }
+
+    .narrative-p.scientific {
+      color: var(--text-muted-blue);
+    }
+
+    .accent {
+      color: var(--accent-orange);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s var(--ease-editorial), transform 0.9s var(--ease-editorial);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pause-space {
+      height: clamp(8rem, 22vh, 16rem);
+    }
+
+    .pause-breath {
+      height: clamp(4rem, 12vh, 8rem);
+    }
+
+    .chapter-divider {
+      border: 0;
+      border-top: 1px solid var(--rule-line);
+      margin: 0 auto;
+      width: 100%;
+      max-width: var(--measure-wide);
+    }
+
+    .chapter-header {
+      padding-top: clamp(6rem, 16vh, 11rem);
+      margin-bottom: clamp(3rem, 8vh, 5rem);
+    }
+
+    .chapter-header .tech-stamp {
+      margin-bottom: 0.75rem;
+    }
+
+    .chapter-header .chapter-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      letter-spacing: 0.1em;
+      color: var(--text-grey);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       CHAPTER 01 — FUEL
+       ========================================================================== */
+
+    .emotion-screen {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      max-width: var(--measure-wide);
+      margin: 0 auto;
+    }
+
+    .emotion-word {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 9vw, 6.5rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .emotion-word--2 {
+      align-self: flex-end;
+      text-align: right;
+    }
+
+    .emotion-word--3 {
+      color: var(--text-muted-blue);
+    }
+
+    .emotion-word--4 {
+      align-self: center;
+      color: var(--text-grey);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--text-grey);
+      text-transform: uppercase;
+      transition: opacity 0.5s ease;
+    }
+
+    .scroll-cue.is-hidden {
+      opacity: 0;
+    }
+
+    /* First Major Visual Moment: EMOTION != MOTION */
+    .contradiction-stage {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    .but-word {
+      font-family: var(--font-tech);
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      letter-spacing: 0.35em;
+      color: var(--accent-orange);
+      margin-bottom: 3rem;
+    }
+
+    .contradiction-statement {
+      font-family: var(--font-narrative);
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      max-width: 34ch;
+      margin-bottom: 4rem;
+      text-transform: uppercase;
+    }
+
+    .equation-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1rem, 3vw, 2.5rem);
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: 0.05em;
+    }
+
+    .eq-emotion-e {
+      display: inline-block;
+      color: var(--accent-orange);
+      transition: transform 0.8s var(--ease-editorial), opacity 0.8s var(--ease-editorial);
+    }
+
+    .contradiction-stage.is-separated .eq-emotion-e {
+      transform: translateX(-0.22em);
+      opacity: 0.55;
+    }
+
+    .eq-operator {
+      color: var(--accent-orange);
+      font-family: var(--font-mono);
+      font-weight: 400;
+      padding: 0 0.25rem;
+    }
+
+    .eq-motion {
+      color: var(--text-muted-blue);
+    }
+
+    .equation-caption {
+      margin-top: 3rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--text-grey);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       CHAPTER 02 — THE PROBLEM WITH POETRY
+       ========================================================================== */
+
+    .poetry-aside {
+      border-left: 2px solid var(--accent-orange);
+      padding-left: 1.5rem;
+      margin: 2rem 0 4rem;
+    }
+
+    .metaphor-list {
+      list-style: none;
+      margin: 3.5rem 0;
+      border-top: 1px solid var(--rule-line);
+    }
+
+    .metaphor-item {
+      border-bottom: 1px solid var(--rule-line);
+    }
+
+    .metaphor-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      text-align: left;
+      padding: 1.5rem 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-family: var(--font-narrative);
+      font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+      transition: color 0.25s ease;
+    }
+
+    .metaphor-trigger:hover {
+      color: var(--accent-orange);
+    }
+
+    .metaphor-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted-blue);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .metaphor-detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-editorial);
+    }
+
+    .metaphor-item.is-open .metaphor-detail {
+      grid-template-rows: 1fr;
+    }
+
+    .metaphor-detail-inner {
+      overflow: hidden;
+    }
+
+    .metaphor-analysis {
+      padding: 0 0 1.5rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-grey);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .metaphor-analysis strong {
+      color: var(--text-muted-blue);
+      font-weight: normal;
+      display: block;
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    .question-stack {
+      margin: 4rem 0;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--rule-subtle);
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    .question-line {
+      font-family: var(--font-narrative);
+      font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+      color: var(--text-muted-blue);
+      margin-bottom: 1.1rem;
+    }
+
+    .question-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .difference-turn {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 0;
+    }
+
+    .difference-turn .big-word {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5.25rem);
+      color: var(--accent-orange);
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      margin: 0.75rem 0;
+    }
+
+    /* ==========================================================================
+       CHAPTER 03 — THE LANGUAGE OF PHYSICS
+       Restrained scientific ledger, no decorative orbitals or glowing particles.
+       ========================================================================== */
+
+    .specimen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 3rem 0 1.5rem;
+    }
+
+    .specimen-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rule-line);
+      color: var(--text-grey);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .specimen-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--text-muted-blue);
+    }
+
+    .specimen-tab[aria-selected="true"] {
+      background: rgba(232, 93, 34, 0.08);
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .specimen-ledger {
+      border: 1px solid var(--rule-line);
+      background-color: var(--bg-navy-elevated);
+      margin-bottom: 4rem;
+    }
+
+    .ledger-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--rule-line);
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted-blue);
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ledger-col {
+      padding: 1.5rem 1.25rem;
+      transition: opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+    .ledger-col + .ledger-col {
+      border-left: 1px solid var(--rule-line);
+    }
+
+    .ledger-col.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .ledger-col.is-highlighted {
+      background-color: rgba(118, 144, 178, 0.05);
+    }
+
+    .particle-symbol {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .particle-name {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .spec-table tr {
+      border-top: 1px solid var(--rule-subtle);
+    }
+
+    .spec-table th {
+      text-align: left;
+      font-weight: normal;
+      color: var(--text-grey);
+      padding: 0.55rem 0.5rem 0.55rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-table td {
+      text-align: right;
+      color: var(--text-primary);
+      padding: 0.55rem 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--rule-line);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted-blue);
+      line-height: 1.6;
+    }
+
+    .quantum-note {
+      border-left: 1px solid var(--text-muted-blue);
+      padding: 0.25rem 0 0.25rem 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .quantum-notation {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted-blue);
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .inquiry-questions {
+      margin: 4rem 0;
+    }
+
+    .inquiry-item {
+      font-family: var(--font-narrative);
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      color: var(--text-primary);
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    .inquiry-item span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-orange);
+      margin-right: 1rem;
+      vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       CHAPTER 04 — THE INTERSECTION
+       Coexistence without becoming identical.
+       ========================================================================== */
+
+    .intersection-field {
+      margin: 4rem 0;
+      padding: 3rem 0;
+      border-top: 1px solid var(--rule-line);
+      border-bottom: 1px solid var(--rule-line);
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      align-items: baseline;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    .domain-row:last-child {
+      border-bottom: 0;
+    }
+
+    .domain-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-grey);
+      letter-spacing: 0.14em;
+    }
+
+    .domain-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 3vw, 1.85rem);
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .domain-row:nth-child(2) .domain-label { padding-left: 1.5rem; }
+    .domain-row:nth-child(3) .domain-label { padding-left: 3rem; color: var(--text-muted-blue); }
+    .domain-row:nth-child(4) .domain-label { padding-left: 1.5rem; }
+    .domain-row:nth-child(5) .domain-label { color: var(--accent-orange); }
+
+    /* ==========================================================================
+       CHAPTER 05 — WHY DRAVYA
+       Emergence of the laboratory.
+       ========================================================================== */
+
+    .dravya-emergence {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 0;
+    }
+
+    .dravya-mark {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 11vw, 7.5rem);
+      letter-spacing: 0.1em;
+      line-height: 0.95;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      margin: 2rem 0 1rem;
+    }
+
+    .dravya-submark {
+      font-family: var(--font-tech);
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      color: var(--accent-orange);
+      text-transform: uppercase;
+    }
+
+    .explorations-line {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted-blue);
+      line-height: 2;
+      border-top: 1px solid var(--rule-line);
+      border-bottom: 1px solid var(--rule-line);
+      padding: 1.5rem 0;
+      margin: 3rem 0;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       CHAPTER 06 — THE EXPERIMENT REMAINS OPEN
+       ========================================================================== */
+
+    .journey-trace {
+      margin: 4rem 0;
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--rule-line);
+    }
+
+    .journey-trace p {
+      font-family: var(--font-narrative);
+      font-size: clamp(1.15rem, 2.3vw, 1.4rem);
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .final-thesis {
+      margin: 5rem 0;
+      padding: 3rem 0;
+      border-top: 1px solid var(--accent-orange);
+    }
+
+    .open-status {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 0 6rem;
+    }
+
+    .open-statement {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6.5vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    .colophon {
+      border-top: 1px solid var(--rule-line);
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .colophon-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--text-grey);
+      text-transform: uppercase;
+    }
+
+    .colophon-meta a {
+      color: var(--text-muted-blue);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-line);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .colophon-meta a:hover {
+      color: var(--accent-orange);
+      border-color: var(--accent-orange);
+    }
+
+    .restart-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rule-line);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .restart-btn:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE & REDUCED MOTION
+       ========================================================================== */
+
+    @media (max-width: 680px) {
+      .lab-hud {
+        padding: 0.75rem 1rem;
+      }
+
+      .hud-chapter {
+        font-size: 0.72rem;
+      }
+
+      .ledger-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-col + .ledger-col {
+        border-left: 0;
+        border-top: 1px solid var(--rule-line);
+      }
+
+      .domain-row {
+        grid-template-columns: 72px 1fr;
+      }
+
+      .domain-row:nth-child(2) .domain-label,
+      .domain-row:nth-child(3) .domain-label,
+      .domain-row:nth-child(4) .domain-label {
+        padding-left: 0.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .lab-hud,
+      .eq-emotion-e,
+      .metaphor-detail,
+      .progress-fill {
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#chapter-01" class="skip-link">SKIP TO MANUSCRIPT</a>
+
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <header class="lab-hud" id="labHud" aria-label="Manuscript navigation and audio controls">
+    <div class="hud-chapter" id="hudChapter" aria-live="polite">01 // FUEL</div>
+    <div class="hud-controls">
+      <button type="button" class="hud-btn" id="soundToggle" aria-pressed="false" aria-label="Toggle subtle ambient sound">
+        SOUND: OFF
+      </button>
+    </div>
+  </header>
+
+  <main id="manuscript">
+
+    <!-- ======================================================================
+         CHAPTER 01 — FUEL
+         ====================================================================== -->
+    <section id="chapter-01" data-chapter="01 // FUEL" aria-label="Chapter 01: Fuel">
+
+      <div class="emotion-screen" style="position: relative;">
+        <h1 class="emotion-word reveal" aria-label="Anger.">ANGER.</h1>
+        <span class="scroll-cue" id="scrollCue" aria-hidden="true">SCROLL ↓</span>
+      </div>
+
+      <div class="emotion-screen">
+        <p class="emotion-word emotion-word--2 reveal">RESENTMENT.</p>
+      </div>
+
+      <div class="emotion-screen">
+        <p class="emotion-word emotion-word--3 reveal">MELANCHOLY.</p>
+      </div>
+
+      <div class="emotion-screen">
+        <p class="emotion-word emotion-word--4 reveal">SOLITUDE.</p>
+      </div>
+
+      <div class="pause-breath" aria-hidden="true"></div>
+
+      <div class="container">
+        <p class="narrative-p reveal">
+          Anger, resentment, melancholy mixed with solitude was the fuel.
+        </p>
+        <p class="narrative-p muted reveal">
+          These were the fuel.
+        </p>
+
+        <div class="pause-breath" aria-hidden="true"></div>
+
+        <p class="narrative-p reveal">
+          Fuel is energy.
+        </p>
+        <p class="narrative-p reveal">
+          Energy can be converted, transferred and transformed.
+        </p>
+      </div>
+
+      <div class="pause-space" aria-hidden="true"></div>
+
+      <div class="contradiction-stage reveal" id="contradictionStage">
+        <span class="but-word">BUT</span>
+        <p class="contradiction-statement">
+          There is a difference between emotion and motion.
+        </p>
+        <div class="equation-lockup" aria-label="Emotion is not equal to Motion">
+          <span><span class="eq-emotion-e">E</span>MOTION</span>
+          <span class="eq-operator" aria-hidden="true">&ne;</span>
+          <span class="eq-motion">MOTION</span>
+        </div>
+        <p class="equation-caption">
+          A single letter separates the words. Physics separates the phenomena.
+        </p>
+      </div>
+
+    </section>
+
+    <div class="pause-space" aria-hidden="true"></div>
+    <hr class="chapter-divider">
+
+    <!-- ======================================================================
+         CHAPTER 02 — THE PROBLEM WITH POETRY
+         ====================================================================== -->
+    <section id="chapter-02" data-chapter="02 // THE PROBLEM WITH POETRY" aria-label="Chapter 02: The Problem With Poetry">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="tech-stamp">CHAPTER 02</span>
+          <h2 class="chapter-name">The Problem With Poetry</h2>
+        </div>
+
+        <p class="narrative-p reveal">
+          How poetic!
+        </p>
+
+        <div class="poetry-aside reveal">
+          <p class="narrative-p muted" style="margin-bottom: 0;">
+            (And that’s exactly why I dislike poetry.)
+          </p>
+        </div>
+
+        <p class="narrative-p reveal">
+          We use figures of speech and these figures are derived from nature.
+        </p>
+
+        <p class="meta-note reveal" style="margin-top: 3rem;">
+          Select any expression to inspect the borrowed phenomenon:
+        </p>
+
+        <ul class="metaphor-list reveal">
+          <li class="metaphor-item">
+            <button type="button" class="metaphor-trigger" aria-expanded="false">
+              <span>Anger burns.</span>
+              <span class="metaphor-tag">[ + INSPECT ]</span>
+            </button>
+            <div class="metaphor-detail">
+              <div class="metaphor-detail-inner">
+                <div class="metaphor-analysis">
+                  <div>
+                    <strong>BORROWED PHENOMENON</strong>
+                    Exothermic oxidation; rapid thermal energy release.
+                  </div>
+                  <div>
+                    <strong>HUMAN EXPERIENCE</strong>
+                    Autonomic arousal, elevated heart rate, subjective heat. No combustion occurs.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="metaphor-item">
+            <button type="button" class="metaphor-trigger" aria-expanded="false">
+              <span>Memories flow.</span>
+              <span class="metaphor-tag">[ + INSPECT ]</span>
+            </button>
+            <div class="metaphor-detail">
+              <div class="metaphor-detail-inner">
+                <div class="metaphor-analysis">
+                  <div>
+                    <strong>BORROWED PHENOMENON</strong>
+                    Continuum fluid mechanics; laminar or turbulent transport.
+                  </div>
+                  <div>
+                    <strong>HUMAN EXPERIENCE</strong>
+                    Associative neural recall. Memories do not possess viscosity or volume flux.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="metaphor-item">
+            <button type="button" class="metaphor-trigger" aria-expanded="false">
+              <span>Thoughts collide.</span>
+              <span class="metaphor-tag">[ + INSPECT ]</span>
+            </button>
+            <div class="metaphor-detail">
+              <div class="metaphor-detail-inner">
+                <div class="metaphor-analysis">
+                  <div>
+                    <strong>BORROWED PHENOMENON</strong>
+                    Momentum transfer between bodies with mass or wave scattering.
+                  </div>
+                  <div>
+                    <strong>HUMAN EXPERIENCE</strong>
+                    Cognitive dissonance or competing priorities. Ideas lack spatial trajectory.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="metaphor-item">
+            <button type="button" class="metaphor-trigger" aria-expanded="false">
+              <span>Emotions fluctuate.</span>
+              <span class="metaphor-tag">[ + INSPECT ]</span>
+            </button>
+            <div class="metaphor-detail">
+              <div class="metaphor-detail-inner">
+                <div class="metaphor-analysis">
+                  <div>
+                    <strong>BORROWED PHENOMENON</strong>
+                    Oscillatory variance around a physical equilibrium state.
+                  </div>
+                  <div>
+                    <strong>HUMAN EXPERIENCE</strong>
+                    Shifting mood across time. No restoring force or measurable frequency.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="metaphor-item">
+            <button type="button" class="metaphor-trigger" aria-expanded="false">
+              <span>Loneliness is an empty space.</span>
+              <span class="metaphor-tag">[ + INSPECT ]</span>
+            </button>
+            <div class="metaphor-detail">
+              <div class="metaphor-detail-inner">
+                <div class="metaphor-analysis">
+                  <div>
+                    <strong>BORROWED PHENOMENON</strong>
+                    Vacuum geometry; absence of matter within defined coordinates.
+                  </div>
+                  <div>
+                    <strong>HUMAN EXPERIENCE</strong>
+                    Perceived social isolation—even in a crowded room full of matter.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="question-stack reveal">
+          <p class="question-line">Are metaphors explanations?</p>
+          <p class="question-line">Does anger actually burn?</p>
+          <p class="question-line">Does melancholy possess a frequency?</p>
+          <p class="question-line">Does a thought physically collide with another thought?</p>
+        </div>
+
+        <p class="narrative-p reveal">
+          Metaphors can communicate what it feels like to be human without making those experiences physically identical to the phenomena they borrow from.
+        </p>
+
+        <div class="difference-turn reveal">
+          <p class="narrative-p" style="margin-bottom: 0.25rem;">So at the end of the day, there’s a</p>
+          <p class="big-word">DIFFERENCE.</p>
+          <p class="narrative-p scientific" style="margin-top: 0.5rem;">
+            BETWEEN emotions and motion of physics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="chapter-divider">
+
+    <!-- ======================================================================
+         CHAPTER 03 — THE LANGUAGE OF PHYSICS
+         ====================================================================== -->
+    <section id="chapter-03" data-chapter="03 // THE LANGUAGE OF PHYSICS" aria-label="Chapter 03: The Language of Physics">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="tech-stamp">CHAPTER 03</span>
+          <h2 class="chapter-name">The Language of Physics</h2>
+        </div>
+
+        <p class="narrative-p scientific reveal">
+          In physics, we use quantum mechanical frameworks to talk about differences in nature.
+        </p>
+
+        <p class="narrative-p reveal">
+          Neutron and proton are different, each quantum state is different.
+        </p>
+
+        <div class="specimen-controls reveal" role="tablist" aria-label="Particle comparison focus">
+          <button type="button" class="specimen-tab" role="tab" aria-selected="true" data-focus="both">BOTH BARYONS</button>
+          <button type="button" class="specimen-tab" role="tab" aria-selected="false" data-focus="proton">PROTON (p)</button>
+          <button type="button" class="specimen-tab" role="tab" aria-selected="false" data-focus="neutron">NEUTRON (n)</button>
+        </div>
+
+        <div class="specimen-ledger reveal" id="specimenLedger">
+          <div class="ledger-header">
+            <span>SPECIMEN LEDGER // NUCLEONS</span>
+            <span>SU(2) ISOSPIN DOUBLET</span>
+          </div>
+          <div class="ledger-grid">
+            <div class="ledger-col is-highlighted" data-particle="proton">
+              <div class="particle-symbol">p</div>
+              <span class="particle-name">Proton</span>
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>Classification</th>
+                    <td>Baryon</td>
+                  </tr>
+                  <tr>
+                    <th>Valence Quarks</th>
+                    <td>uud (3 quarks)</td>
+                  </tr>
+                  <tr>
+                    <th>Electric Charge</th>
+                    <td>+1 e</td>
+                  </tr>
+                  <tr>
+                    <th>Rest Mass</th>
+                    <td>938.272 MeV/c&sup2;</td>
+                  </tr>
+                  <tr>
+                    <th>Isospin (I&#8323;)</th>
+                    <td>+1/2</td>
+                  </tr>
+                  <tr>
+                    <th>Mean Lifetime</th>
+                    <td>Stable (&gt; 10&sup3;&sup4; yr)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ledger-col is-highlighted" data-particle="neutron">
+              <div class="particle-symbol">n</div>
+              <span class="particle-name">Neutron</span>
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>Classification</th>
+                    <td>Baryon</td>
+                  </tr>
+                  <tr>
+                    <th>Valence Quarks</th>
+                    <td>udd (3 quarks)</td>
+                  </tr>
+                  <tr>
+                    <th>Electric Charge</th>
+                    <td>0 e</td>
+                  </tr>
+                  <tr>
+                    <th>Rest Mass</th>
+                    <td>939.565 MeV/c&sup2;</td>
+                  </tr>
+                  <tr>
+                    <th>Isospin (I&#8323;)</th>
+                    <td>&minus;1/2</td>
+                  </tr>
+                  <tr>
+                    <th>Mean Lifetime</th>
+                    <td>~877.7 s (free)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ledger-footer" id="ledgerNote">
+            Both are baryons. Both contain three valence quarks. Yet swapping a single up quark for a down quark yields two distinct particles with different charges, masses, and fates.
+          </div>
+        </div>
+
+        <div class="quantum-note reveal">
+          <span class="quantum-notation">|&psi;&#10217; &isin; &#8459; &nbsp;//&nbsp; &#10216;&phi;|&psi;&#10217; = 0 for orthogonal states</span>
+          <p class="narrative-p scientific" style="margin-bottom: 1rem;">
+            Quantum mechanics provides a mathematical framework to describe the states and measurable properties of physical systems.
+          </p>
+          <p class="narrative-p muted" style="margin-bottom: 0;">
+            Human emotions are not quantum states. The connection is not an equivalence—it is the persistence of a single underlying question:
+          </p>
+        </div>
+
+        <div class="inquiry-questions reveal">
+          <div class="inquiry-item"><span>01</span> What makes one thing different from another?</div>
+          <div class="inquiry-item"><span>02</span> What defines its state?</div>
+          <div class="inquiry-item"><span>03</span> What happens when different states interact?</div>
+          <div class="inquiry-item"><span>04</span> Can something transform without losing what makes it distinct?</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pause-breath" aria-hidden="true"></div>
+    <hr class="chapter-divider">
+
+    <!-- ======================================================================
+         CHAPTER 04 — THE INTERSECTION
+         ====================================================================== -->
+    <section id="chapter-04" data-chapter="04 // THE INTERSECTION" aria-label="Chapter 04: The Intersection">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="tech-stamp">CHAPTER 04</span>
+          <h2 class="chapter-name">The Intersection</h2>
+        </div>
+
+        <p class="narrative-p reveal">
+          Curiosity rarely respects the borders drawn between disciplines.
+        </p>
+
+        <p class="narrative-p muted reveal">
+          What began as an observation about a contradiction in language gradually expanded outward—not to collapse these subjects into one another, but to see how they stand beside each other.
+        </p>
+
+        <div class="intersection-field reveal" aria-label="Coexisting domains of inquiry">
+          <div class="domain-row">
+            <span class="domain-index">01 //</span>
+            <span class="domain-label">Human Experience</span>
+          </div>
+          <div class="domain-row">
+            <span class="domain-index">02 //</span>
+            <span class="domain-label">Language</span>
+          </div>
+          <div class="domain-row">
+            <span class="domain-index">03 //</span>
+            <span class="domain-label">Nature</span>
+          </div>
+          <div class="domain-row">
+            <span class="domain-index">04 //</span>
+            <span class="domain-label">Physical Phenomena</span>
+          </div>
+          <div class="domain-row">
+            <span class="domain-index">05 //</span>
+            <span class="domain-label">Scientific Frameworks</span>
+          </div>
+        </div>
+
+        <p class="narrative-p reveal">
+          Different subjects can coexist in the same mind, in the same notebook, in the same room—without having to become identical.
+        </p>
+      </div>
+    </section>
+
+    <div class="pause-space" aria-hidden="true"></div>
+    <hr class="chapter-divider">
+
+    <!-- ======================================================================
+         CHAPTER 05 — WHY DRAVYA
+         ====================================================================== -->
+    <section id="chapter-05" data-chapter="05 // WHY DRAVYA" aria-label="Chapter 05: Why DRAVYA">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="tech-stamp">CHAPTER 05</span>
+          <h2 class="chapter-name">Why DRAVYA</h2>
+        </div>
+
+        <p class="narrative-p reveal">
+          I don’t think I founded DRAVYA because I had figured something out.
+        </p>
+
+        <p class="narrative-p muted reveal">
+          Perhaps I founded it because I hadn’t.
+        </p>
+
+        <div class="pause-breath" aria-hidden="true"></div>
+
+        <p class="narrative-p reveal">
+          There were things I wanted to understand, things I wanted to make, and things I couldn’t quite put into words.
+        </p>
+
+        <p class="narrative-p reveal">
+          Physics gave me questions. Sound gave me another language. Fiction gave me another world. Experiments gave me somewhere to begin.
+        </p>
+
+        <p class="narrative-p reveal">
+          I wanted all these things to exist somewhere — without having to become the same thing.
+        </p>
+
+        <div class="dravya-emergence reveal">
+          <p class="narrative-p muted" style="margin-bottom: 0;">That somewhere became</p>
+          <div class="dravya-mark">DRAVYA</div>
+          <span class="dravya-submark">DRAVYA LABORATORIES // INDEPENDENT RESEARCH &amp; EXPLORATION</span>
+
+          <div class="explorations-line">
+            Physics &middot; Sound &middot; Fiction &middot; Landscapes &middot; Experiments &middot; Ideas
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="chapter-divider">
+
+    <!-- ======================================================================
+         CHAPTER 06 — THE EXPERIMENT REMAINS OPEN
+         ====================================================================== -->
+    <section id="chapter-06" data-chapter="06 // THE EXPERIMENT REMAINS OPEN" aria-label="Chapter 06: The Experiment Remains Open">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="tech-stamp">CHAPTER 06</span>
+          <h2 class="chapter-name">The Experiment Remains Open</h2>
+        </div>
+
+        <p class="narrative-p reveal">
+          I don’t know what DRAVYA will eventually become.
+        </p>
+
+        <p class="narrative-p reveal">
+          I don’t know whether all these ideas will converge into something coherent, or continue to exist as independent explorations.
+        </p>
+
+        <p class="narrative-p muted reveal">
+          I am still learning. Still observing. Still questioning.
+        </p>
+
+        <p class="narrative-p reveal">
+          Perhaps the difference between what I imagined DRAVYA to be and what it eventually becomes is itself part of the experiment.
+        </p>
+
+        <div class="journey-trace reveal">
+          <p>I started with emotions.</p>
+          <p>I became interested in motion.</p>
+          <p style="color: var(--text-muted-blue);">Somewhere in between, I found physics.</p>
+          <p style="color: var(--accent-orange); margin-bottom: 0;">And somewhere along the way, I started creating.</p>
+        </div>
+
+        <div class="final-thesis reveal">
+          <p class="narrative-p">
+            DRAVYA is not the conclusion of that journey.
+          </p>
+          <p class="narrative-p muted" style="margin-bottom: 0;">
+            It is a record of the journey while it is happening.
+          </p>
+        </div>
+
+        <div class="open-status reveal">
+          <p class="open-statement">
+            THE EXPERIMENT<br>
+            <span class="accent">REMAINS OPEN.</span>
+          </p>
+
+          <footer class="colophon">
+            <div class="colophon-meta">
+              FOUNDATIONAL DOCUMENT 01 &mdash; <a href="https://dravya.space" target="_blank" rel="noopener noreferrer">DRAVYA.SPACE</a>
+            </div>
+            <button type="button" class="restart-btn" id="restartBtn">
+              &#8634; RESTART ACCOUNT
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ----------------------------------------------------------------------
+      // 1. Progressive Reveal (IntersectionObserver)
+      // ----------------------------------------------------------------------
+      var revealElements = document.querySelectorAll('.reveal');
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.16,
+            rootMargin: '0px 0px -8% 0px'
+          }
+        );
+
+        revealElements.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealElements.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Contradiction separation moment (EMOTION != MOTION)
+      var contradictionStage = document.getElementById('contradictionStage');
+      if (contradictionStage && 'IntersectionObserver' in window && !prefersReducedMotion) {
+        var eqObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setTimeout(function () {
+                  contradictionStage.classList.add('is-separated');
+                }, 450);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+        eqObserver.observe(contradictionStage);
+      } else if (contradictionStage) {
+        contradictionStage.classList.add('is-separated');
+      }
+
+      // ----------------------------------------------------------------------
+      // 2. Scroll Progress & Chapter HUD Tracking
+      // ----------------------------------------------------------------------
+      var progressFill = document.getElementById('progressFill');
+      var labHud = document.getElementById('labHud');
+      var hudChapter = document.getElementById('hudChapter');
+      var scrollCue = document.getElementById('scrollCue');
+      var chapters = document.querySelectorAll('section[data-chapter]');
+
+      function updateScrollState() {
+        var scrollTop = window.scrollY || window.pageYOffset;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+        if (progressFill) {
+          progressFill.style.width = progress.toFixed(2) + '%';
+        }
+
+        // Reveal HUD only after the visitor moves past the opening word
+        if (labHud) {
+          if (scrollTop > window.innerHeight * 0.35) {
+            labHud.classList.add('is-visible');
+          } else {
+            labHud.classList.remove('is-visible');
+          }
+        }
+
+        if (scrollCue) {
+          if (scrollTop > 80) {
+            scrollCue.classList.add('is-hidden');
+          } else {
+            scrollCue.classList.remove('is-hidden');
+          }
+        }
+
+        // Update active chapter label
+        var activeTitle = '01 // FUEL';
+        var viewportMid = scrollTop + window.innerHeight * 0.4;
+        chapters.forEach(function (sec) {
+          if (sec.offsetTop <= viewportMid) {
+            activeTitle = sec.getAttribute('data-chapter');
+          }
+        });
+        if (hudChapter && hudChapter.textContent !== activeTitle) {
+          hudChapter.textContent = activeTitle;
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+
+      // ----------------------------------------------------------------------
+      // 3. Chapter 02 — Interactive Metaphor Inspection
+      // ----------------------------------------------------------------------
+      var metaphorTriggers = document.querySelectorAll('.metaphor-trigger');
+      metaphorTriggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = btn.closest('.metaphor-item');
+          var isOpen = item.classList.contains('is-open');
+          var tag = btn.querySelector('.metaphor-tag');
+
+          item.classList.toggle('is-open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          if (tag) {
+            tag.textContent = !isOpen ? '[ - CLOSE ]' : '[ + INSPECT ]';
+          }
+        });
+      });
+
+      // ----------------------------------------------------------------------
+      // 4. Chapter 03 — Proton / Neutron Specimen Focus
+      // ----------------------------------------------------------------------
+      var specimenTabs = document.querySelectorAll('.specimen-tab');
+      var protonCol = document.querySelector('[data-particle="proton"]');
+      var neutronCol = document.querySelector('[data-particle="neutron"]');
+      var ledgerNote = document.getElementById('ledgerNote');
+
+      var focusNotes = {
+        both: 'Both are baryons. Both contain three valence quarks. Yet swapping a single up quark for a down quark yields two distinct particles with different charges, masses, and fates.',
+        proton: 'PROTON (uud): Electric charge +1 e. Bound by the strong force, it is the stable nucleus of hydrogen and defines atomic number Z.',
+        neutron: 'NEUTRON (udd): Electrically neutral (0 e), slightly heavier by 1.293 MeV/c\u00b2. Stable inside many nuclei, yet decays via beta decay in ~14.6 minutes when free.'
+      };
+
+      specimenTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-focus');
+
+          specimenTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+
+          if (protonCol && neutronCol) {
+            protonCol.classList.remove('is-dimmed', 'is-highlighted');
+            neutronCol.classList.remove('is-dimmed', 'is-highlighted');
+
+            if (mode === 'proton') {
+              protonCol.classList.add('is-highlighted');
+              neutronCol.classList.add('is-dimmed');
+            } else if (mode === 'neutron') {
+              neutronCol.classList.add('is-highlighted');
+              protonCol.classList.add('is-dimmed');
+            } else {
+              protonCol.classList.add('is-highlighted');
+              neutronCol.classList.add('is-highlighted');
+            }
+          }
+
+          if (ledgerNote && focusNotes[mode]) {
+            ledgerNote.textContent = focusNotes[mode];
+          }
+        });
+      });
+
+      // ----------------------------------------------------------------------
+      // 5. Optional Generative Ambient Sound (Web Audio API, never autoplays)
+      // ----------------------------------------------------------------------
+      var soundToggle = document.getElementById('soundToggle');
+      var audioCtx = null;
+      var masterGain = null;
+      var isSoundOn = false;
+
+      function initAudio() {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return false;
+
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+        var filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(210, audioCtx.currentTime);
+
+        // Subtle, warm deep-navy laboratory harmonic drone (55 Hz + 82.41 Hz)
+        var osc1 = audioCtx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(55.0, audioCtx.currentTime);
+
+        var osc2 = audioCtx.createOscillator();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(82.41, audioCtx.currentTime);
+
+        var osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+        return true;
+      }
+
+      if (soundToggle) {
+        soundToggle.addEventListener('click', function () {
+          if (!audioCtx) {
+            var ok = initAudio();
+            if (!ok) {
+              soundToggle.textContent = 'SOUND: N/A';
+              soundToggle.disabled = true;
+              return;
+            }
+          }
+
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          var now = audioCtx.currentTime;
+          isSoundOn = !isSoundOn;
+
+          if (isSoundOn) {
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.06, now + 1.2);
+            soundToggle.textContent = 'SOUND: ON';
+            soundToggle.setAttribute('aria-pressed', 'true');
+          } else {
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+            soundToggle.textContent = 'SOUND: OFF';
+            soundToggle.setAttribute('aria-pressed', 'false');
+          }
+        });
+      }
+
+      // ----------------------------------------------------------------------
+      // 6. Restart Experience Control
+      // ----------------------------------------------------------------------
+      var restartBtn = document.getElementById('restartBtn');
+      if (restartBtn) {
+        restartBtn.addEventListener('click', function () {
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
