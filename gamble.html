@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>THE GAMBLE — DRAVYA Laboratories</title>
+
+<style>
+@font-face {
+    font-family: OldNewspaper;
+    src: url("assets/OldNewspaperTypes.ttf");
+}
+
+:root {
+    --bg: #080b12;
+    --paper: #101722;
+    --text: #d9dce2;
+    --muted: #8993a3;
+    --blue: #7898c4;
+    --orange: #e28a4d;
+    --line: #283343;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.85;
+    font-size: 17px;
+}
+
+a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--orange);
+}
+
+::selection {
+    background: var(--orange);
+    color: #080b12;
+}
+
+/* HEADER */
+
+header {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.brand {
+    color: var(--text);
+    font-weight: bold;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.header-right {
+    color: var(--muted);
+}
+
+/* MAIN LAYOUT */
+
+.container {
+    width: min(900px, 88%);
+    margin: auto;
+}
+
+/* HERO */
+
+.hero {
+    padding: 110px 0 75px;
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--orange);
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: OldNewspaper, Georgia, serif;
+    font-size: clamp(65px, 12vw, 120px);
+    font-weight: normal;
+    letter-spacing: -3px;
+    line-height: 1;
+    color: #f0eee8;
+}
+
+.subtitle {
+    font-size: clamp(19px, 3vw, 26px);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 24px;
+}
+
+.hero-description {
+    max-width: 640px;
+    margin-top: 45px;
+    color: #b5bdca;
+    font-size: 17px;
+}
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 45px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+/* ABSTRACT */
+
+.abstract {
+    padding: 55px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.abstract p {
+    max-width: 760px;
+    color: #bdc4ce;
+}
+
+.keywords {
+    margin-top: 22px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* CONTENT GRID */
+
+.contents {
+    padding: 65px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.contents h2 {
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.contents ol {
+    list-style: none;
+    counter-reset: chapters;
+}
+
+.contents li {
+    counter-increment: chapters;
+    border-bottom: 1px solid #202a37;
+    padding: 12px 0;
+}
+
+.contents li a {
+    color: var(--text);
+    display: flex;
+    gap: 20px;
+}
+
+.contents li a::before {
+    content: "0" counter(chapters);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--orange);
+    padding-top: 7px;
+}
+
+/* ARTICLE */
+
+article {
+    padding: 75px 0 100px;
+}
+
+.chapter {
+    padding: 55px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.chapter-number {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--orange);
+    margin-bottom: 18px;
+}
+
+.chapter h2 {
+    font-family: OldNewspaper, Georgia, serif;
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 32px;
+    color: #f0eee8;
+}
+
+.chapter h3 {
+    font-size: 22px;
+    font-weight: normal;
+    color: var(--blue);
+    margin: 42px 0 15px;
+}
+
+.chapter p {
+    margin: 18px 0;
+    color: #c1c8d2;
+}
+
+.chapter strong {
+    color: #f0eee8;
+}
+
+.chapter blockquote {
+    margin: 35px 0;
+    padding: 12px 25px;
+    border-left: 2px solid var(--orange);
+    color: #e0d7ca;
+    font-size: 21px;
+    font-style: italic;
+}
+
+.equation {
+    padding: 30px 15px;
+    margin: 30px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 25px;
+    color: var(--blue);
+    font-style: italic;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* QUESTIONS */
+
+.question {
+    margin: 35px 0;
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.question p {
+    font-size: 21px;
+    font-style: italic;
+    color: #e3e3df;
+}
+
+/* REFERENCES */
+
+.references {
+    padding: 70px 0;
+    border-top: 1px solid var(--line);
+}
+
+.references h2 {
+    font-family: OldNewspaper, Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.references ol {
+    padding-left: 22px;
+}
+
+.references li {
+    padding: 9px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 45px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+footer strong {
+    color: var(--orange);
+}
+
+/* READING PROGRESS */
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--orange);
+    z-index: 100;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .container {
+        width: 88%;
+    }
+
+    .hero {
+        padding: 75px 0 55px;
+    }
+
+    .metadata {
+        gap: 15px;
+    }
+
+    .chapter {
+        padding: 45px 0;
+    }
+
+    body {
+        font-size: 16px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header>
+    <div class="brand">DRAVYA <span>LABORATORIES</span></div>
+    <div class="header-right">INDEPENDENT INVESTIGATION / 001</div>
+</header>
+
+<main class="container">
+
+    <!-- TITLE -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            AN INVESTIGATION INTO HUMAN BEHAVIOUR
+        </div>
+
+        <h1>THE<br>GAMBLE.</h1>
+
+        <div class="subtitle">
+            On the Human Desire for More
+        </div>
+
+        <div class="hero-description">
+            Why do we want more? Why do we want it sooner?
+            And why are we willing to risk what we already
+            possess for the possibility of gaining something
+            we do not yet have?
+        </div>
+
+        <div class="metadata">
+            <span>DRAVYA LABORATORIES</span>
+            <span>RESEARCH ESSAY</span>
+            <span>DECEMBER 2026</span>
+        </div>
+
+    </section>
+
+
+    <!-- ABSTRACT -->
+
+    <section class="abstract">
+
+        <div class="section-label">Abstract</div>
+
+        <p>
+            From ancient games of dice to contemporary
+            financial markets, the desire to gain rewards
+            under uncertain conditions has shaped individual
+            behaviour and social institutions.
+
+            This investigation examines gambling as more
+            than an activity involving money. It explores
+            the psychological mechanisms of anticipation
+            and reward, the mathematical structure of games
+            of chance, the historical development of organised
+            gambling, and the relationship between speculation
+            and modern financial markets.
+
+            Drawing connections between the Mahabharata,
+            behavioural science, economics and the regulation
+            of natural and commercial resources, this essay
+            investigates a broader question: what makes the
+            possibility of an immediate reward so compelling?
+        </p>
+
+        <div class="keywords">
+            Keywords: Gambling · Probability · Risk · Reward ·
+            Trading · Psychology · Economics · Uncertainty
+        </div>
+
+    </section>
+
+
+    <!-- CONTENTS -->
+
+    <nav class="contents">
+
+        <h2>Contents</h2>
+
+        <ol>
+            <li><a href="#introduction">The Desire for More</a></li>
+            <li><a href="#history">The Origins of Gambling</a></li>
+            <li><a href="#mahabharata">The Game of Dice</a></li>
+            <li><a href="#mathematics">The Mathematics of Chance</a></li>
+            <li><a href="#psychology">The Psychology of Reward</a></li>
+            <li><a href="#trading">From Gambling to Trading</a></li>
+            <li><a href="#legality">Who Decides What Is Legal?</a></li>
+            <li><a href="#perfect">The Perfect World</a></li>
+            <li><a href="#conclusion">Why Do We Keep Playing?</a></li>
+            <li><a href="#references">References</a></li>
+        </ol>
+
+    </nav>
+
+
+    <!-- ARTICLE -->
+
+    <article>
+
+        <section class="chapter" id="introduction">
+
+            <div class="chapter-number">01 / BEGINNING</div>
+
+            <h2>The Desire for More</h2>
+
+            <p>
+                Why do we want more?
+            </p>
+
+            <p>
+                Why does what we possess so often appear
+                insufficient? Why are humans attracted to
+                the possibility of gaining something without
+                necessarily understanding what they might
+                lose in the process?
+            </p>
+
+            <p>
+                We play games. We throw dice, shuffle cards,
+                place bets, predict outcomes and compete
+                against one another.
+            </p>
+
+            <p>
+                Sometimes we do it for entertainment.
+                Sometimes for money. Sometimes for the
+                possibility of changing our lives.
+            </p>
+
+            <p>
+                A person places a bet on a cricket match.
+                Another enters a casino. Someone else watches
+                the stock market, waiting for a price to move.
+                Another invests in a digital currency hoping
+                its value will multiply.
+            </p>
+
+            <p>
+                These activities appear different. Their
+                rules, institutions and consequences are
+                different. Yet they share something:
+                an uncertain future outcome and the possibility
+                of gaining something from it.
+            </p>
+
+            <blockquote>
+                Perhaps gambling is not merely an activity
+                involving money. Perhaps it reveals something
+                about how humans perceive uncertainty,
+                reward and possibility.
+            </blockquote>
+
+            <div class="question">
+                <p>
+                    Why does the possibility of gaining
+                    something more become so attractive
+                    that we are willing to risk what we
+                    already have?
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="chapter" id="history">
+
+            <div class="chapter-number">02 / HISTORY</div>
+
+            <h2>The Origins of Gambling</h2>
+
+            <h3>Before the Casino</h3>
+
+            <p>
+                Gambling did not begin with modern casinos,
+                betting applications or financial markets.
+                Games of chance have existed in different
+                forms across ancient societies.
+            </p>
+
+            <p>
+                Dice, lots and other objects of chance
+                appeared in contexts involving recreation,
+                divination, competition and wagering.
+                Over centuries, these practices evolved
+                into increasingly organised forms of play.
+            </p>
+
+            <h3>From Cards to Casinos</h3>
+
+            <p>
+                Playing cards travelled across cultures.
+                Lotteries became instruments of public
+                fundraising. Games developed established
+                rules, probabilities and organised systems
+                of reward.
+            </p>
+
+            <p>
+                Eventually, dedicated establishments
+                emerged around these activities.
+                The casino transformed games of chance
+                into a commercial enterprise.
+            </p>
+
+            <p class="note">
+                Historical investigation to be expanded:
+                archaeological evidence, early dice,
+                playing-card history and the emergence
+                of European gambling houses.
+            </p>
+
+        </section>
+
+
+        <section class="chapter" id="mahabharata">
+
+            <div class="chapter-number">03 / EPIC & HUMAN BEHAVIOUR</div>
+
+            <h2>The Game of Dice</h2>
+
+            <p>
+                Thousands of years ago, a game of dice
+                became one of the defining turning points
+                in the Mahabharata.
+            </p>
+
+            <p>
+                In the Sabha Parva, Yudhishthira participates
+                in a game against Shakuni, representing
+                the Kauravas.
+            </p>
+
+            <p>
+                What begins as a game progressively becomes
+                a catastrophic sequence of wagers. Wealth,
+                power, the kingdom and ultimately human
+                dignity enter the game.
+            </p>
+
+            <h3>Why Did the Game Continue?</h3>
+
+            <p>
+                What made Yudhishthira continue?
+                Was it pride, obligation, attachment,
+                manipulation or an inability to withdraw?
+            </p>
+
+            <p>
+                Why did the stakes continue to increase?
+                Why did the people present allow the game
+                to proceed?
+            </p>
+
+            <p>
+                The episode is not simply a story about
+                losing money. It raises questions about
+                power, responsibility, judgement and
+                the consequences of allowing a game
+                to override ethical boundaries.
+            </p>
+
+            <h3>The Gambler's Lament</h3>
+
+            <p>
+                The Rigveda also contains a hymn,
+                Mandala 10, Hymn 34, commonly known
+                as the Gambler's Lament.
+            </p>
+
+            <p>
+                It describes the attraction of dice,
+                the gambler's distress and the damage
+                gambling can cause to family and life.
+            </p>
+
+            <div class="question">
+                <p>
+                    If the destructive attraction of gambling
+                    was recognised in ancient literature,
+                    why has humanity continued to build
+                    systems around it?
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="chapter" id="mathematics">
+
+            <div class="chapter-number">04 / MATHEMATICS</div>
+
+            <h2>The Mathematics of Chance</h2>
+
+            <h3>What Does It Mean to Have a Chance?</h3>
+
+            <p>
+                Every game of chance has outcomes.
+                Some outcomes are more likely than others.
+                Probability provides a mathematical language
+                to describe these possibilities.
+            </p>
+
+            <p>
+                Consider a hypothetical game. You pay
+                ₹100 to participate. You have a 10% chance
+                of receiving ₹500 and a 90% chance of
+                receiving nothing.
+            </p>
+
+            <div class="equation">
+                E(X) = 0.1(500) + 0.9(0) = ₹50
+            </div>
+
+            <p>
+                The expected payout is ₹50, despite the
+                possibility of receiving ₹500.
+                After accounting for the ₹100 entry cost,
+                the expected net outcome is negative ₹50.
+            </p>
+
+            <h3>The House Advantage</h3>
+
+            <p>
+                Casinos use mathematical structures that
+                give the operator an expected advantage
+                over repeated games.
+            </p>
+
+            <p>
+                An individual player can win. The casino
+                does not need to win every round.
+                Its business model relies on probabilities
+                operating across many rounds of play.
+            </p>
+
+            <p class="note">
+                Further investigation: expected value,
+                variance, independent events, conditional
+                probability, risk and statistical distributions.
+            </p>
+
+        </section>
+
+
+        <section class="chapter" id="psychology">
+
+            <div class="chapter-number">05 / NEUROSCIENCE & PSYCHOLOGY</div>
+
+            <h2>The Psychology of Reward</h2>
+
+            <h3>The Anticipation of Winning</h3>
+
+            <p>
+                The experience of gambling is not limited
+                to the final outcome. There is also the
+                anticipation of what might happen.
+            </p>
+
+            <p>
+                Neuroscience provides important insights
+                into how the brain processes reward,
+                motivation, prediction and uncertainty.
+            </p>
+
+            <h3>Dopamine and Reinforcement</h3>
+
+            <p>
+                Dopamine is involved in motivation,
+                reward learning and the prediction of
+                rewarding outcomes. It is not simply
+                a chemical responsible for happiness.
+            </p>
+
+            <h3>Why Do People Continue After Losing?</h3>
+
+            <p>
+                Near misses, unpredictable rewards,
+                emotional responses and the tendency
+                to chase losses can influence repeated
+                gambling behaviour.
+            </p>
+
+            <p>
+                Understanding these mechanisms requires
+                looking beyond the simplistic explanation
+                that people gamble only because they are
+                greedy.
+            </p>
+
+            <div class="question">
+                <p>
+                    Is the excitement in winning,
+                    or in not knowing whether we will win?
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="chapter" id="trading">
+
+            <div class="chapter-number">06 / FINANCIAL SYSTEMS</div>
+
+            <h2>From Gambling to Trading</h2>
+
+            <h3>What Is Trading?</h3>
+
+            <p>
+                Financial markets allow people and
+                institutions to buy and sell financial
+                instruments, including company shares,
+                bonds and derivatives.
+            </p>
+
+            <p>
+                When someone purchases a company's share,
+                they acquire an ownership interest in that
+                company. Its market price changes in
+                response to expectations, information,
+                demand, supply and economic conditions.
+            </p>
+
+            <h3>Investing, Trading and Speculation</h3>
+
+            <p>
+                Investing generally involves acquiring
+                assets with an expectation of longer-term
+                value creation. Trading involves buying
+                and selling financial instruments.
+                Speculation involves taking positions
+                based on uncertain future outcomes.
+            </p>
+
+            <h3>Is Trading Another Form of Gambling?</h3>
+
+            <p>
+                Not necessarily. Financial markets involve
+                information, economic activity, ownership,
+                risk management and price discovery.
+                Trading can involve substantial analysis
+                and disciplined decision-making.
+            </p>
+
+            <p>
+                However, speculative trading can begin
+                to resemble gambling when decisions
+                become impulsive, excessive leverage
+                is used, and participants chase losses
+                or pursue excitement rather than
+                follow a defined strategy.
+            </p>
+
+            <div class="question">
+                <p>
+                    When does taking a calculated financial
+                    risk become an attempt to gamble on
+                    the future?
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="chapter" id="legality">
+
+            <div class="chapter-number">07 / LAW & SOCIETY</div>
+
+            <h2>Who Decides What Is Legal?</h2>
+
+            <p>
+                Consider a plant that grows naturally
+                on Earth. Someone cultivates it.
+                Another person processes it.
+                Someone else attempts to sell it.
+                Depending on the substance, jurisdiction
+                and circumstances, the law may permit
+                or prohibit different parts of this process.
+            </p>
+
+            <p>
+                Cannabis provides an example of the
+                distinction between the natural existence
+                of something and its legal status.
+            </p>
+
+            <h3>Nature, Ownership and Authority</h3>
+
+            <p>
+                The same questions extend to land,
+                water, minerals and other natural resources.
+                How do societies establish ownership?
+                Who has the authority to regulate access?
+                What makes one transaction permissible
+                and another prohibited?
+            </p>
+
+            <h3>The Construction of Legality</h3>
+
+            <p>
+                Laws emerge through political institutions,
+                social values, economic incentives,
+                public-health considerations and
+                historical circumstances.
+            </p>
+
+            <p>
+                Legal and illegal are classifications
+                created and enforced through legal systems.
+                They are not automatic descriptions of
+                whether something exists in nature or
+                whether it is morally good or bad.
+            </p>
+
+            <p class="note">
+                Further investigation: India's NDPS Act,
+                state gambling laws, property rights,
+                taxation and the philosophy of regulation.
+            </p>
+
+        </section>
+
+
+        <section class="chapter" id="perfect">
+
+            <div class="chapter-number">08 / PHILOSOPHY</div>
+
+            <h2>The Perfect World</h2>
+
+            <h3>What If Everything Were Available?</h3>
+
+            <p>
+                Imagine a world in which everyone has
+                sufficient money, every material need
+                is satisfied and nobody has to struggle
+                simply to survive.
+            </p>
+
+            <p>
+                Would gambling disappear?
+            </p>
+
+            <p>
+                Perhaps not. People might still seek
+                competition, excitement, recognition,
+                curiosity and the experience of uncertainty.
+            </p>
+
+            <h3>The Value of Waiting</h3>
+
+            <p>
+                There is a distinction between receiving
+                something immediately and working towards
+                something that takes time.
+            </p>
+
+            <p>
+                Instant gratification prioritises an
+                immediate reward. Delayed gratification
+                involves postponing satisfaction in
+                anticipation of a future benefit.
+            </p>
+
+            <h3>Do We Desire the Reward or the Possibility?</h3>
+
+            <p>
+                If every game revealed its outcome before
+                we played it, would we still participate?
+                If every investment produced a perfectly
+                predictable return, would we experience
+                the same excitement?
+            </p>
+
+            <div class="question">
+                <p>
+                    Perhaps humans do not merely desire
+                    rewards. Perhaps they also desire
+                    the uncertainty surrounding them.
+                </p>
+            </div>
+
+        </section>
+
+
+        <section class="chapter" id="conclusion">
+
+            <div class="chapter-number">09 / FINAL QUESTION</div>
+
+            <h2>Why Do We Keep Playing?</h2>
+
+            <p>
+                We invented games of chance.
+                We built institutions around them.
+                We created mathematical systems to
+                measure them, financial markets to
+                trade uncertainty, and laws to regulate them.
+            </p>
+
+            <p>
+                But have we ever really understood
+                why we keep playing?
+            </p>
+
+            <p>
+                Perhaps this is not simply an investigation
+                into gambling.
+            </p>
+
+            <p>
+                Perhaps it is an investigation into desire,
+                uncertainty, reward, impatience and the
+                peculiar human fascination with getting
+                something more than what we already have.
+            </p>
+
+            <blockquote>
+                Are we trying to become wealthy,
+                or are we addicted to the possibility
+                of becoming wealthy?
+            </blockquote>
+
+            <p>
+                Perhaps the question is not why humans gamble.
+            </p>
+
+            <p>
+                It is why the possibility of gaining
+                something more can become more attractive
+                than what we already have.
+            </p>
+
+        </section>
+
+    </article>
+
+
+    <!-- REFERENCES -->
+
+    <section class="references" id="references">
+
+        <div class="section-label">Research & Sources</div>
+
+        <h2>References</h2>
+
+        <ol>
+            <li>
+                World Health Organization.
+                Gambling and its public health consequences.
+            </li>
+
+            <li>
+                Rigveda, Mandala 10, Hymn 34.
+                The Gambler's Lament.
+            </li>
+
+            <li>
+                The Mahabharata, Sabha Parva.
+                The Game of Dice.
+            </li>
+
+            <li>
+                Kahneman, D. and Tversky, A. (1979).
+                Prospect Theory: An Analysis of Decision
+                under Risk. Econometrica.
+            </li>
+
+            <li>
+                Skinner, B. F. (1953).
+                Science and Human Behavior.
+            </li>
+        </ol>
+
+        <p class="note">
+            This is an evolving research essay.
+            References and factual claims will be
+            expanded and verified during the investigation.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div>
+        <strong>DRAVYA LABORATORIES</strong><br><br>
+        AN INDEPENDENT INVESTIGATION
+    </div>
+
+    <div>
+        THE GAMBLE · 001<br><br>
+        <a href="https://dravya.space">DRAVYA.SPACE</a>
+    </div>
+
+</footer>
+
+
+<script>
+const progress = document.getElementById("progress");
+
+window.addEventListener("scroll", () => {
+
+    const total =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const current = window.scrollY;
+
+    const percentage =
+        total > 0 ? (current / total) * 100 : 0;
+
+    progress.style.width = percentage + "%";
+
+});
+</script>
+
+</body>
+</html>
