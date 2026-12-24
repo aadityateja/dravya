@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVYA — Discovering Pi</title>
+
+<style>
+:root {
+    --bg: #080d19;
+    --panel: #101a2b;
+    --orange: #ff873b;
+    --cyan: #63d5e9;
+    --white: #f1f2ed;
+    --muted: #8996aa;
+    --line: #29364b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: "Courier New", monospace;
+    line-height: 1.7;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    color: var(--orange);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.header-info {
+    color: var(--muted);
+    font-size: 10px;
+    text-align: right;
+}
+
+main {
+    max-width: 1100px;
+    width: 90%;
+    margin: auto;
+}
+
+section {
+    padding: 65px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 72px);
+    max-width: 850px;
+}
+
+h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 760px;
+    margin: 15px 0;
+}
+
+.hero {
+    padding-top: 95px;
+    padding-bottom: 80px;
+}
+
+.hero-pi {
+    font-family: Georgia, serif;
+    font-size: 115px;
+    color: var(--orange);
+    line-height: 1.2;
+}
+
+.equation {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 5vw, 42px);
+    padding: 25px;
+    margin-top: 30px;
+    background: var(--panel);
+    border-left: 2px solid var(--orange);
+}
+
+.lab {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: clamp(15px, 3vw, 30px);
+    margin-top: 30px;
+}
+
+.lab-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.canvas-wrap {
+    width: 100%;
+    background: #080d19;
+    border: 1px solid var(--line);
+    position: relative;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 15px 0;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+    border-radius: 50%;
+}
+
+.orange { background: var(--orange); }
+.cyan { background: var(--cyan); }
+.white { background: white; }
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.control {
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+}
+
+.control label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--orange);
+    cursor: pointer;
+}
+
+select {
+    background: #080d19;
+    border: 1px solid var(--line);
+    color: var(--white);
+    padding: 12px;
+    width: 100%;
+    font-family: inherit;
+}
+
+.value {
+    color: var(--orange);
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+button {
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--orange);
+    border: 1px solid var(--orange);
+    color: #080d19;
+    font-weight: bold;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--white);
+}
+
+button:hover { opacity: .8; }
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.status {
+    color: var(--orange);
+    font-size: 11px;
+    min-height: 30px;
+    margin-top: 25px;
+}
+
+.measurements {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.measurement {
+    padding: 20px 10px;
+    border-top: 1px solid var(--line);
+}
+
+.measurement label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.measurement strong {
+    display: block;
+    color: var(--white);
+    font-size: clamp(18px, 3vw, 28px);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.measurement.pi strong {
+    color: var(--orange);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 40px);
+}
+
+.result-banner {
+    margin-top: 30px;
+    padding: 25px;
+    background: #080d19;
+    border-left: 2px solid var(--orange);
+}
+
+.result-banner small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.result-banner h2 {
+    color: var(--orange);
+    font-size: clamp(35px, 7vw, 65px);
+    margin: 12px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+td, th {
+    text-align: left;
+    padding: 13px 9px;
+    border-bottom: 1px solid var(--line);
+}
+
+th { color: var(--orange); }
+td { color: var(--muted); }
+
+.note {
+    background: var(--panel);
+    padding: 23px;
+    border-left: 2px solid var(--cyan);
+    margin-top: 25px;
+}
+
+.note p { margin: 0; }
+
+.conclusion {
+    padding: 80px 0;
+}
+
+.conclusion h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    max-width: 750px;
+}
+
+footer {
+    padding: 30px 7%;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+@media(max-width:600px) {
+    .controls { grid-template-columns: 1fr; }
+    .measurements { grid-template-columns: 1fr; }
+    header { padding: 18px 5%; }
+    main { width: 92%; }
+    section { padding: 48px 0; }
+    .hero { padding-top: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">DRAVYA LABORATORIES</div>
+    <div class="header-info">
+        FIELD EXPERIMENT 002<br>
+        GEOMETRY / MATHEMATICS
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="eyebrow">INDEPENDENT MATHEMATICAL INVESTIGATION</div>
+
+    <div class="hero-pi">π</div>
+
+    <h1>Can we discover π ourselves?</h1>
+
+    <p>
+        Forget the calculator for a moment.
+        Forget the decimal expansion.
+        Let's begin with a circle, two measurements,
+        and a simple mathematical operation.
+    </p>
+
+    <div class="equation">
+        π = Circumference ÷ Diameter
+    </div>
+
+    <p>
+        Our objective is to observe this relationship
+        through a computational geometry experiment.
+    </p>
+</section>
+
+
+<section>
+    <div class="eyebrow">01 / THE HYPOTHESIS</div>
+    <h2>Every circle has something in common.</h2>
+
+    <p>
+        A circle can be small or large. Its radius can be
+        2 centimetres, 10 centimetres or 100 metres.
+    </p>
+
+    <p>
+        The circumference is the total distance around
+        its boundary. The diameter is the distance through
+        its centre, connecting two opposite points.
+    </p>
+
+    <p>
+        Our hypothesis is that dividing the circumference
+        by the diameter produces the same constant,
+        regardless of the circle's size.
+    </p>
+
+    <div class="equation">
+        C / D = ?
+    </div>
+</section>
+
+
+<section id="experiment">
+    <div class="eyebrow">02 / THE VIRTUAL LABORATORY</div>
+    <h2>Let's measure a circle.</h2>
+
+    <p>
+        This experiment constructs an inscribed regular
+        polygon inside a circle. We measure every straight
+        edge and add them together to approximate the
+        circumference.
+    </p>
+
+    <p>
+        Watch the orange boundary being traced.
+        The cyan line represents the diameter.
+    </p>
+
+    <div class="lab">
+
+        <div class="lab-top">
+            <span>GEOMETRY SIMULATION / LIVE MEASUREMENT</span>
+            <span id="labState">READY</span>
+        </div>
+
+        <div class="canvas-wrap">
+            <canvas id="geometry" width="800" height="560"></canvas>
+        </div>
+
+        <div class="legend">
+            <span><i class="dot orange"></i>POLYGON / PERIMETER</span>
+            <span><i class="dot cyan"></i>DIAMETER</span>
+            <span><i class="dot white"></i>CENTRE</span>
+        </div>
+
+        <div class="controls">
+
+            <div class="control">
+                <label>RADIUS (cm)</label>
+                <input
+                    id="radius"
+                    type="range"
+                    min="2"
+                    max="10"
+                    step="0.5"
+                    value="5"
+                >
+                <div class="value">
+                    r = <span id="radiusValue">5</span> cm
+                </div>
+            </div>
+
+            <div class="control">
+                <label>NUMBER OF POLYGON SIDES</label>
+                <select id="sides">
+                    <option value="8">8 sides</option>
+                    <option value="16">16 sides</option>
+                    <option value="32">32 sides</option>
+                    <option value="64" selected>64 sides</option>
+                    <option value="128">128 sides</option>
+                    <option value="256">256 sides</option>
+                    <option value="512">512 sides</option>
+                    <option value="1024">1024 sides</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button class="primary" id="measureBtn">
+                START MEASUREMENT →
+            </button>
+
+            <button class="secondary" id="resetBtn">
+                RESET
+            </button>
+        </div>
+
+        <div class="status" id="status">
+            SYSTEM READY. CONFIGURE YOUR CIRCLE.
+        </div>
+
+        <div class="measurements">
+
+            <div class="measurement">
+                <label>DIAMETER (D)</label>
+                <strong id="diameter">—</strong>
+            </div>
+
+            <div class="measurement">
+                <label>PERIMETER APPROXIMATION (C)</label>
+                <strong id="circumference">—</strong>
+            </div>
+
+            <div class="measurement pi">
+                <label>C / D</label>
+                <strong id="ratio">?</strong>
+            </div>
+
+        </div>
+
+        <div class="result-banner">
+            <small>THE VALUE WE WERE LOOKING FOR</small>
+            <h2 id="piResult">π = ?</h2>
+            <p id="resultDescription">
+                Complete the measurement to reveal the ratio.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<section>
+    <div class="eyebrow">03 / WHAT JUST HAPPENED?</div>
+    <h2>Why does the value approach 3.14159?</h2>
+
+    <p>
+        Notice that our orange polygon is not actually a
+        perfect circle. It is made of straight lines.
+    </p>
+
+    <p>
+        With only 8 sides, the polygon looks quite different
+        from a circle. Its perimeter is shorter than the
+        circumference.
+    </p>
+
+    <p>
+        As we increase the number of sides, each edge becomes
+        shorter and the polygon follows the circular boundary
+        more closely.
+    </p>
+
+    <p>
+        The total length of these edges approaches the
+        circumference of the circle.
+    </p>
+
+    <div class="equation">
+        C ≈ Sum of all polygon edges
+    </div>
+
+    <p>
+        For a regular polygon with N sides and radius r,
+        each edge has length:
+    </p>
+
+    <div class="equation">
+        s = 2r sin(π/N)
+    </div>
+
+    <p>
+        There are N equal edges. Therefore:
+    </p>
+
+    <div class="equation">
+        P = 2Nr sin(π/N)
+    </div>
+
+    <p>
+        Its diameter is 2r. Dividing gives:
+    </p>
+
+    <div class="equation">
+        P / D = N sin(π/N)
+    </div>
+
+    <p>
+        Now let the number of sides become infinitely large.
+        Each edge becomes infinitesimally small.
+    </p>
+
+    <div class="equation">
+        lim N→∞ N sin(π/N) = π
+    </div>
+
+    <p>
+        This is the mathematical connection between
+        polygon geometry and the circumference of a circle.
+    </p>
+
+    <div class="note">
+        <p>
+            <strong>Important distinction:</strong>
+            The computer uses trigonometry to construct the
+            polygon, and its mathematical functions use π
+            internally. But the perimeter is calculated by
+            adding measured Euclidean distances between
+            vertices, rather than inserting the circumference
+            formula C = πD. This is a numerical demonstration,
+            not an independent proof of the existence or
+            exact value of π.
+        </p>
+    </div>
+</section>
+
+
+<section>
+    <div class="eyebrow">04 / INVESTIGATE THE CONVERGENCE</div>
+    <h2>Does increasing the sides improve our measurement?</h2>
+
+    <p>
+        Try each polygon size and observe the ratio.
+        The following table shows the expected mathematical
+        values for a regular inscribed polygon.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>SIDES</th>
+                <th>PERIMETER / DIAMETER</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <p style="margin-top:20px">
+        The polygon never quite reaches the circumference
+        for a finite number of sides. But it gets closer
+        as the number of sides increases.
+    </p>
+</section>
+
+
+<section>
+    <div class="eyebrow">05 / THE EXPERIMENTAL QUESTION</div>
+    <h2>What happens when we change the radius?</h2>
+
+    <p>
+        Return to the laboratory. Measure a circle with
+        a radius of 2 cm. Then try 5 cm. Then 10 cm.
+    </p>
+
+    <p>
+        What happens to the diameter?
+        What happens to the perimeter?
+        What happens to their ratio?
+    </p>
+
+    <div class="equation">
+        C = πD
+    </div>
+
+    <p>
+        If the diameter doubles, the circumference doubles.
+        If the diameter triples, the circumference triples.
+        The ratio remains constant.
+    </p>
+</section>
+
+
+<section class="conclusion">
+    <div class="eyebrow">06 / CONCLUSION</div>
+
+    <h2>We did not begin with π. We arrived at it.</h2>
+
+    <p>
+        We started with a geometric object.
+        We identified two measurable quantities.
+        We approximated a curved boundary using straight
+        segments, added their lengths and divided by the
+        diameter.
+    </p>
+
+    <p>
+        As the approximation improved, the ratio approached
+        the same mathematical constant.
+    </p>
+
+    <div class="equation">
+        π = 3.14159265358979323846...
+    </div>
+
+    <p>
+        A simple measurement of a circle opens a connection
+        to limits, geometry, trigonometry and the foundations
+        of mathematical analysis.
+    </p>
+
+    <p style="color:var(--orange);margin-top:35px">
+        DRAVYA LABORATORIES<br>
+        OBSERVE · DISTURB · CREATE
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <span>DRAVYA LABORATORIES</span>
+    <span>FIELD EXPERIMENT 002 — π</span>
+    <span>MATHEMATICS / GEOMETRY</span>
+</footer>
+
+
+<script>
+
+const canvas = document.getElementById("geometry");
+const ctx = canvas.getContext("2d");
+
+const radiusInput = document.getElementById("radius");
+const sidesInput = document.getElementById("sides");
+
+const radiusValue = document.getElementById("radiusValue");
+const diameterOutput = document.getElementById("diameter");
+const circumferenceOutput = document.getElementById("circumference");
+const ratioOutput = document.getElementById("ratio");
+const piResult = document.getElementById("piResult");
+
+const measureBtn = document.getElementById("measureBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+let animationFrame = null;
+let measured = false;
+let tracing = false;
+let traceProgress = 0;
+
+let points = [];
+let perimeter = 0;
+let diameter = 0;
+let circleRadius = 0;
+
+const cx = 400;
+const cy = 280;
+
+function getMeasurements() {
+
+    const r = Number(radiusInput.value);
+    const n = Number(sidesInput.value);
+
+    const scale = 19;
+
+    circleRadius = r * scale;
+    diameter = 2 * r;
+
+    points = [];
+    perimeter = 0;
+
+    // Construct the regular polygon.
+
+    for (let i = 0; i < n; i++) {
+
+        const angle = (2 * Math.PI * i / n) - Math.PI / 2;
+
+        points.push({
+            x: cx + circleRadius * Math.cos(angle),
+            y: cy + circleRadius * Math.sin(angle)
+        });
+    }
+
+    // Measure each edge independently using Euclidean distance.
+
+    for (let i = 0; i < n; i++) {
+
+        const next = (i + 1) % n;
+
+        const dx = points[next].x - points[i].x;
+        const dy = points[next].y - points[i].y;
+
+        const length = Math.sqrt(dx * dx + dy * dy);
+
+        perimeter += length;
+    }
+
+    // Convert from screen pixels to centimetres.
+
+    perimeter /= scale;
+
+    return {
+        radius: r,
+        sides: n,
+        diameter: diameter,
+        perimeter: perimeter,
+        ratio: perimeter / diameter
+    };
+}
+
+function drawBase() {
+
+    ctx.clearRect(0, 0, 800, 560);
+
+    const r = circleRadius;
+
+    // Reference circle.
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = "#354258";
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([5, 7]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Centre point.
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+    // Radius reference.
+
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r, cy);
+    ctx.strokeStyle = "#64748b";
+    ctx.setLineDash([4, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#8996aa";
+    ctx.font = "13px monospace";
+    ctx.fillText("r", cx + r / 2, cy - 10);
+
+    // Diameter line.
+
+    ctx.beginPath();
+    ctx.moveTo(cx - r, cy);
+    ctx.lineTo(cx + r, cy);
+    ctx.strokeStyle = "#63d5e9";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#63d5e9";
+    ctx.fillText("D = " + diameter.toFixed(2) + " cm", cx - 72, cy + 28);
+
+    // Polygon vertices.
+
+    points.forEach((p) => {
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff873b";
+        ctx.fill();
+    });
+}
+
+function drawPolygon(progress = 1) {
+
+    const total = points.length;
+
+    const count = Math.floor(total * progress);
+
+    if (count < 1) return;
+
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
+
+    for (let i = 1; i <= count && i < total; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+    }
+
+    if (progress >= 1) {
+        ctx.closePath();
+    }
+
+    ctx.strokeStyle = "#ff873b";
+    ctx.lineWidth = 2.4;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    // Show the tracing point.
+
+    const index = Math.min(count, total - 1);
+    const p = points[index];
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ff873b";
+    ctx.fill();
+}
+
+function render() {
+
+    drawBase();
+
+    if (measured) {
+        drawPolygon(1);
+    } else if (tracing) {
+        drawPolygon(traceProgress);
+    }
+}
+
+function resetExperiment() {
+
+    if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+    }
+
+    measured = false;
+    tracing = false;
+    traceProgress = 0;
+
+    measureBtn.disabled = false;
+
+    diameterOutput.textContent = "—";
+    circumferenceOutput.textContent = "—";
+    ratioOutput.textContent = "?";
+
+    piResult.textContent = "π = ?";
+    document.getElementById("resultDescription").textContent =
+        "Complete the measurement to reveal the ratio.";
+
+    document.getElementById("labState").textContent = "READY";
+    document.getElementById("status").textContent =
+        "SYSTEM READY. CONFIGURE YOUR CIRCLE.";
+
+    getMeasurements();
+    render();
+}
+
+function startMeasurement() {
+
+    if (tracing) return;
+
+    const m = getMeasurements();
+
+    measured = false;
+    tracing = true;
+    traceProgress = 0;
+
+    measureBtn.disabled = true;
+
+    diameterOutput.textContent = "MEASURING...";
+    circumferenceOutput.textContent = "MEASURING...";
+    ratioOutput.textContent = "...";
+
+    piResult.textContent = "π = ...";
+
+    document.getElementById("labState").textContent = "TRACING";
+    document.getElementById("status").textContent =
+        "TRACING THE CIRCULAR BOUNDARY...";
+
+    const duration = Math.max(1800, Math.min(6000, m.sides * 7));
+    const startTime = performance.now();
+
+    function animate(now) {
+
+        const elapsed = now - startTime;
+
+        traceProgress = Math.min(elapsed / duration, 1);
+
+        render();
+
+        document.getElementById("status").textContent =
+            "MEASURING PERIMETER — " +
+            Math.round(traceProgress * 100) + "%";
+
+        if (traceProgress < 1) {
+
+            animationFrame = requestAnimationFrame(animate);
+
+        } else {
+
+            finishMeasurement(m);
+        }
+    }
+
+    animationFrame = requestAnimationFrame(animate);
+}
+
+function finishMeasurement(m) {
+
+    tracing = false;
+    measured = true;
+
+    render();
+
+    // Display measurements independently.
+
+    diameterOutput.textContent =
+        m.diameter.toFixed(4) + " cm";
+
+    circumferenceOutput.textContent =
+        m.perimeter.toFixed(6) + " cm";
+
+    ratioOutput.textContent =
+        m.ratio.toFixed(10);
+
+    piResult.textContent =
+        "π ≈ " + m.ratio.toFixed(10);
+
+    document.getElementById("resultDescription").textContent =
+        "Your measured polygon perimeter divided by its diameter. " +
+        "The result approaches the value of π as the number of sides increases.";
+
+    document.getElementById("labState").textContent = "COMPLETE";
+
+    document.getElementById("status").textContent =
+        "MEASUREMENT COMPLETE. RATIO CALCULATED.";
+
+    measureBtn.disabled = false;
+}
+
+function updateTable() {
+
+    const values = [4, 8, 16, 32, 64, 128, 256, 512, 1024];
+
+    const body = document.getElementById("tableBody");
+
+    body.innerHTML = "";
+
+    values.forEach(n => {
+
+        // Regular inscribed polygon ratio.
+
+        const ratio = n * Math.sin(Math.PI / n);
+
+        const row = document.createElement("tr");
+
+        const a = document.createElement("td");
+        const b = document.createElement("td");
+
+        a.textContent = n;
+        b.textContent = ratio.toFixed(10);
+
+        row.appendChild(a);
+        row.appendChild(b);
+
+        body.appendChild(row);
+    });
+}
+
+radiusInput.addEventListener("input", () => {
+
+    radiusValue.textContent = radiusInput.value;
+
+    resetExperiment();
+});
+
+sidesInput.addEventListener("change", resetExperiment);
+
+measureBtn.addEventListener("click", startMeasurement);
+
+resetBtn.addEventListener("click", resetExperiment);
+
+updateTable();
+resetExperiment();
+
+</script>
+
+</body>
+</html>
