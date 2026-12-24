@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAVYA LABORATORIES — π: A Search Through Infinity (DRV-MATH-001)</title>
+  <style>
+    :root {
+      --bg-primary: #040914;
+      --bg-secondary: #081326;
+      --bg-tertiary: #0c1b36;
+      --bg-terminal: #050d1c;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #22d3ee;
+      --accent-orange: #e07a38;
+      --text-primary: #e8eef7;
+      --text-muted: #8ea3c2;
+      --text-dim: #5d7496;
+      --border-subtle: rgba(59, 130, 246, 0.24);
+      --border-strong: rgba(34, 211, 238, 0.45);
+      --grid-line: rgba(59, 130, 246, 0.06);
+      --font-main: "Times New Roman", Times, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: var(--font-main);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 17px;
+      line-height: 1.68;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Accessibility & Focus */
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--bg-secondary);
+      color: var(--accent-cyan);
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--accent-cyan);
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    /* Top Laboratory Telemetry Bar */
+    .lab-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 9, 20, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(6px);
+    }
+
+    .lab-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+    }
+
+    .brand-meta {
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.08em;
+    }
+
+    .lab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+
+    .lab-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .lab-nav a:hover,
+    .lab-nav a:focus-visible {
+      color: var(--accent-cyan);
+      border-bottom-color: var(--accent-cyan);
+    }
+
+    /* Layout Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      margin-bottom: 2.25rem;
+      border-left: 3px solid var(--accent-cyan);
+      padding-left: 1.25rem;
+    }
+
+    .section-tag {
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: bold;
+      margin: 0 0 0.6rem;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--accent-cyan);
+    }
+
+    p {
+      margin: 0 0 1.1rem;
+      max-width: 78ch;
+    }
+
+    .subtitle {
+      font-size: 1.28rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .discovery {
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    .term-def {
+      text-decoration: underline;
+      text-decoration-color: var(--accent-cyan);
+      text-underline-offset: 4px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero / Introduction */
+    .hero-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 2.25rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.9rem 0;
+      margin: 1.5rem 0;
+      font-size: 0.92rem;
+    }
+
+    .meta-cell-label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .meta-cell-val {
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .equation-hero {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-strong);
+      padding: 1.5rem;
+      margin: 1.75rem 0;
+      text-align: center;
+    }
+
+    .equation-hero .eq-main {
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: bold;
+      color: var(--accent-cyan);
+      letter-spacing: 0.08em;
+    }
+
+    .equation-hero .eq-caption {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .pi-expansion-box {
+      background: var(--bg-terminal);
+      border-left: 3px solid var(--accent-orange);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.5rem;
+      margin: 1.75rem 0;
+      overflow-x: auto;
+    }
+
+    .pi-digits-display {
+      font-size: 1.35rem;
+      letter-spacing: 0.09em;
+      color: var(--text-primary);
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pi-digits-display .pi-int {
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .lab-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.4rem;
+    }
+
+    .lab-panel h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.12rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.4rem;
+    }
+
+    /* Timeline (Section 3) */
+    .timeline-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1rem;
+    }
+
+    .timeline-node {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .timeline-node:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .timeline-node[aria-selected="true"] {
+      background: var(--bg-tertiary);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .timeline-dossier {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+    }
+
+    .dossier-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dossier-period {
+      color: var(--accent-orange);
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+    }
+
+    .dossier-controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Equations (Section 4) */
+    .equations-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .eq-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .eq-tab-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.7rem 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .eq-tab-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .eq-tab-btn[aria-selected="true"] {
+      background: var(--bg-tertiary);
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+      font-weight: bold;
+    }
+
+    .eq-detail-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+    }
+
+    .eq-prominent {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-strong);
+      padding: 1.35rem;
+      text-align: center;
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      color: var(--accent-cyan);
+      font-weight: bold;
+      margin-bottom: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .var-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .var-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-blue);
+      padding: 0.55rem 1.1rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--accent-cyan);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: rgba(34, 211, 238, 0.14);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(34, 211, 238, 0.26);
+    }
+
+    .btn-warn {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .btn-warn:hover:not(:disabled) {
+      background: rgba(224, 122, 56, 0.18);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      background: var(--bg-terminal);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.55rem 0.75rem;
+      font-size: 0.98rem;
+      width: 100%;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent-cyan);
+      outline: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    /* Main Experiment Layout (Section 5) */
+    .lab-workbench {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .canvas-frame {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-strong);
+      padding: 1rem;
+      position: relative;
+    }
+
+    .canvas-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.45rem;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #030710;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      display: inline-block;
+    }
+
+    .control-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .control-group {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.15rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: bold;
+      margin-bottom: 0.55rem;
+      font-size: 0.96rem;
+    }
+
+    .sides-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+    }
+
+    .side-btn {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.45rem 0.25rem;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .side-btn[aria-pressed="true"] {
+      background: var(--bg-tertiary);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-weight: bold;
+    }
+
+    .telemetry-readout {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      padding: 1.15rem;
+    }
+
+    .readout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.95rem;
+    }
+
+    .readout-row:last-child {
+      border-bottom: none;
+    }
+
+    .readout-key {
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+    }
+
+    .readout-val {
+      color: var(--accent-cyan);
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+    }
+
+    .readout-val.highlight-orange {
+      color: var(--accent-orange);
+      font-size: 1.2rem;
+    }
+
+    .derivation-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .exhaustion-panel {
+      margin-top: 2.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.75rem;
+    }
+
+    /* Search Experiment (Section 6) */
+    .search-controls-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .preset-btn {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .progress-bar-outer {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cyan);
+      transition: width 0.2s linear;
+    }
+
+    .search-report-box {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-strong);
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .report-status {
+      font-size: 1.2rem;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .report-status.found {
+      color: var(--accent-orange);
+    }
+
+    .report-status.not-found {
+      color: var(--accent-cyan);
+    }
+
+    .report-status.error {
+      color: #f87171;
+    }
+
+    .surrounding-digits {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.9rem 1rem;
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      word-break: break-all;
+      margin-top: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .match-highlight {
+      background: rgba(224, 122, 56, 0.28);
+      color: var(--accent-orange);
+      border-bottom: 2px solid var(--accent-orange);
+      font-weight: bold;
+      padding: 0 2px;
+    }
+
+    /* Notebook Table (Section 9) */
+    .notebook-form {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .notebook-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-terminal);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-secondary);
+      color: var(--accent-cyan);
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      font-size: 0.85rem;
+    }
+
+    .reflection-list {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .reflection-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 1.2rem;
+    }
+
+    /* Final Reflection & Footer */
+    .final-reflection {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-strong);
+      padding: 2.5rem;
+    }
+
+    .quote-lead {
+      font-size: 1.45rem;
+      font-weight: bold;
+      color: var(--accent-cyan);
+      margin-bottom: 1.25rem;
+    }
+
+    .quote-close {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--accent-orange);
+      margin-top: 1.5rem;
+    }
+
+    .lab-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.12em;
+    }
+
+    @media (max-width: 920px) {
+      .equations-layout,
+      .lab-workbench,
+      .search-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .sides-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .lab-header-inner {
+        padding: 0.65rem 1rem;
+      }
+      main {
+        padding: 1rem 1rem 4rem;
+      }
+      .hero-panel,
+      .timeline-dossier,
+      .eq-detail-panel,
+      .exhaustion-panel,
+      .final-reflection {
+        padding: 1.25rem;
+      }
+      .sides-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to Laboratory Workspace</a>
+
+  <header class="lab-header" role="banner">
+    <div class="lab-header-inner">
+      <div class="brand-block">
+        <span class="brand-title">DRAVYA LABORATORIES · A FIELD OF POSSIBILITIES</span>
+        <span class="brand-meta">OBSERVE · DISTURB · CREATE &nbsp;|&nbsp; Research Series: Mathematics &nbsp;|&nbsp; Experiment ID: DRV-MATH-001</span>
+      </div>
+      <nav class="lab-nav" aria-label="Laboratory sections">
+        <a href="#introduction">I. Introduction</a>
+        <a href="#history">II. History</a>
+        <a href="#equations">III. Equations</a>
+        <a href="#geometry-lab">IV. Measure π</a>
+        <a href="#digit-search">V. Search π</a>
+        <a href="#search-math">VI. Probability</a>
+        <a href="#facts">VII. Research Notes</a>
+        <a href="#notebook">VIII. Notebook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 2: INTRODUCTION -->
+    <section id="introduction" aria-labelledby="intro-title">
+      <div class="hero-panel">
+        <div class="section-tag">EXPERIMENT DOSSIER · DRV-MATH-001</div>
+        <h1 id="intro-title">π — A SEARCH THROUGH INFINITY</h1>
+        <p class="subtitle">Can we discover the mathematical constant ourselves?</p>
+
+        <div class="hero-meta-grid">
+          <div>
+            <span class="meta-cell-label">Institution</span>
+            <span class="meta-cell-val">DRAVYA LABORATORIES</span>
+          </div>
+          <div>
+            <span class="meta-cell-label">Motto</span>
+            <span class="meta-cell-val">OBSERVE · DISTURB · CREATE</span>
+          </div>
+          <div>
+            <span class="meta-cell-label">Research Series</span>
+            <span class="meta-cell-val">Mathematics</span>
+          </div>
+          <div>
+            <span class="meta-cell-label">Experiment ID</span>
+            <span class="meta-cell-val">DRV-MATH-001</span>
+          </div>
+        </div>
+
+        <p>
+          <strong>π is the ratio between the circumference of a circle and its diameter.</strong>
+          Before it is a symbol printed in textbooks or a button on a calculator, π is a physical and geometric relationship that emerges whenever a straight line measures a curved boundary.
+        </p>
+
+        <div class="equation-hero" aria-label="Defining ratio of pi">
+          <div class="eq-main">π = C / D</div>
+          <div class="eq-caption">Ratio of circumference C to diameter D in Euclidean geometry</div>
+        </div>
+
+        <div class="pi-expansion-box">
+          <div class="section-tag">DECIMAL EXPANSION (FIRST 50 DECIMAL DIGITS)</div>
+          <div class="pi-digits-display" aria-label="Decimal expansion of pi">
+            <span class="pi-int">3</span>.14159265358979323846264338327950288419716939937510...
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <article class="lab-panel">
+            <h3>Circle, Radius &amp; Diameter</h3>
+            <p>
+              A <span class="term-def">circle</span> is the set of all points in a flat (Euclidean) plane that lie at an equal distance from a fixed central point.
+            </p>
+            <p>
+              The <span class="term-def">radius (r)</span> is that constant distance from the centre to any point on the boundary. The <span class="term-def">diameter (D)</span> is any straight line segment passing through the centre whose endpoints lie on the circle, so <strong>D = 2r</strong>.
+            </p>
+          </article>
+
+          <article class="lab-panel">
+            <h3>Circumference &amp; Scale Invariance</h3>
+            <p>
+              The <span class="term-def">circumference (C)</span> is the total arc length around the circle's closed boundary.
+            </p>
+            <p>
+              <em>Why is C / D independent of the circle's size?</em> All circles in Euclidean geometry are geometrically similar. If you scale a circle by a factor k, both its diameter and its circumference scale by the exact same factor k. In the ratio (kC) / (kD), the scale factor cancels completely, leaving π invariant.
+            </p>
+          </article>
+
+          <article class="lab-panel">
+            <h3>Infinite Expansion &amp; Transcendence</h3>
+            <p>
+              <strong>π is irrational and transcendental.</strong> Because it is <span class="term-def">irrational</span>, it cannot be written as a ratio of two integers a / b, which forces its decimal expansion to continue forever without settling into a repeating cycle.
+            </p>
+            <p>
+              Because it is <span class="term-def">transcendental</span>, π is not the root of any non-zero polynomial equation with rational coefficients.
+            </p>
+          </article>
+
+          <article class="lab-panel">
+            <h3>Irrationality vs. Normality &amp; Importance</h3>
+            <p>
+              <span class="discovery">Irrationality does not imply normality.</span> An irrational number merely never repeats periodically; a <span class="term-def">normal number</span> in base 10 has every finite digit sequence appearing with its expected uniform limiting frequency (1 / 10<sup>k</sup>). Whether π is normal remains an open problem.
+            </p>
+            <p>
+              <em>Why does π matter?</em> It governs periodicity, rotation, waves, probability curves, and spatial curvature across mathematics and physics.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HISTORICAL INVESTIGATION -->
+    <section id="history" aria-labelledby="history-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION II · CHRONOLOGICAL ARCHIVE</div>
+        <h2 id="history-title">Historical Investigation — The Origin of π</h2>
+        <p class="subtitle">Select a research milestone to inspect how civilizations and mathematicians bounded, named, and proved the properties of π.</p>
+      </div>
+
+      <div class="timeline-track" role="tablist" aria-label="Historical milestones of pi" id="timeline-tabs"></div>
+
+      <div class="timeline-dossier" role="tabpanel" id="timeline-dossier" aria-live="polite">
+        <div class="dossier-header">
+          <div>
+            <div class="section-tag" id="hist-who"></div>
+            <h3 id="hist-title" style="margin:0; font-size:1.35rem;"></h3>
+          </div>
+          <div class="dossier-period" id="hist-period"></div>
+        </div>
+        <p><strong>Discovery:</strong> <span id="hist-discovery"></span></p>
+        <p><em>Significance:</em> <span id="hist-importance"></span></p>
+        <div class="dossier-controls">
+          <button type="button" class="btn" id="hist-prev">← Previous Era</button>
+          <button type="button" class="btn" id="hist-next">Next Era →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MATHEMATICAL FOUNDATION — EQUATIONS -->
+    <section id="equations" aria-labelledby="equations-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION III · MATHEMATICAL REFERENCE</div>
+        <h2 id="equations-title">Mathematical Foundation — Equations</h2>
+        <p class="subtitle">Inspect each fundamental equation to examine its variables, derivation, physical meaning, and intuition.</p>
+      </div>
+
+      <div class="equations-layout">
+        <div class="eq-selector-list" role="tablist" aria-label="Mathematical equations" id="eq-tabs"></div>
+        <article class="eq-detail-panel" role="tabpanel" id="eq-panel" aria-live="polite">
+          <div class="section-tag" id="eq-category"></div>
+          <h3 id="eq-name" style="font-size:1.4rem; margin-bottom:1rem;"></h3>
+          <div class="eq-prominent" id="eq-formula"></div>
+          <p><strong>Variables:</strong></p>
+          <ul class="var-list" id="eq-vars"></ul>
+          <p><strong>What it describes:</strong> <span id="eq-describes"></span></p>
+          <p><strong>Where it appears in mathematics and physics:</strong> <span id="eq-physics"></span></p>
+          <p><em>Intuitive explanation:</em> <span id="eq-intuition"></span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MAIN EXPERIMENT — DISCOVER π THROUGH MEASUREMENT -->
+    <section id="geometry-lab" aria-labelledby="geom-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION IV · PRIMARY GEOMETRY APPARATUS</div>
+        <h2 id="geom-title">Main Experiment — Discover π Through Measurement</h2>
+        <p class="subtitle">Construct an inscribed regular polygon, trace every straight edge, sum their Euclidean lengths, and divide by the diameter.</p>
+      </div>
+
+      <div class="lab-workbench">
+        <div class="canvas-frame">
+          <div class="canvas-header">
+            <span>APPARATUS: EUCLIDEAN POLYGONAL INTEGRATOR</span>
+            <span id="geom-status-badge" class="tabular">READY</span>
+          </div>
+          <canvas id="pi-canvas" width="640" height="520" aria-label="Interactive circle and inscribed polygon measurement canvas"></canvas>
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-swatch" style="background:#3b82f6;"></span> Circle Circumference</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#22d3ee;"></span> Inscribed Polygon (Traced)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#e07a38;"></span> Diameter (D = 2r) &amp; Radius (r)</span>
+          </div>
+        </div>
+
+        <div class="control-stack">
+          <div class="control-group">
+            <label class="control-label" for="radius-slider">
+              <span>Circle Radius (r)</span>
+              <span class="tabular" style="color:var(--accent-cyan);" id="radius-display">5.0 cm</span>
+            </label>
+            <input type="range" id="radius-slider" min="2" max="10" step="0.5" value="5" aria-describedby="radius-help" />
+            <div id="radius-help" style="font-size:0.85rem; color:var(--text-muted); margin-top:0.35rem;">
+              <em>Range: 2.0 cm to 10.0 cm. Resizing scales both diameter and perimeter proportionally.</em>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Polygon Sides (N)</span>
+              <span class="tabular" style="color:var(--accent-cyan);" id="sides-display">16 sides</span>
+            </div>
+            <div class="sides-grid" role="group" aria-label="Number of polygon sides" id="sides-buttons">
+              <button type="button" class="side-btn" data-sides="8" aria-pressed="false">8</button>
+              <button type="button" class="side-btn" data-sides="16" aria-pressed="true">16</button>
+              <button type="button" class="side-btn" data-sides="32" aria-pressed="false">32</button>
+              <button type="button" class="side-btn" data-sides="64" aria-pressed="false">64</button>
+              <button type="button" class="side-btn" data-sides="128" aria-pressed="false">128</button>
+              <button type="button" class="side-btn" data-sides="256" aria-pressed="false">256</button>
+              <button type="button" class="side-btn" data-sides="512" aria-pressed="false">512</button>
+              <button type="button" class="side-btn" data-sides="1024" aria-pressed="false">1024</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="start-measure-btn" style="flex:1;">START MEASUREMENT</button>
+            <button type="button" class="btn" id="reset-measure-btn">RESET EXPERIMENT</button>
+          </div>
+
+          <div class="telemetry-readout" aria-live="polite">
+            <div class="section-tag" style="margin-bottom:0.5rem;">LIVE MEASUREMENT TELEMETRY</div>
+            <div class="readout-row">
+              <span class="readout-key">EDGES TRACED</span>
+              <span class="readout-val" id="readout-edges">0 / 16</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">DIAMETER = D</span>
+              <span class="readout-val" id="readout-diameter">10.000000 cm</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">POLYGON PERIMETER = P</span>
+              <span class="readout-val" id="readout-perimeter">—</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">EXPERIMENTAL RATIO = P / D</span>
+              <span class="readout-val" id="readout-ratio">—</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">π ≈ P / D</span>
+              <span class="readout-val highlight-orange" id="readout-pi-approx">—</span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">LOWER BOUND DEFICIT (π − P/D)</span>
+              <span class="readout-val" id="readout-error">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step-by-step Derivation -->
+      <div class="derivation-box">
+        <h3>Mathematical Derivation — Why P / D Approaches π</h3>
+        <p>
+          Consider a regular polygon with <strong>N</strong> sides inscribed inside a circle of radius <strong>r</strong>.
+          Connecting the centre of the circle to any two adjacent vertices of the polygon forms an isosceles triangle with two sides of length <strong>r</strong> and a central angle of <strong>2π / N</strong> radians.
+        </p>
+        <p>
+          Bisecting that central angle creates two right triangles, each with hypotenuse <strong>r</strong> and half-angle <strong>π / N</strong>. Therefore, half of one polygon edge is <strong>r sin(π / N)</strong>, and the full length of one straight edge is:
+        </p>
+        <p class="tabular" style="color:var(--accent-cyan); font-weight:bold; font-size:1.12rem;">
+          s = 2r sin(π / N)
+        </p>
+        <p>
+          Summing all <strong>N</strong> edges gives the total inscribed perimeter <strong>P = 2Nr sin(π / N)</strong>. Dividing by the diameter <strong>D = 2r</strong> cancels the radius:
+        </p>
+        <p class="tabular" style="color:var(--accent-cyan); font-weight:bold; font-size:1.12rem;">
+          P / D = [2Nr sin(π / N)] / (2r) = N sin(π / N)
+        </p>
+        <p>
+          As <strong>N</strong> grows without bound, <strong>sin(π / N)</strong> behaves increasingly like <strong>π / N</strong>, yielding the fundamental limit:
+        </p>
+        <p class="tabular" style="color:var(--accent-orange); font-weight:bold; font-size:1.18rem;">
+          lim[N → ∞] N sin(π / N) = π
+        </p>
+        <p style="margin-bottom:0;">
+          <em>Note: Because a straight chord between two points on a circle is strictly shorter than the circular arc connecting them, the perimeter of any inscribed polygon is always a <span class="term-def">lower approximation</span> to the circle's circumference.</em>
+        </p>
+      </div>
+
+      <!-- Additional Experiment: Archimedes' Method of Exhaustion -->
+      <div class="exhaustion-panel">
+        <div class="section-tag">ADDITIONAL EXPERIMENT · ARCHIMEDES' METHOD OF EXHAUSTION</div>
+        <h3>Inscribed &amp; Circumscribed Polygons: Trapping π Between Two Bounds</h3>
+        <p>
+          Around 250 BCE, Archimedes surrounded a single circle with both an <span class="term-def">inscribed polygon</span> (inside the circle) and a <span class="term-def">circumscribed polygon</span> (tangent to the outside of the circle). By summing the Euclidean edge lengths of both polygons, we establish a rigorous lower and upper bound for the circumference.
+        </p>
+
+        <div class="lab-workbench" style="margin-top:1.25rem;">
+          <div class="canvas-frame">
+            <div class="canvas-header">
+              <span>EXHAUSTION BOUNDS VISUALIZER</span>
+              <span id="exh-sides-badge" class="tabular">N = 6 SIDES</span>
+            </div>
+            <canvas id="exhaustion-canvas" width="560" height="440" aria-label="Inscribed and circumscribed polygon bounds canvas"></canvas>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch" style="background:#22d3ee;"></span> Inscribed (Lower Bound)</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#3b82f6;"></span> Circle</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#e07a38;"></span> Circumscribed (Upper Bound)</span>
+            </div>
+          </div>
+
+          <div class="control-stack">
+            <div class="control-group">
+              <div class="control-label">
+                <span>Exhaustion Polygon Sides (N)</span>
+                <span class="tabular" style="color:var(--accent-cyan);" id="exh-n-display">6</span>
+              </div>
+              <input type="range" id="exh-slider" min="0" max="6" step="1" value="0" aria-label="Exhaustion polygon side count step" />
+              <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--text-muted); margin-top:0.35rem;">
+                <span>6</span><span>12</span><span>24</span><span>48</span><span>96</span><span>192</span><span>384</span>
+              </div>
+              <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+                <button type="button" class="btn btn-primary" id="exh-animate-btn" style="flex:1;">ANIMATE CONVERGENCE (6 → 384)</button>
+                <button type="button" class="btn" id="exh-reset-btn">RESET</button>
+              </div>
+            </div>
+
+            <div class="telemetry-readout" aria-live="polite">
+              <div class="readout-row">
+                <span class="readout-key">INSCRIBED PERIMETER (P<sub>in</sub>)</span>
+                <span class="readout-val" id="exh-pin">—</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-key">CIRCUMSCRIBED PERIMETER (P<sub>out</sub>)</span>
+                <span class="readout-val" id="exh-pout">—</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-key">LOWER BOUND (P<sub>in</sub> / D)</span>
+                <span class="readout-val" id="exh-low">—</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-key">UPPER BOUND (P<sub>out</sub> / D)</span>
+                <span class="readout-val highlight-orange" id="exh-high">—</span>
+              </div>
+              <div class="readout-row">
+                <span class="readout-key">BRACKET INEQUALITY</span>
+                <span class="readout-val" id="exh-bracket" style="font-size:0.92rem;">—</span>
+              </div>
+            </div>
+
+            <p style="font-size:0.92rem; color:var(--text-muted); margin:0;">
+              <em>Notice how P<sub>in</sub> / D rises from below while P<sub>out</sub> / D descends from above, squeezing π into an ever-narrower interval as N doubles.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SECOND EXPERIMENT — FIND ANY NUMBER INSIDE π -->
+    <section id="digit-search" aria-labelledby="search-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION V · DECIMAL EXPANSION SCANNER</div>
+        <h2 id="search-title">A Search Through the Decimal Expansion of π</h2>
+        <p class="subtitle">Does your number already exist somewhere inside π?</p>
+      </div>
+
+      <p>
+        π possesses infinitely many non-repeating decimal digits. A natural question arises: if the digits continue forever without repeating, does every finite sequence of digits — a birthday, a year, or a personal code — appear somewhere inside?
+      </p>
+      <p>
+        <strong><span class="discovery">Irrationality does not prove that every possible finite sequence occurs in π.</span></strong>
+        <span class="term-def">Normality in base 10</span> would imply that every finite digit sequence occurs with its expected frequency, <u>but π's normality has not been proven.</u> This experiment queries real computed digits from the public <strong>π Delivery API</strong> (<code>https://api.pi.delivery/v1/pi</code>) in batches with overlap across batch boundaries.
+      </p>
+      <p style="font-size:0.94rem; color:var(--text-muted);">
+        <strong>Position Convention:</strong> Position <code>0</code> = the initial integer digit <code>3</code>; Position <code>1</code> = the first digit after the decimal point (<code>1</code>).
+      </p>
+
+      <div class="search-controls-panel">
+        <form id="pi-search-form" novalidate>
+          <div class="search-form-grid">
+            <div>
+              <label for="search-seq-input" style="display:block; font-weight:bold; margin-bottom:0.4rem;">Target Digit Sequence</label>
+              <input type="text" id="search-seq-input" inputmode="numeric" pattern="[0-9]+" placeholder="e.g. 314, 2026, 12345" value="2026" aria-describedby="seq-help" />
+            </div>
+            <div>
+              <label for="search-depth-select" style="display:block; font-weight:bold; margin-bottom:0.4rem;">Search Depth</label>
+              <select id="search-depth-select">
+                <option value="10000">10,000 digits</option>
+                <option value="20000" selected>20,000 digits</option>
+                <option value="50000">50,000 digits</option>
+                <option value="100000">100,000 digits</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="start-search-btn">SEARCH π</button>
+            <button type="button" class="btn btn-warn" id="stop-search-btn" disabled>STOP SEARCH</button>
+          </div>
+          <div id="seq-help" style="font-size:0.84rem; color:var(--text-muted); margin-top:0.4rem;">
+            Enter digits 0–9 only (birthday, year, favourite number, or arbitrary sequence).
+          </div>
+        </form>
+
+        <div class="preset-row" aria-label="Example digit sequences">
+          <span>Example inputs:</span>
+          <button type="button" class="preset-btn" data-seq="314">314</button>
+          <button type="button" class="preset-btn" data-seq="2026">2026</button>
+          <button type="button" class="preset-btn" data-seq="12345">12345</button>
+          <button type="button" class="preset-btn" data-seq="000">000</button>
+          <button type="button" class="preset-btn" data-seq="2718">2718</button>
+        </div>
+
+        <div class="progress-bar-outer" aria-hidden="true">
+          <div class="progress-bar-inner" id="search-progress-bar"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.88rem; color:var(--text-muted);" aria-live="polite">
+          <span id="search-status-text">Idle. Ready to query api.pi.delivery.</span>
+          <span id="search-digits-counter" class="tabular">0 / 0 digits examined</span>
+        </div>
+      </div>
+
+      <div class="search-report-box" id="search-report-box" style="display:none;" aria-live="polite">
+        <div class="report-status" id="report-headline"></div>
+        <div id="report-details"></div>
+        <div style="margin-top:1.1rem; display:flex; gap:0.75rem; align-items:center;">
+          <button type="button" class="btn" id="copy-report-btn">COPY EXPERIMENT REPORT</button>
+          <span id="copy-feedback" style="font-size:0.88rem; color:var(--accent-cyan);"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: THE MATHEMATICS BEHIND THE SEARCH -->
+    <section id="search-math" aria-labelledby="prob-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION VI · STATISTICAL &amp; NUMBER-THEORETIC ANALYSIS</div>
+        <h2 id="prob-title">The Mathematics Behind the Search</h2>
+        <p class="subtitle">Why do short sequences appear quickly, and what does a match actually prove?</p>
+      </div>
+
+      <div class="equation-hero">
+        <div class="eq-main">P = 1 / 10<sup>k</sup></div>
+        <div class="eq-caption">Single-position match probability for a k-digit sequence under an independent uniform digit heuristic</div>
+      </div>
+
+      <div class="concept-grid">
+        <article class="lab-panel">
+          <h3>Probability Intuition</h3>
+          <p>
+            If each decimal digit behaved as an independent, equally likely draw from {0, 1, …, 9}, then a specific 4-digit sequence (k = 4) would have probability <strong>1 / 10<sup>4</sup> = 1 / 10,000</strong> at any specified starting position.
+          </p>
+          <p>
+            <em>Crucial caveat:</em> This is a <u>heuristic</u>, not a proven statistical model for the digits of π, which are completely deterministic.
+          </p>
+        </article>
+
+        <article class="lab-panel">
+          <h3>Digit Frequency &amp; Random-Looking Patterns</h3>
+          <p>
+            Across billions of computed digits, the ten decimal digits appear with remarkably close to 10% frequency each, and repeating sequences such as <code>000</code> or <code>999999</code> (the Feynman point at position 762) occur without violating determinism.
+          </p>
+          <p>
+            Even a deterministic formula can generate sequences that pass standard statistical tests for randomness.
+          </p>
+        </article>
+
+        <article class="lab-panel">
+          <h3>Irrationality vs. Normality</h3>
+          <p>
+            It is easy to construct an irrational number that is <em>not</em> normal — for example, <code>0.101001000100001...</code> never repeats, yet never contains the digit <code>2</code>.
+          </p>
+          <p>
+            Thus, knowing π is irrational tells us nothing by itself about whether every finite sequence appears.
+          </p>
+        </article>
+
+        <article class="lab-panel">
+          <h3>Observation vs. Theorem</h3>
+          <p>
+            <strong>Observing a pattern in 100,000 or 100 trillion digits does not establish a mathematical theorem.</strong>
+          </p>
+          <p>
+            Empirical scanning can confirm the existence of a specific sequence within a finite prefix, but proving normality for all sequences requires an exact analytical proof across infinity.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 8: INTERESTING FACTS ABOUT π -->
+    <section id="facts" aria-labelledby="facts-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION VII · RESEARCH NOTES</div>
+        <h2 id="facts-title">Verified Properties &amp; Research Notes on π</h2>
+        <p class="subtitle">Eight foundational facts connecting geometry, analysis, physics, and computation.</p>
+      </div>
+
+      <div class="concept-grid">
+        <article class="lab-panel">
+          <h3>1. π is Irrational</h3>
+          <p>Proven by Johann Heinrich Lambert in 1761, π cannot be expressed as a fraction of two integers. Its decimal digits neither terminate nor enter a repeating cycle.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>2. π is Transcendental</h3>
+          <p>Proven by Ferdinand von Lindemann in 1882, π is not a root of any non-zero polynomial with rational coefficients, resolving the ancient problem of squaring the circle as impossible.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>3. Geometry &amp; Trigonometry</h3>
+          <p>Measured in radians, a full rotation equals 2π. Consequently, trigonometric functions like sine and cosine repeat every 2π, anchoring circular and angular mathematics.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>4. Wave Equations &amp; Oscillations</h3>
+          <p>Harmonic motion, pendulums, alternating current, and quantum wavefunctions all rely on angular frequency ω = 2πf, tying π directly to oscillatory physics.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>5. Gaussian Probability Distributions</h3>
+          <p>The area under e<sup>−x²</sup> across the real line equals √π. That integral normalizes the bell curve, placing π at the heart of statistics and error analysis.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>6. Fourier Analysis &amp; Physics</h3>
+          <p>Fourier transforms decompose signals, heat flow, and electromagnetic fields into sinusoidal frequencies, where 2π factors govern the duality between time and frequency.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>7. Trillions of Computed Digits</h3>
+          <p>Using rapidly converging series such as the Chudnovsky algorithm, modern supercomputers have calculated more than 100 trillion decimal digits of π.</p>
+        </article>
+        <article class="lab-panel">
+          <h3>8. Computation Does Not Alter π</h3>
+          <p>Calculating additional digits refines our finite representation, yet the underlying mathematical constant π remains completely fixed and unchanged.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 9: LABORATORY NOTEBOOK -->
+    <section id="notebook" aria-labelledby="notebook-title">
+      <div class="section-header">
+        <div class="section-tag">SECTION VIII · LABORATORY NOTEBOOK</div>
+        <h2 id="notebook-title">User Observations &amp; Experimental Log</h2>
+        <p class="subtitle">Record your measurements, compare across trials, export CSV data, and examine the reflection questions.</p>
+      </div>
+
+      <form class="notebook-form" id="notebook-form">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
+          <h3 style="margin:0;">Log Experimental Trial</h3>
+          <button type="button" class="btn" id="load-current-exp-btn">LOAD CURRENT EXPERIMENT VALUES</button>
+        </div>
+
+        <div class="notebook-inputs-grid">
+          <div>
+            <label for="nb-radius" style="display:block; font-size:0.88rem; margin-bottom:0.3rem;">Radius (cm)</label>
+            <input type="number" id="nb-radius" step="any" required placeholder="5.0" />
+          </div>
+          <div>
+            <label for="nb-sides" style="display:block; font-size:0.88rem; margin-bottom:0.3rem;">Polygon Sides (N)</label>
+            <input type="number" id="nb-sides" step="1" required placeholder="16" />
+          </div>
+          <div>
+            <label for="nb-perimeter" style="display:block; font-size:0.88rem; margin-bottom:0.3rem;">Measured Perimeter (cm)</label>
+            <input type="number" id="nb-perimeter" step="any" required placeholder="31.214452" />
+          </div>
+          <div>
+            <label for="nb-diameter" style="display:block; font-size:0.88rem; margin-bottom:0.3rem;">Diameter (cm)</label>
+            <input type="number" id="nb-diameter" step="any" required placeholder="10.000000" />
+          </div>
+          <div>
+            <label for="nb-ratio" style="display:block; font-size:0.88rem; margin-bottom:0.3rem;">Calculated Ratio (P / D)</label>
+            <input type="number" id="nb-ratio" step="any" required placeholder="3.121445" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:1rem;">
+          <label for="nb-notes" style="display:block; font-size:0.88rem; margin-bottom:0.3rem;">Observations</label>
+          <textarea id="nb-notes" rows="2" placeholder="Record what you observed about polygon shape, edge length, and ratio convergence..."></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <button type="submit" class="btn btn-primary">ADD TO COMPARISON TABLE</button>
+          <button type="button" class="btn" id="export-csv-btn">EXPORT TABLE AS CSV</button>
+          <button type="button" class="btn btn-warn" id="clear-notebook-btn">CLEAR NOTEBOOK</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table aria-label="Laboratory observation comparison table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Radius (cm)</th>
+              <th>Sides (N)</th>
+              <th>Measured Perimeter (cm)</th>
+              <th>Diameter (cm)</th>
+              <th>Ratio (P / D)</th>
+              <th>Observations</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="notebook-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:2.5rem;">Laboratory Reflection Questions</h3>
+      <div class="reflection-list">
+        <article class="reflection-item">
+          <strong>1. Does changing the radius change the ratio?</strong>
+          <p style="font-size:0.93rem; color:var(--text-muted); margin-top:0.4rem;"><em>Compare two trials with the same N but different radii.</em></p>
+        </article>
+        <article class="reflection-item">
+          <strong>2. What happens when the polygon has more sides?</strong>
+          <p style="font-size:0.93rem; color:var(--text-muted); margin-top:0.4rem;"><em>Observe how individual edge lengths and the total perimeter behave from N = 8 to N = 1024.</em></p>
+        </article>
+        <article class="reflection-item">
+          <strong>3. Why does the polygon perimeter approach the circumference?</strong>
+          <p style="font-size:0.93rem; color:var(--text-muted); margin-top:0.4rem;"><em>Consider the difference between each straight chord and its corresponding circular arc.</em></p>
+        </article>
+        <article class="reflection-item">
+          <strong>4. Does a finite experiment prove the exact mathematical value of π?</strong>
+          <p style="font-size:0.93rem; color:var(--text-muted); margin-top:0.4rem;"><em>Distinguish numerical approximation at finite N from an exact analytical limit.</em></p>
+        </article>
+        <article class="reflection-item">
+          <strong>5. Why is the concept of a limit important?</strong>
+          <p style="font-size:0.93rem; color:var(--text-muted); margin-top:0.4rem;"><em>Explain how lim[N→∞] N sin(π/N) bridges polygonal geometry and curved circles.</em></p>
+        </article>
+        <article class="reflection-item">
+          <strong>6. What is the difference between irrationality and normality?</strong>
+          <p style="font-size:0.93rem; color:var(--text-muted); margin-top:0.4rem;"><em>Why does non-repeating decimal expansion alone not guarantee every finite digit pattern appears?</em></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 10: FINAL SCIENTIFIC REFLECTION -->
+    <section id="reflection" aria-labelledby="final-title">
+      <div class="final-reflection">
+        <div class="section-tag">SECTION IX · FINAL SCIENTIFIC REFLECTION</div>
+        <h2 id="final-title" class="quote-lead">"We did not begin with π. We began with a circle."</h2>
+        <p>
+          Our investigation started with an observable geometric object, two measurable quantities — a straight diameter and a polygonal boundary — and a single division operation. Through increasingly refined approximations, we watched discrete straight segments converge toward a smooth curve, approaching a constant that was never programmed into the polygon's edges.
+        </p>
+        <p>
+          In the second laboratory, we turned from geometry to digits. A mathematical constant can unfold into an infinite decimal expansion containing sequences that carry deep personal meaning to us — a year, a date, a familiar code — even though the mathematical sequence itself has no knowledge of our personal meaning.
+        </p>
+        <p class="quote-close">"Mathematics describes. We investigate."</p>
+        <p style="margin-top:0.75rem; letter-spacing:0.12em; color:var(--text-muted); font-size:0.92rem;">
+          DRAVYA LABORATORIES &nbsp;·&nbsp; OBSERVE · DISTURB · CREATE
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    DRAVYA LABORATORIES · A FIELD OF POSSIBILITIES · EXPERIMENT DRV-MATH-001 · OBSERVE · DISTURB · CREATE
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. HISTORICAL INVESTIGATION DATA & INTERACTION
+      ========================================================= */
+      const historyMilestones = [
+        {
+          short: "Babylonia (~1900–1600 BCE)",
+          period: "c. 1900–1600 BCE",
+          who: "Old Babylonian Scribes (Mesopotamia)",
+          title: "Babylonian Approximations",
+          discovery: "Clay tablets from Susa and Babylonia record practical circle calculations using 3 as a rough ratio and a refined value of 25/8 = 3.125.",
+          importance: "Demonstrated early empirical recognition that a circle's perimeter is slightly greater than three times its diameter, enabling land surveying and construction."
+        },
+        {
+          short: "Ancient Egypt (~1650 BCE)",
+          period: "c. 1650 BCE",
+          who: "Ahmes · Rhind Mathematical Papyrus",
+          title: "Ancient Egyptian Mathematical Approaches",
+          discovery: "Problem 50 of the Rhind Papyrus computes the area of a circle by subtracting one-ninth of its diameter and squaring the result, effectively corresponding to (16/9)² ≈ 3.16049.",
+          importance: "Provided a reliable geometric rule for circular granaries and area measurements within roughly 0.6% of the true constant."
+        },
+        {
+          short: "Archimedes (~250 BCE)",
+          period: "c. 250 BCE",
+          who: "Archimedes of Syracuse",
+          title: "Archimedes and His Method of Polygons",
+          discovery: "By inscribing and circumscribing regular 96-sided polygons around a circle, Archimedes proved that 3 + 10/71 < π < 3 + 1/7 (approximately 3.1408 < π < 3.1429).",
+          importance: "Transformed π from an empirical estimate into a rigorously bounded mathematical constant using deductive geometry and the method of exhaustion."
+        },
+        {
+          short: "William Jones (1706)",
+          period: "1706 CE",
+          who: "William Jones (Wales)",
+          title: "Introduction of the Symbol π",
+          discovery: "In his book Synopsis Palmariorum Matheseos, Jones used the Greek letter π (from periphery / perimeter) to denote the ratio of circumference to diameter.",
+          importance: "Gave mathematics a dedicated, concise symbol for the constant instead of verbal phrases or fractional approximations."
+        },
+        {
+          short: "Leonhard Euler (1737–1748)",
+          period: "1737–1748 CE",
+          who: "Leonhard Euler",
+          title: "Popularisation of the Symbol π",
+          discovery: "Euler adopted π in his correspondence and landmark 1748 treatise Introductio in analysin infinitorum, connecting π to infinite series and complex exponentials.",
+          importance: "Standardized the notation across European mathematics and revealed deep links between circles, calculus, and analysis."
+        },
+        {
+          short: "Lambert (1761)",
+          period: "1761 CE",
+          who: "Johann Heinrich Lambert",
+          title: "Proof of Irrationality",
+          discovery: "Using a continued fraction expansion for tan(x), Lambert proved that whenever x is a non-zero rational number, tan(x) is irrational; since tan(π/4) = 1 is rational, π must be irrational.",
+          importance: "Ended any search for an exact fraction a/b equal to π and proved its decimal expansion never terminates or repeats periodically."
+        },
+        {
+          short: "Lindemann (1882)",
+          period: "1882 CE",
+          who: "Ferdinand von Lindemann",
+          title: "Proof of Transcendence",
+          discovery: "Building on Charles Hermite's work on e, Lindemann proved that e^(iπ) + 1 = 0 implies π cannot be the root of any non-zero polynomial with rational coefficients.",
+          importance: "Proved that squaring the circle using only an unmarked straightedge and compass is mathematically impossible."
+        },
+        {
+          short: "Modern Era (1949–Present)",
+          period: "1949 CE – Present",
+          who: "Electronic Computers & Chudnovsky-Class Algorithms",
+          title: "Modern Computational Calculations of π",
+          discovery: "From ENIAC's 2,037 digits in 1949 to modern computations exceeding 100 trillion digits, high-speed algorithms compute π to unprecedented precision.",
+          importance: "Provides benchmark stress tests for hardware and numerical algorithms, while reminding us that finite digits never alter the exact theoretical constant."
+        }
+      ];
+
+      let activeHistIdx = 0;
+      const timelineTabsEl = document.getElementById("timeline-tabs");
+
+      function renderTimeline(idx) {
+        activeHistIdx = idx;
+        const item = historyMilestones[idx];
+        document.getElementById("hist-who").textContent = item.who;
+        document.getElementById("hist-title").textContent = item.title;
+        document.getElementById("hist-period").textContent = item.period;
+        document.getElementById("hist-discovery").textContent = item.discovery;
+        document.getElementById("hist-importance").textContent = item.importance;
+
+        Array.from(timelineTabsEl.children).forEach((btn, i) => {
+          btn.setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+        document.getElementById("hist-prev").disabled = idx === 0;
+        document.getElementById("hist-next").disabled = idx === historyMilestones.length - 1;
+      }
+
+      historyMilestones.forEach((m, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "timeline-node";
+        btn.setAttribute("role", "tab");
+        btn.textContent = m.short;
+        btn.addEventListener("click", () => renderTimeline(i));
+        timelineTabsEl.appendChild(btn);
+      });
+
+      document.getElementById("hist-prev").addEventListener("click", () => {
+        if (activeHistIdx > 0) renderTimeline(activeHistIdx - 1);
+      });
+      document.getElementById("hist-next").addEventListener("click", () => {
+        if (activeHistIdx < historyMilestones.length - 1) renderTimeline(activeHistIdx + 1);
+      });
+      renderTimeline(0);
+
+      /* =========================================================
+         2. MATHEMATICAL FOUNDATION — EQUATIONS DATA
+      ========================================================= */
+      const equationsData = [
+        {
+          category: "EUCLIDEAN GEOMETRY · BOUNDARY",
+          name: "Circle Circumference",
+          formula: "C = 2πr",
+          vars: [
+            "C — Circumference (total arc length around the circle)",
+            "π — Mathematical constant (≈ 3.14159265...)",
+            "r — Radius (distance from centre to boundary)"
+          ],
+          describes: "Relates the perimeter of a circle linearly to its radius, derived directly from π = C / D and D = 2r.",
+          physics: "Used in wheel rotations, orbital path lengths, gear ratios, and converting linear speed to angular velocity (v = ωr).",
+          intuition: "Walking once around a circle covers slightly more than six radius-lengths (about 6.283r), regardless of whether the circle is a coin or a planet."
+        },
+        {
+          category: "EUCLIDEAN GEOMETRY · SPAN",
+          name: "Diameter",
+          formula: "D = 2r",
+          vars: [
+            "D — Diameter (longest chord passing through the circle's centre)",
+            "r — Radius (half-span from centre to boundary)"
+          ],
+          describes: "Defines the full width of a circle as twice its radius.",
+          physics: "Essential in optics (aperture diameter), pipe flow engineering, and mechanical tolerances where width is measured directly across an object.",
+          intuition: "A straight line passing through the centre travels one radius to the centre and a second radius out to the opposite side."
+        },
+        {
+          category: "EUCLIDEAN GEOMETRY · SURFACE",
+          name: "Area of a Circle",
+          formula: "A = πr²",
+          vars: [
+            "A — Enclosed two-dimensional area",
+            "π — Ratio of circumference to diameter",
+            "r — Radius of the circle"
+          ],
+          describes: "Measures the surface enclosed within a circle by integrating concentric rings of circumference 2πx from x = 0 to r.",
+          physics: "Appears in beam cross-sections, gravitational/electromagnetic flux through circular apertures, and fluid pipe cross-sectional area.",
+          intuition: "Unrolling a circle into thin concentric rings and stacking them forms a triangle of base 2πr and height r, whose area is ½(2πr)(r) = πr²."
+        },
+        {
+          category: "SOLID GEOMETRY · 3D SPACE",
+          name: "Volume of a Sphere",
+          formula: "V = (4/3)πr³",
+          vars: [
+            "V — Three-dimensional volume enclosed by a sphere",
+            "π — Circle constant",
+            "r — Radius of the sphere"
+          ],
+          describes: "Gives the exact volume of a sphere by integrating circular cross-sections π(r² − x²) from −r to +r.",
+          physics: "Governs planetary volumes, droplet physics, stellar interiors, and inverse-square law flux calculations in astrophysics.",
+          intuition: "A sphere can be imagined as countless thin pyramids meeting at its centre, with total surface area 4πr² and height r: V = (1/3)(4πr²)(r)."
+        },
+        {
+          category: "TRIGONOMETRY · PERIODICITY",
+          name: "Full-Cycle Sine Identity",
+          formula: "sin(2π) = 0",
+          vars: [
+            "sin — Sine function (vertical coordinate on the unit circle)",
+            "2π — One complete revolution in radians (360°)"
+          ],
+          describes: "States that after one full rotation of 2π radians around the unit circle, the vertical coordinate returns to zero.",
+          physics: "Underpins alternating current, acoustic waves, harmonic oscillators, and Fourier decomposition of periodic signals.",
+          intuition: "Walking once completely around a circular track brings you back to your exact starting height."
+        },
+        {
+          category: "COMPLEX ANALYSIS · UNIFICATION",
+          name: "Euler's Identity",
+          formula: "e^(iπ) + 1 = 0",
+          vars: [
+            "e — Base of the natural logarithm (≈ 2.71828)",
+            "i — Imaginary unit (i² = −1)",
+            "π — Circle constant",
+            "1, 0 — Multiplicative and additive identities"
+          ],
+          describes: "Special case of Euler's formula e^(iθ) = cos(θ) + i sin(θ) evaluated at θ = π, uniting five fundamental constants.",
+          physics: "Central to quantum mechanics, electrical impedance, signal processing, and wave phasor analysis.",
+          intuition: "Multiplying by e^(iπ) rotates a point on the unit circle by half a turn (π radians) from +1 to −1; adding 1 returns it to 0."
+        },
+        {
+          category: "PROBABILITY & STATISTICS · NORMALIZATION",
+          name: "Gaussian Distribution",
+          formula: "f(x) = 1 / √(2πσ²) × e^(-(x − μ)² / (2σ²))",
+          vars: [
+            "f(x) — Probability density at value x",
+            "μ — Mean (centre of the distribution)",
+            "σ — Standard deviation (spread)",
+            "π — Normalization factor from the Gaussian integral ∫e^(−u²)du = √π"
+          ],
+          describes: "Defines the normal (bell-curve) probability density function, normalized so total probability equals 1.",
+          physics: "Describes measurement noise, thermal velocity distributions, diffusion, and statistical inference across all experimental sciences.",
+          intuition: "Because squaring a bell curve in two dimensions creates circular symmetry, polar integration introduces π into the normalization constant."
+        }
+      ];
+
+      const eqTabsEl = document.getElementById("eq-tabs");
+      function renderEquation(idx) {
+        const eq = equationsData[idx];
+        document.getElementById("eq-category").textContent = eq.category;
+        document.getElementById("eq-name").textContent = eq.name;
+        document.getElementById("eq-formula").textContent = eq.formula;
+        document.getElementById("eq-describes").textContent = eq.describes;
+        document.getElementById("eq-physics").textContent = eq.physics;
+        document.getElementById("eq-intuition").textContent = eq.intuition;
+
+        const varsEl = document.getElementById("eq-vars");
+        varsEl.innerHTML = "";
+        eq.vars.forEach((v) => {
+          const li = document.createElement("li");
+          li.textContent = v;
+          varsEl.appendChild(li);
+        });
+
+        Array.from(eqTabsEl.children).forEach((btn, i) => {
+          btn.setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+      }
+
+      equationsData.forEach((eq, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "eq-tab-btn";
+        btn.setAttribute("role", "tab");
+        btn.textContent = eq.name;
+        btn.addEventListener("click", () => renderEquation(i));
+        eqTabsEl.appendChild(btn);
+      });
+      renderEquation(0);
+
+      /* =========================================================
+         3. MAIN EXPERIMENT — EUCLIDEAN POLYGON MEASUREMENT
+      ========================================================= */
+      const piCanvas = document.getElementById("pi-canvas");
+      const piCtx = piCanvas.getContext("2d");
+      const radiusSlider = document.getElementById("radius-slider");
+      const radiusDisplay = document.getElementById("radius-display");
+      const sidesDisplay = document.getElementById("sides-display");
+      const sidesButtons = document.querySelectorAll("#sides-buttons .side-btn");
+      const startMeasureBtn = document.getElementById("start-measure-btn");
+      const resetMeasureBtn = document.getElementById("reset-measure-btn");
+      const geomStatusBadge = document.getElementById("geom-status-badge");
+
+      let currentRadiusCm = 5.0;
+      let currentSides = 16;
+      let animFrameId = null;
+      let lastMeasuredResult = null;
+
+      function computePolygonVertices(rCm, N) {
+        const vertices = [];
+        for (let k = 0; k < N; k++) {
+          const theta = (2 * Math.PI * k) / N;
+          vertices.push({
+            x: rCm * Math.cos(theta),
+            y: rCm * Math.sin(theta)
+          });
+        }
+        return vertices;
+      }
+
+      function drawMeasurementScene(rCm, N, tracedEdgesCount, partialProgress) {
+        const w = piCanvas.width;
+        const h = piCanvas.height;
+        piCtx.clearRect(0, 0, w, h);
+
+        // Background grid
+        piCtx.strokeStyle = "rgba(59, 130, 246, 0.10)";
+        piCtx.lineWidth = 1;
+        for (let x = 0; x <= w; x += 40) {
+          piCtx.beginPath();
+          piCtx.moveTo(x, 0);
+          piCtx.lineTo(x, h);
+          piCtx.stroke();
+        }
+        for (let y = 0; y <= h; y += 40) {
+          piCtx.beginPath();
+          piCtx.moveTo(0, y);
+          piCtx.lineTo(w, y);
+          piCtx.stroke();
+        }
+
+        const cx = w / 2;
+        const cy = h / 2;
+        // Calibrated scale: 10 cm fits comfortably within half-height (225 px)
+        const pxPerCm = 21.5;
+        const rPx = rCm * pxPerCm;
+
+        // Circle circumference
+        piCtx.beginPath();
+        piCtx.arc(cx, cy, rPx, 0, 2 * Math.PI);
+        piCtx.strokeStyle = "#3b82f6";
+        piCtx.lineWidth = 2;
+        piCtx.stroke();
+
+        // Diameter line (horizontal through centre)
+        piCtx.beginPath();
+        piCtx.moveTo(cx - rPx, cy);
+        piCtx.lineTo(cx + rPx, cy);
+        piCtx.strokeStyle = "rgba(224, 122, 56, 0.75)";
+        piCtx.setLineDash([6, 4]);
+        piCtx.lineWidth = 1.6;
+        piCtx.stroke();
+        piCtx.setLineDash([]);
+
+        // Radius line (angled at -45 deg for visibility)
+        const rx = cx + rPx * Math.cos(-Math.PI / 4);
+        const ry = cy + rPx * Math.sin(-Math.PI / 4);
+        piCtx.beginPath();
+        piCtx.moveTo(cx, cy);
+        piCtx.lineTo(rx, ry);
+        piCtx.strokeStyle = "#e07a38";
+        piCtx.lineWidth = 1.8;
+        piCtx.stroke();
+
+        // Centre point
+        piCtx.beginPath();
+        piCtx.arc(cx, cy, 4, 0, 2 * Math.PI);
+        piCtx.fillStyle = "#e07a38";
+        piCtx.fill();
+
+        // Labels
+        piCtx.font = '14px "Times New Roman", Times, serif';
+        piCtx.fillStyle = "#e8eef7";
+        piCtx.fillText(`r = ${rCm.toFixed(1)} cm`, (cx + rx) / 2 + 6, (cy + ry) / 2 - 6);
+        piCtx.fillStyle = "#e07a38";
+        piCtx.fillText(`D = ${(2 * rCm).toFixed(1)} cm`, cx - rPx + 10, cy + 18);
+
+        // Inscribed polygon outline (faint)
+        const verts = computePolygonVertices(rCm, N);
+        piCtx.beginPath();
+        verts.forEach((v, i) => {
+          const px = cx + v.x * pxPerCm;
+          const py = cy + v.y * pxPerCm;
+          if (i === 0) piCtx.moveTo(px, py);
+          else piCtx.lineTo(px, py);
+        });
+        piCtx.closePath();
+        piCtx.strokeStyle = "rgba(34, 211, 238, 0.28)";
+        piCtx.lineWidth = 1.2;
+        piCtx.stroke();
+
+        // Traced edges (bright cyan)
+        if (tracedEdgesCount > 0) {
+          piCtx.beginPath();
+          for (let i = 0; i < tracedEdgesCount; i++) {
+            const v1 = verts[i];
+            const v2 = verts[(i + 1) % N];
+            piCtx.moveTo(cx + v1.x * pxPerCm, cy + v1.y * pxPerCm);
+            piCtx.lineTo(cx + v2.x * pxPerCm, cy + v2.y * pxPerCm);
+          }
+          if (partialProgress > 0 && tracedEdgesCount < N) {
+            const v1 = verts[tracedEdgesCount];
+            const v2 = verts[(tracedEdgesCount + 1) % N];
+            const ix = v1.x + (v2.x - v1.x) * partialProgress;
+            const iy = v1.y + (v2.y - v1.y) * partialProgress;
+            piCtx.moveTo(cx + v1.x * pxPerCm, cy + v1.y * pxPerCm);
+            piCtx.lineTo(cx + ix * pxPerCm, cy + iy * pxPerCm);
+          }
+          piCtx.strokeStyle = "#22d3ee";
+          piCtx.lineWidth = 2.4;
+          piCtx.stroke();
+        }
+      }
+
+      function resetMeasurement() {
+        if (animFrameId) {
+          cancelAnimationFrame(animFrameId);
+          animFrameId = null;
+        }
+        geomStatusBadge.textContent = "READY";
+        document.getElementById("readout-edges").textContent = `0 / ${currentSides}`;
+        document.getElementById("readout-diameter").textContent = `${(2 * currentRadiusCm).toFixed(6)} cm`;
+        document.getElementById("readout-perimeter").textContent = "—";
+        document.getElementById("readout-ratio").textContent = "—";
+        document.getElementById("readout-pi-approx").textContent = "—";
+        document.getElementById("readout-error").textContent = "—";
+        drawMeasurementScene(currentRadiusCm, currentSides, 0, 0);
+      }
+
+      function runMeasurement() {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+
+        const rCm = currentRadiusCm;
+        const N = currentSides;
+        const D = 2 * rCm;
+        const verts = computePolygonVertices(rCm, N);
+
+        // Precompute individual Euclidean edge lengths (not using circumference formula!)
+        const edgeLengths = [];
+        for (let i = 0; i < N; i++) {
+          const v1 = verts[i];
+          const v2 = verts[(i + 1) % N];
+          const dist = Math.hypot(v2.x - v1.x, v2.y - v1.y);
+          edgeLengths.push(dist);
+        }
+
+        const durationMs = 1500;
+        const startTime = performance.now();
+        geomStatusBadge.textContent = "MEASURING...";
+
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / durationMs);
+          const exactEdges = t * N;
+          const completed = Math.floor(exactEdges);
+          const partial = exactEdges - completed;
+
+          let runningPerimeter = 0;
+          for (let i = 0; i < completed; i++) {
+            runningPerimeter += edgeLengths[i];
+          }
+          if (completed < N) {
+            runningPerimeter += edgeLengths[completed] * partial;
+          }
+
+          const ratio = runningPerimeter / D;
+          document.getElementById("readout-edges").textContent = `${completed} / ${N}`;
+          document.getElementById("readout-diameter").textContent = `${D.toFixed(6)} cm`;
+          document.getElementById("readout-perimeter").textContent = `${runningPerimeter.toFixed(6)} cm`;
+          document.getElementById("readout-ratio").textContent = ratio.toFixed(8);
+          document.getElementById("readout-pi-approx").textContent = ratio.toFixed(8);
+          document.getElementById("readout-error").textContent = (Math.PI - ratio).toFixed(8);
+
+          drawMeasurementScene(rCm, N, completed, partial);
+
+          if (t < 1) {
+            animFrameId = requestAnimationFrame(step);
+          } else {
+            animFrameId = null;
+            geomStatusBadge.textContent = "COMPLETE";
+            const finalP = edgeLengths.reduce((acc, v) => acc + v, 0);
+            const finalRatio = finalP / D;
+            lastMeasuredResult = {
+              radius: rCm,
+              sides: N,
+              perimeter: finalP,
+              diameter: D,
+              ratio: finalRatio
+            };
+          }
+        }
+
+        animFrameId = requestAnimationFrame(step);
+      }
+
+      radiusSlider.addEventListener("input", (e) => {
+        currentRadiusCm = parseFloat(e.target.value);
+        radiusDisplay.textContent = `${currentRadiusCm.toFixed(1)} cm`;
+        resetMeasurement();
+      });
+
+      sidesButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentSides = parseInt(btn.dataset.sides, 10);
+          sidesDisplay.textContent = `${currentSides} sides`;
+          sidesButtons.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          resetMeasurement();
+        });
+      });
+
+      startMeasureBtn.addEventListener("click", runMeasurement);
+      resetMeasureBtn.addEventListener("click", resetMeasurement);
+      resetMeasurement();
+
+      /* =========================================================
+         4. ADDITIONAL EXPERIMENT — ARCHIMEDES' METHOD OF EXHAUSTION
+      ========================================================= */
+      const exhCanvas = document.getElementById("exhaustion-canvas");
+      const exhCtx = exhCanvas.getContext("2d");
+      const exhSlider = document.getElementById("exh-slider");
+      const exhSidesList = [6, 12, 24, 48, 96, 192, 384];
+      let exhAnimTimer = null;
+
+      function updateExhaustion(N) {
+        document.getElementById("exh-n-display").textContent = N;
+        document.getElementById("exh-sides-badge").textContent = `N = ${N} SIDES`;
+
+        const w = exhCanvas.width;
+        const h = exhCanvas.height;
+        exhCtx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const rCm = 5.0;
+        const D = 2 * rCm;
+        const rPx = 145;
+
+        // Inscribed vertices (radius rCm) and Circumscribed vertices (radius rCm / cos(pi/N))
+        const rOutCm = rCm / Math.cos(Math.PI / N);
+
+        let pIn = 0;
+        let pOut = 0;
+        const inVerts = [];
+        const outVerts = [];
+
+        for (let k = 0; k < N; k++) {
+          const thetaIn = (2 * Math.PI * k) / N;
+          const thetaOut = thetaIn + Math.PI / N;
+          inVerts.push({ x: rCm * Math.cos(thetaIn), y: rCm * Math.sin(thetaIn) });
+          outVerts.push({ x: rOutCm * Math.cos(thetaOut), y: rOutCm * Math.sin(thetaOut) });
+        }
+
+        for (let i = 0; i < N; i++) {
+          const a1 = inVerts[i];
+          const a2 = inVerts[(i + 1) % N];
+          pIn += Math.hypot(a2.x - a1.x, a2.y - a1.y);
+
+          const b1 = outVerts[i];
+          const b2 = outVerts[(i + 1) % N];
+          pOut += Math.hypot(b2.x - b1.x, b2.y - b1.y);
+        }
+
+        // Draw Circumscribed Polygon (orange)
+        exhCtx.beginPath();
+        outVerts.forEach((v, i) => {
+          const px = cx + (v.x / rCm) * rPx;
+          const py = cy + (v.y / rCm) * rPx;
+          if (i === 0) exhCtx.moveTo(px, py);
+          else exhCtx.lineTo(px, py);
+        });
+        exhCtx.closePath();
+        exhCtx.strokeStyle = "#e07a38";
+        exhCtx.lineWidth = 2;
+        exhCtx.stroke();
+
+        // Draw Circle (blue)
+        exhCtx.beginPath();
+        exhCtx.arc(cx, cy, rPx, 0, 2 * Math.PI);
+        exhCtx.strokeStyle = "#3b82f6";
+        exhCtx.lineWidth = 2.2;
+        exhCtx.stroke();
+
+        // Draw Inscribed Polygon (cyan)
+        exhCtx.beginPath();
+        inVerts.forEach((v, i) => {
+          const px = cx + (v.x / rCm) * rPx;
+          const py = cy + (v.y / rCm) * rPx;
+          if (i === 0) exhCtx.moveTo(px, py);
+          else exhCtx.lineTo(px, py);
+        });
+        exhCtx.closePath();
+        exhCtx.strokeStyle = "#22d3ee";
+        exhCtx.lineWidth = 2;
+        exhCtx.stroke();
+
+        const low = pIn / D;
+        const high = pOut / D;
+        document.getElementById("exh-pin").textContent = `${pIn.toFixed(6)} cm`;
+        document.getElementById("exh-pout").textContent = `${pOut.toFixed(6)} cm`;
+        document.getElementById("exh-low").textContent = low.toFixed(7);
+        document.getElementById("exh-high").textContent = high.toFixed(7);
+        document.getElementById("exh-bracket").textContent = `${low.toFixed(5)} < π < ${high.toFixed(5)}`;
+      }
+
+      exhSlider.addEventListener("input", (e) => {
+        if (exhAnimTimer) {
+          clearInterval(exhAnimTimer);
+          exhAnimTimer = null;
+        }
+        updateExhaustion(exhSidesList[parseInt(e.target.value, 10)]);
+      });
+
+      document.getElementById("exh-animate-btn").addEventListener("click", () => {
+        if (exhAnimTimer) clearInterval(exhAnimTimer);
+        let step = 0;
+        exhSlider.value = 0;
+        updateExhaustion(exhSidesList[0]);
+        exhAnimTimer = setInterval(() => {
+          step++;
+          if (step >= exhSidesList.length) {
+            clearInterval(exhAnimTimer);
+            exhAnimTimer = null;
+            return;
+          }
+          exhSlider.value = step;
+          updateExhaustion(exhSidesList[step]);
+        }, 700);
+      });
+
+      document.getElementById("exh-reset-btn").addEventListener("click", () => {
+        if (exhAnimTimer) {
+          clearInterval(exhAnimTimer);
+          exhAnimTimer = null;
+        }
+        exhSlider.value = 0;
+        updateExhaustion(exhSidesList[0]);
+      });
+
+      updateExhaustion(exhSidesList[0]);
+
+      /* =========================================================
+         5. SECOND EXPERIMENT — LIVE π DIGIT SEARCH (api.pi.delivery)
+      ========================================================= */
+      const searchForm = document.getElementById("pi-search-form");
+      const seqInput = document.getElementById("search-seq-input");
+      const depthSelect = document.getElementById("search-depth-select");
+      const startSearchBtn = document.getElementById("start-search-btn");
+      const stopSearchBtn = document.getElementById("stop-search-btn");
+      const progressBar = document.getElementById("search-progress-bar");
+      const statusText = document.getElementById("search-status-text");
+      const digitsCounter = document.getElementById("search-digits-counter");
+      const reportBox = document.getElementById("search-report-box");
+      const reportHeadline = document.getElementById("report-headline");
+      const reportDetails = document.getElementById("report-details");
+      const copyReportBtn = document.getElementById("copy-report-btn");
+      const copyFeedback = document.getElementById("copy-feedback");
+
+      let searchAbortController = null;
+      let latestPlainReport = "";
+
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          seqInput.value = btn.dataset.seq;
+          seqInput.focus();
+        });
+      });
+
+      function showSearchReport(type, headline, htmlDetails, plainText) {
+        reportBox.style.display = "block";
+        reportHeadline.className = `report-status ${type}`;
+        reportHeadline.textContent = headline;
+        reportDetails.innerHTML = htmlDetails;
+        latestPlainReport = plainText;
+        copyFeedback.textContent = "";
+      }
+
+      async function performPiSearch(sequence, maxDigits) {
+        const batchSize = 1000;
+        const overlapLen = Math.max(0, sequence.length - 1);
+        let start = 0;
+        let tail = "";
+        let tailStartPos = 0;
+        let totalExamined = 0;
+
+        searchAbortController = new AbortController();
+        startSearchBtn.disabled = true;
+        stopSearchBtn.disabled = false;
+        reportBox.style.display = "none";
+        progressBar.style.width = "0%";
+        statusText.textContent = "Connecting to https://api.pi.delivery/v1/pi ...";
+        digitsCounter.textContent = `0 / ${maxDigits.toLocaleString()} digits examined`;
+
+        try {
+          while (start < maxDigits) {
+            const count = Math.min(batchSize, maxDigits - start);
+            const url = `https://api.pi.delivery/v1/pi?start=${start}&numberOfDigits=${count}`;
+            statusText.textContent = `Fetching digits ${start.toLocaleString()} – ${(start + count - 1).toLocaleString()}...`;
+
+            const response = await fetch(url, { signal: searchAbortController.signal });
+            if (!response.ok) {
+              throw new Error(`API returned HTTP ${response.status}`);
+            }
+            const data = await response.json();
+            if (!data || typeof data.content !== "string" || data.content.length === 0) {
+              throw new Error("API response did not contain valid digit content.");
+            }
+
+            const chunk = data.content;
+            totalExamined = start + chunk.length;
+            const buffer = tail + chunk;
+            const bufferStartPos = tail.length > 0 ? tailStartPos : start;
+
+            const matchOffset = buffer.indexOf(sequence);
+            const pct = Math.min(100, (totalExamined / maxDigits) * 100);
+            progressBar.style.width = `${pct.toFixed(1)}%`;
+            digitsCounter.textContent = `${totalExamined.toLocaleString()} / ${maxDigits.toLocaleString()} digits examined`;
+
+            if (matchOffset !== -1) {
+              const absolutePos = bufferStartPos + matchOffset;
+              const contextBeforeStart = Math.max(0, matchOffset - 18);
+              const contextAfterEnd = Math.min(buffer.length, matchOffset + sequence.length + 18);
+              const beforeStr = buffer.slice(contextBeforeStart, matchOffset);
+              const matchStr = buffer.slice(matchOffset, matchOffset + sequence.length);
+              const afterStr = buffer.slice(matchOffset + sequence.length, contextAfterEnd);
+
+              statusText.textContent = "Search complete: match located.";
+              const html = `
+                <div class="readout-row"><span class="readout-key">SUBMITTED NUMBER</span><span class="readout-val">${sequence}</span></div>
+                <div class="readout-row"><span class="readout-key">POSITION IN π</span><span class="readout-val highlight-orange">${absolutePos.toLocaleString()}</span></div>
+                <div class="readout-row"><span class="readout-key">DIGITS EXAMINED</span><span class="readout-val">${totalExamined.toLocaleString()}</span></div>
+                <div class="readout-row"><span class="readout-key">SEQUENCE LENGTH</span><span class="readout-val">${sequence.length}</span></div>
+                <div style="margin-top:0.85rem;">
+                  <span class="readout-key">SURROUNDING DIGITS (Position 0 = integer digit 3)</span>
+                  <div class="surrounding-digits">...${beforeStr}<span class="match-highlight">${matchStr}</span>${afterStr}...</div>
+                </div>
+              `;
+              const plain = [
+                "DRAVYA LABORATORIES — EXPERIMENT DRV-MATH-001",
+                "SEQUENCE DETECTED",
+                `SUBMITTED NUMBER: ${sequence}`,
+                `POSITION IN π: ${absolutePos}`,
+                `DIGITS EXAMINED: ${totalExamined}`,
+                `SEQUENCE LENGTH: ${sequence.length}`,
+                `SURROUNDING DIGITS: ...${beforeStr}[${matchStr}]${afterStr}...`,
+                "(Position convention: Position 0 = integer digit 3; Position 1 = first digit after decimal point)"
+              ].join("\n");
+
+              showSearchReport("found", "SEQUENCE DETECTED", html, plain);
+              return;
+            }
+
+            // Maintain overlap across batch boundaries
+            if (overlapLen > 0) {
+              tail = buffer.slice(-overlapLen);
+              tailStartPos = totalExamined - tail.length;
+            } else {
+              tail = "";
+            }
+            start += chunk.length;
+          }
+
+          statusText.textContent = "Search complete: depth limit reached without match.";
+          const html = `
+            <div class="readout-row"><span class="readout-key">SUBMITTED NUMBER</span><span class="readout-val">${sequence}</span></div>
+            <div class="readout-row"><span class="readout-key">DIGITS EXAMINED</span><span class="readout-val">${totalExamined.toLocaleString()}</span></div>
+            <p style="margin-top:0.85rem; margin-bottom:0;">
+              <em>This does not prove the sequence is absent from π; it only shows the sequence does not occur within the first ${totalExamined.toLocaleString()} digits examined.</em>
+            </p>
+          `;
+          const plain = [
+            "DRAVYA LABORATORIES — EXPERIMENT DRV-MATH-001",
+            "SEQUENCE NOT FOUND WITHIN THE SEARCHED REGION.",
+            `SUBMITTED NUMBER: ${sequence}`,
+            `DIGITS EXAMINED: ${totalExamined}`,
+            "Note: This does not prove the sequence is absent from π."
+          ].join("\n");
+          showSearchReport("not-found", "SEQUENCE NOT FOUND WITHIN THE SEARCHED REGION.", html, plain);
+        } catch (err) {
+          if (err.name === "AbortError") {
+            statusText.textContent = "Search aborted by investigator.";
+            showSearchReport(
+              "not-found",
+              "SEARCH STOPPED BY INVESTIGATOR",
+              `<p style="margin:0;">Examined ${totalExamined.toLocaleString()} digits before cancellation.</p>`,
+              `SEARCH STOPPED BY INVESTIGATOR\nDIGITS EXAMINED: ${totalExamined}`
+            );
+          } else {
+            statusText.textContent = "Network or API error encountered.";
+            showSearchReport(
+              "error",
+              "API RETRIEVAL ERROR",
+              `<p style="margin:0;">Could not retrieve live digits from <code>https://api.pi.delivery/v1/pi</code> (${err.message}). No simulated results were generated.</p>`,
+              `API RETRIEVAL ERROR: ${err.message}`
+            );
+          }
+        } finally {
+          startSearchBtn.disabled = false;
+          stopSearchBtn.disabled = true;
+          searchAbortController = null;
+        }
+      }
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = seqInput.value.trim();
+        if (!/^\d+$/.test(raw)) {
+          showSearchReport(
+            "error",
+            "INVALID INPUT",
+            "<p style='margin:0;'>Please enter digits 0–9 only (no spaces, decimals, or letters).</p>",
+            "INVALID INPUT"
+          );
+          return;
+        }
+        const depth = parseInt(depthSelect.value, 10);
+        performPiSearch(raw, depth);
+      });
+
+      stopSearchBtn.addEventListener("click", () => {
+        if (searchAbortController) searchAbortController.abort();
+      });
+
+      copyReportBtn.addEventListener("click", async () => {
+        if (!latestPlainReport) return;
+        try {
+          await navigator.clipboard.writeText(latestPlainReport);
+          copyFeedback.textContent = "Report copied to clipboard.";
+        } catch {
+          copyFeedback.textContent = "Clipboard access unavailable in this browser context.";
+        }
+      });
+
+      /* =========================================================
+         6. LABORATORY NOTEBOOK — LOCALSTORAGE & CSV EXPORT
+      ========================================================= */
+      const STORAGE_KEY = "dravya_drv_math_001_notebook_v1";
+      const nbForm = document.getElementById("notebook-form");
+      const nbTbody = document.getElementById("notebook-tbody");
+
+      function loadObservations() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveObservations(rows) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      }
+
+      function renderNotebook() {
+        const rows = loadObservations();
+        nbTbody.innerHTML = "";
+        if (rows.length === 0) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td colspan="8" style="color:var(--text-muted); font-style:italic;">No observations recorded yet. Run the geometry experiment above and click "LOAD CURRENT EXPERIMENT VALUES" or enter a trial manually.</td>`;
+          nbTbody.appendChild(tr);
+          return;
+        }
+
+        rows.forEach((row, idx) => {
+          const tr = document.createElement("tr");
+          const cells = [
+            String(idx + 1),
+            String(row.radius),
+            String(row.sides),
+            String(row.perimeter),
+            String(row.diameter),
+            String(row.ratio),
+            row.notes || "—"
+          ];
+          cells.forEach((val) => {
+            const td = document.createElement("td");
+            td.className = "tabular";
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+          const actionTd = document.createElement("td");
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn";
+          delBtn.style.padding = "0.25rem 0.55rem";
+          delBtn.style.fontSize = "0.82rem";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => {
+            const updated = loadObservations().filter((_, i) => i !== idx);
+            saveObservations(updated);
+            renderNotebook();
+          });
+          actionTd.appendChild(delBtn);
+          tr.appendChild(actionTd);
+          nbTbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("load-current-exp-btn").addEventListener("click", () => {
+        if (!lastMeasuredResult) {
+          const rCm = currentRadiusCm;
+          const N = currentSides;
+          const verts = computePolygonVertices(rCm, N);
+          let p = 0;
+          for (let i = 0; i < N; i++) {
+            const v1 = verts[i];
+            const v2 = verts[(i + 1) % N];
+            p += Math.hypot(v2.x - v1.x, v2.y - v1.y);
+          }
+          const d = 2 * rCm;
+          document.getElementById("nb-radius").value = rCm.toFixed(1);
+          document.getElementById("nb-sides").value = N;
+          document.getElementById("nb-perimeter").value = p.toFixed(6);
+          document.getElementById("nb-diameter").value = d.toFixed(6);
+          document.getElementById("nb-ratio").value = (p / d).toFixed(8);
+        } else {
+          document.getElementById("nb-radius").value = lastMeasuredResult.radius.toFixed(1);
+          document.getElementById("nb-sides").value = lastMeasuredResult.sides;
+          document.getElementById("nb-perimeter").value = lastMeasuredResult.perimeter.toFixed(6);
+          document.getElementById("nb-diameter").value = lastMeasuredResult.diameter.toFixed(6);
+          document.getElementById("nb-ratio").value = lastMeasuredResult.ratio.toFixed(8);
+        }
+      });
+
+      nbForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entry = {
+          radius: document.getElementById("nb-radius").value.trim(),
+          sides: document.getElementById("nb-sides").value.trim(),
+          perimeter: document.getElementById("nb-perimeter").value.trim(),
+          diameter: document.getElementById("nb-diameter").value.trim(),
+          ratio: document.getElementById("nb-ratio").value.trim(),
+          notes: document.getElementById("nb-notes").value.trim()
+        };
+        const rows = loadObservations();
+        rows.push(entry);
+        saveObservations(rows);
+        nbForm.reset();
+        renderNotebook();
+      });
+
+      document.getElementById("clear-notebook-btn").addEventListener("click", () => {
+        saveObservations([]);
+        renderNotebook();
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        const rows = loadObservations();
+        const headers = ["Trial", "Radius_cm", "Sides_N", "Measured_Perimeter_cm", "Diameter_cm", "Calculated_Ratio", "Observations"];
+        const escapeCsv = (val) => `"${String(val).replace(/"/g, '""')}"`;
+        const lines = [headers.join(",")];
+        rows.forEach((r, idx) => {
+          lines.push([
+            idx + 1,
+            escapeCsv(r.radius),
+            escapeCsv(r.sides),
+            escapeCsv(r.perimeter),
+            escapeCsv(r.diameter),
+            escapeCsv(r.ratio),
+            escapeCsv(r.notes || "")
+          ].join(","));
+        });
+        const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "dravya-drv-math-001-observations.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      renderNotebook();
+    })();
+  </script>
+</body>
+</html>
