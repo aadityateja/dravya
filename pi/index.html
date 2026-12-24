@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Story of π — DRAVYA LABORATORIES</title>
+  <meta name="description" content="An immersive mathematical laboratory: encounter a circle, measure it, discover π, and search its infinite digits." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#opening">Skip to the story</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div id="math-drift" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <aside class="journey-rail" aria-label="Place in the story">
+    <a href="#opening" data-chapter="opening" title="What is π?">I</a>
+    <a href="#laboratory" data-chapter="laboratory" title="Circle laboratory">II</a>
+    <a href="#constant" data-chapter="constant" title="The constant">III</a>
+    <a href="#infinite" data-chapter="infinite" title="Infinite expansion">IV</a>
+    <a href="#search" data-chapter="search" title="Search inside π">V</a>
+    <a href="#human" data-chapter="human" title="Recognition">VI</a>
+    <a href="#return" data-chapter="return" title="Return">VII</a>
+  </aside>
+  <header class="lab-mark">
+    <p>DRAVYA LABORATORIES</p>
+    <p>A FIELD OF POSSIBILITIES</p>
+  </header>
+  <main>
+    <section id="opening" class="chapter hero" data-reveal>
+      <p class="chapter-index">Chapter I</p>
+      <div class="pi-monument" aria-hidden="true">π</div>
+      <h1>A NUMBER THAT CONNECTS EVERY CIRCLE.</h1>
+      <p class="question">What happens when we divide the circumference of a circle by its diameter?</p>
+      <p class="lede">Someone has drawn a circle. Not a special circle. Any circle. We are going to measure it, as if we had never been told what we would find.</p>
+      <div class="eq-block" role="img" aria-label="Pi equals C over D">
+        <span class="sym italic">π</span>
+        <span class="op">=</span>
+        <span class="frac">
+          <span class="num italic">C</span>
+          <span class="den italic">D</span>
+        </span>
+      </div>
+      <ul class="legend">
+        <li><span class="italic">C</span> — circumference of a circle</li>
+        <li><span class="italic">D</span> — diameter of a circle</li>
+      </ul>
+      <p>π is the ratio of a circle’s circumference to its diameter. Change the size of the circle and both lengths change together. Their ratio does not. The same number returns, again and again.</p>
+      <p>Its approximate value is</p>
+      <p class="digits-line italic">π ≈ 3.141592653589793…</p>
+      <p>The digits continue without end, and they never settle into a repeating block. That strangeness can wait. First: the circle.</p>
+      <a class="enter" href="#laboratory">Enter the circle laboratory</a>
+    </section>
+    <div class="quantum-veil" aria-hidden="true">
+      <svg viewBox="0 0 1200 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="qg1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#163d28" stop-opacity="0" />
+            <stop offset="40%" stop-color="#4adf8a" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#163d28" stop-opacity="0" />
+          </linearGradient>
+          <filter id="qblur" x="-20%" y="-80%" width="140%" height="260%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+        <path class="wave a" d="M0,90 C150,20 300,160 450,90 S750,20 900,90 1050,160 1200,90" fill="none" stroke="url(#qg1)" stroke-width="2.2" filter="url(#qblur)" />
+        <path class="wave b" d="M0,100 C180,170 320,30 500,100 S820,170 1000,90 1100,40 1200,100" fill="none" stroke="#7dffb0" stroke-opacity="0.35" stroke-width="1.4" filter="url(#qblur)" />
+        <path class="wave c" d="M0,80 C200,40 400,140 600,80 S1000,40 1200,85" fill="none" stroke="#c8e6c9" stroke-opacity="0.18" stroke-width="1" />
+        <text x="180" y="50" class="veil-glyph">ψ</text>
+        <text x="560" y="140" class="veil-glyph">∫</text>
+        <text x="920" y="48" class="veil-glyph">π</text>
+      </svg>
+      <div class="veil-particles"></div>
+    </div>
+    <section id="laboratory" class="chapter lab" data-reveal>
+      <p class="chapter-index">Chapter II</p>
+      <h2>Enter the circle laboratory</h2>
+      <p class="lede">A radius is a length. A polygon is an attempt. With enough sides, an attempt begins to look like a circle.</p>
+      <p>We will not be handed π. We will walk around a polygon, add its edges, and divide by the diameter. The computer will use the coordinates of each vertex and the Euclidean distance between them. Nothing here is a stored answer.</p>
+      <div class="instrument">
+        <div class="stage-wrap">
+          <canvas id="circle-lab" width="920" height="720" role="img" aria-label="Interactive circle with inscribed polygon"></canvas>
+          <p class="stage-caption">Inscribed regular polygon · edges measured in the plane</p>
+        </div>
+        <div class="console">
+          <label class="control-block">
+            <span>Radius <span class="italic">r</span></span>
+            <input id="radius" type="range" min="1" max="8" step="0.05" value="4" />
+            <output id="radius-out" for="radius">4.00</output>
+          </label>
+          <fieldset class="sides">
+            <legend>Polygon sides <span class="italic">N</span></legend>
+            <div class="side-grid" id="side-grid"></div>
+          </fieldset>
+          <div class="actions">
+            <button type="button" id="begin-measure" class="primary">Begin measurement</button>
+            <button type="button" id="reset-lab" class="ghost">Reset drawing</button>
+          </div>
+          <dl class="readout" aria-live="polite">
+            <div><dt>Edges traced</dt><dd id="edges-traced">—</dd></div>
+            <div><dt>Polygon perimeter <span class="italic">P</span></dt><dd id="perim-out">—</dd></div>
+            <div><dt>Reference circumference <span class="italic">2πr</span></dt><dd id="circ-out">—</dd></div>
+            <div><dt>Diameter <span class="italic">D = 2r</span></dt><dd id="diam-out">—</dd></div>
+            <div class="emphasis"><dt>Ratio <span class="italic">P / D</span></dt><dd id="pi-out">—</dd></div>
+          </dl>
+          <p class="note">The reference circumference uses the known constant π only as a comparison. The polygon perimeter is summed from edge lengths <span class="italic">s<sub>i</sub></span>. Their ratio is an approximation, not a stored value of π.</p>
+        </div>
+      </div>
+      <div class="discovery" data-reveal>
+        <h3>What the polygon is doing</h3>
+        <p>Each edge of a regular inscribed polygon is a chord of the circle. For <span class="italic">N</span> equal sides, a closed trigonometric identity says the side length is</p>
+        <div class="eq-block" role="img" aria-label="s equals 2 r sine of pi over N">
+          <span class="italic">s</span>
+          <span class="op">=</span>
+          <span>2<span class="italic">r</span> sin</span>
+          <span class="paren">(</span>
