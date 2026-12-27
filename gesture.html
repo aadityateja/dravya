@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#02050d">
+<title>DRAVYA — Gesture Lab</title>
+
+<link rel="icon" type="image/png" href="assets/logo.png">
+
+<style>
+@font-face {
+    font-family: "DRAVYA-DARK";
+    src: url("assets/fonts/OldNewspaperTypes.ttf") format("truetype");
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #02050d;
+    color: #e8f2ff;
+}
+
+body {
+    font-family: "DRAVYA-DARK", Georgia, serif;
+}
+
+.lab {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #02050d;
+}
+
+/* CAMERA */
+
+#camera {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    opacity: 0.72;
+}
+
+/* GRAPHICS */
+
+#visuals {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* INTERFACE */
+
+.shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(2,5,13,0.18);
+}
+
+.top {
+    position: absolute;
+    z-index: 3;
+    top: 25px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 13px;
+    letter-spacing: 0.38em;
+    color: #a9c9f4;
+}
+
+h1 {
+    margin-top: 13px;
+    font-size: clamp(34px, 5vw, 66px);
+    font-weight: normal;
+    letter-spacing: 0.08em;
+}
+
+.intro {
+    margin-top: 12px;
+    max-width: 440px;
+    color: rgba(225,239,255,0.78);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.status {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: #a8c9ee;
+    text-transform: uppercase;
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: #718096;
+}
+
+.status.live::before {
+    background: #78d6a4;
+    box-shadow: 0 0 10px #78d6a4;
+}
+
+.readout {
+    position: absolute;
+    z-index: 3;
+    right: 30px;
+    top: 90px;
+    text-align: right;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 0.16em;
+    color: rgba(202,224,255,0.72);
+}
+
+.controls {
+    position: absolute;
+    z-index: 4;
+    left: 30px;
+    right: 30px;
+    bottom: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button {
+    border: 1px solid rgba(179,211,255,0.5);
+    background: rgba(2,8,20,0.72);
+    color: #eaf3ff;
+    padding: 12px 17px;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: #c8e0ff;
+    background: rgba(20,48,83,0.8);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: wait;
+}
+
+.hint {
+    max-width: 460px;
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(225,239,255,0.72);
+}
+
+.back {
+    position: absolute;
+    z-index: 4;
+    top: 26px;
+    right: 30px;
+    color: rgba(225,239,255,0.72);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+}
+
+#camera-video {
+    display: none;
+}
+
+@media(max-width:650px) {
+    .top {
+        top: 20px;
+        left: 18px;
+        right: 18px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .intro {
+        max-width: 290px;
+        font-size: 14px;
+    }
+
+    .readout {
+        top: 145px;
+        right: 18px;
+        font-size: 9px;
+    }
+
+    .back {
+        top: 105px;
+        right: 18px;
+    }
+
+    .controls {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hint {
+        text-align: left;
+        font-size: 12px;
+    }
+
+    button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="lab">
+
+    <video id="camera" autoplay muted playsinline></video>
+
+    <canvas id="visuals"></canvas>
+
+    <div class="shade"></div>
+
+    <header class="top">
+        <div>
+            <div class="brand">
+                D R A V Y A / EXPERIMENT 001
+            </div>
+
+            <h1>GESTURE LAB</h1>
+
+            <p class="intro">
+                An experiment in seeing movement.
+                Let your hands disturb the field;
+                watch lines and traces emerge.
+            </p>
+        </div>
+
+        <div id="status" class="status">
+            CAMERA OFFLINE
+        </div>
+    </header>
+
+    <a class="back" href="field.html">
+        ← THE FIELD
+    </a>
+
+    <div class="readout">
+        <div id="hands">HANDS DETECTED 0</div>
+        <div id="gesture">GESTURE —</div>
+        <div>PROCESSING ON DEVICE</div>
+    </div>
+
+    <div class="controls">
+
+        <div class="control-group">
+            <button id="start">
+                ACTIVATE CAMERA
+            </button>
+
+            <button id="clear">
+                CLEAR TRACES
+            </button>
+
+            <button id="toggle">
+                HIDE LANDMARKS
+            </button>
+        </div>
+
+        <p class="hint">
+            PINCH thumb + index to draw.
+            Move your index finger to trace.
+            Bring both hands into view to connect them.
+        </p>
+
+    </div>
+
+    <video id="camera-video" playsinline></video>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+<script>
+
+(() => {
+
+const video = document.getElementById("camera");
+const canvas = document.getElementById("visuals");
+const ctx = canvas.getContext("2d");
+
+const status = document.getElementById("status");
+const handsReadout = document.getElementById("hands");
+const gestureReadout = document.getElementById("gesture");
+
+const startButton = document.getElementById("start");
+const clearButton = document.getElementById("clear");
+const toggleButton = document.getElementById("toggle");
+
+let camera = null;
+let handsModel = null;
+
+let active = false;
+let showLandmarks = true;
+
+let previousPoint = null;
+let trails = [];
+
+const connections = [
+    [0,1],[1,2],[2,3],[3,4],
+    [0,5],[5,6],[6,7],[7,8],
+    [5,9],[9,10],[10,11],[11,12],
+    [9,13],[13,14],[14,15],[15,16],
+    [13,17],[17,18],[18,19],[19,20],
+    [0,17]
+];
+
+function resize() {
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+
+function pointOf(landmark) {
+
+    return {
+        x: (1 - landmark.x) * innerWidth,
+        y: landmark.y * innerHeight
+    };
+
+}
+
+
+function distance(a, b) {
+
+    return Math.hypot(
+        a.x - b.x,
+        a.y - b.y
+    );
+
+}
+
+
+function drawHand(landmarks) {
+
+    const pts = landmarks.map(pointOf);
+
+    if (showLandmarks) {
+
+        ctx.lineWidth = 1.35;
+        ctx.strokeStyle = "rgba(113,184,255,0.72)";
+
+        for (const [a,b] of connections) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(pts[a].x, pts[a].y);
+            ctx.lineTo(pts[b].x, pts[b].y);
+
+            ctx.stroke();
+
+        }
+
+        for (let i = 0; i < pts.length; i++) {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                pts[i].x,
+                pts[i].y,
+                i === 4 || i === 8 ? 4 : 2.1,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle =
+                (i === 4 || i === 8)
+                ? "#f3b36c"
+                : "#d8ebff";
+
+            ctx.fill();
+
+        }
+
+    }
+
+    return pts;
+
+}
+
+
+function render(results) {
+
+    ctx.clearRect(
+        0,
+        0,
+        innerWidth,
+        innerHeight
+    );
+
+    const detectedHands =
+        results.multiHandLandmarks || [];
+
+    handsReadout.textContent =
+        "HANDS DETECTED " + detectedHands.length;
+
+    let pinching = false;
+
+    const indexPoints = [];
+
+    detectedHands.forEach(landmarks => {
+
+        const pts = drawHand(landmarks);
+
+        const thumb = pts[4];
+        const index = pts[8];
+
+        const pinchDistance = distance(thumb, index);
+
+        const pinch =
+            pinchDistance <
+            Math.min(innerWidth, innerHeight) * 0.055;
+
+        if (pinch) {
+
+            pinching = true;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                index.x,
+                index.y,
+                10,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.strokeStyle = "#f3b36c";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            if (!previousPoint) {
+                previousPoint = index;
+            }
+
+            trails.push({
+                x1: previousPoint.x,
+                y1: previousPoint.y,
+                x2: index.x,
+                y2: index.y,
+                age: 1
+            });
+
+            previousPoint = index;
+
+        } else if (previousPoint) {
+
+            previousPoint = null;
+
+        }
+
+        indexPoints.push(index);
+
+    });
+
+
+    /* CONNECT TWO HANDS */
+
+    if (indexPoints.length === 2) {
+
+        const a = indexPoints[0];
+        const b = indexPoints[1];
+
+        ctx.beginPath();
+
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+
+        ctx.setLineDash([5,8]);
+
+        ctx.strokeStyle = "rgba(243,179,108,0.8)";
+        ctx.lineWidth = 1.2;
+
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+
+        ctx.arc(
+            (a.x+b.x)/2,
+            (a.y+b.y)/2,
+            3,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = "#f3b36c";
+        ctx.fill();
+
+    }
+
+
+    /* DRAW TRAILS */
+
+    trails = trails.filter(t => t.age > 0);
+
+    trails.forEach(t => {
+
+        ctx.beginPath();
+
+        ctx.moveTo(t.x1, t.y1);
+        ctx.lineTo(t.x2, t.y2);
+
+        ctx.strokeStyle =
+            "rgba(109,184,255," +
+            Math.min(0.8, t.age) + ")";
+
+        ctx.lineWidth = 3 * t.age;
+        ctx.lineCap = "round";
+
+        ctx.stroke();
+
+        t.age -= 0.0035;
+
+    });
+
+
+    gestureReadout.textContent =
+        "GESTURE " +
+        (pinching
+            ? "PINCH / DRAW"
+            : detectedHands.length
+                ? "TRACKING"
+                : "—"
+        );
+
+}
+
+
+/* CAMERA INITIALISATION */
+
+async function start() {
+
+    if (active) return;
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+        status.textContent = "HTTPS REQUIRED";
+        return;
+
+    }
+
+    if (typeof Hands === "undefined" ||
+        typeof Camera === "undefined") {
+
+        status.textContent = "LIBRARY UNAVAILABLE";
+        return;
+
+    }
+
+    startButton.disabled = true;
+    status.textContent = "INITIALISING";
+
+    try {
+
+        handsModel = new Hands({
+
+            locateFile: file =>
+                "https://cdn.jsdelivr.net/npm/@mediapipe/hands/" + file
+
+        });
+
+        handsModel.setOptions({
+
+            maxNumHands: 2,
+            modelComplexity: 1,
+
+            minDetectionConfidence: 0.65,
+            minTrackingConfidence: 0.6
+
+        });
+
+        handsModel.onResults(render);
+
+        camera = new Camera(video, {
+
+            onFrame: async () => {
+
+                if (handsModel) {
+                    await handsModel.send({
+                        image: video
+                    });
+                }
+
+            },
+
+            width: 1280,
+            height: 720
+
+        });
+
+        await camera.start();
+
+        active = true;
+
+        status.textContent = "CAMERA ACTIVE";
+        status.classList.add("live");
+
+        startButton.textContent = "CAMERA ACTIVE";
+
+    } catch (error) {
+
+        console.error(error);
+
+        status.textContent =
+            "CAMERA ERROR — CHECK PERMISSION";
+
+        startButton.disabled = false;
+
+    }
+
+}
+
+
+/* CONTROLS */
+
+startButton.addEventListener("click", start);
+
+clearButton.addEventListener("click", () => {
+
+    trails = [];
+    previousPoint = null;
+
+    ctx.clearRect(
+        0,
+        0,
+        innerWidth,
+        innerHeight
+    );
+
+});
+
+toggleButton.addEventListener("click", () => {
+
+    showLandmarks = !showLandmarks;
+
+    toggleButton.textContent =
+        showLandmarks
+        ? "HIDE LANDMARKS"
+        : "SHOW LANDMARKS";
+
+});
+
+
+window.addEventListener("beforeunload", () => {
+
+    if (camera && camera.stop) {
+        camera.stop();
+    }
+
+    if (handsModel && handsModel.close) {
+        handsModel.close();
+    }
+
+});
+
+})();
+
+</script>
+
+</body>
+</html>
