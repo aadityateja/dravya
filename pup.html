@@ -1,0 +1,3428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mechanical Puppet Lab — NAXXATRA × DHAATU International Puppet Festival 2027</title>
+  <meta name="description" content="An interactive mechanical engineering and puppetry laboratory exploring how a force becomes a movement. NAXXATRA × DHAATU International Puppet Festival 2027.">
+  <style>
+    /* ==========================================================================
+       THE MECHANICAL PUPPET LAB — WORKSHOP NOTEBOOK DESIGN SYSTEM
+       NAXXATRA × DHAATU INTERNATIONAL PUPPET FESTIVAL 2027
+       ========================================================================== */
+    :root {
+      --parchment: #F4EDE0;
+      --parchment-deep: #E8DEC9;
+      --cream: #FFFDF7;
+      --cream-warm: #FAF4E6;
+      --navy: #162238;
+      --navy-soft: #3D4D66;
+      --navy-faint: rgba(22, 34, 56, 0.14);
+      --orange: #D95D24;
+      --orange-soft: rgba(217, 93, 36, 0.12);
+      --green: #2A6041;
+      --green-soft: rgba(42, 96, 65, 0.12);
+      --blue: #246EB9;
+      --blue-soft: rgba(36, 110, 185, 0.12);
+      --wood-light: #DFC092;
+      --wood-mid: #B9874E;
+      --wood-dark: #7A4F26;
+      --brass: #C89B3C;
+      --border-ink: #2C3A52;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-tech: Arial, Helvetica, sans-serif;
+      --font-note: 'Segoe Print', 'Bradley Hand', Georgia, serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--parchment);
+      color: var(--navy);
+    }
+
+    body {
+      font-family: var(--font-serif);
+      line-height: 1.65;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(rgba(22, 34, 56, 0.035) 1px, transparent 1px),
+        linear-gradient(to right, rgba(22, 34, 56, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 34, 56, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .tech-label, label, button, select, input, .readout-box, .legend-bar, .nav-link, .step-btn, .badge {
+      font-family: var(--font-tech);
+    }
+
+    .hand-note {
+      font-family: var(--font-note);
+      font-style: italic;
+      color: var(--navy-soft);
+      font-size: 0.92rem;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Layout Container */
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Festival Banner */
+    .masthead {
+      background: var(--navy);
+      color: var(--cream);
+      border-bottom: 4px solid var(--orange);
+      padding: 1.1rem 0;
+    }
+
+    .masthead-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .festival-tag {
+      font-family: var(--font-tech);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wood-light);
+      font-weight: 700;
+    }
+
+    .masthead-title {
+      color: var(--cream);
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      letter-spacing: 0.03em;
+    }
+
+    .masthead-sub {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      color: #D7D0C0;
+      letter-spacing: 0.04em;
+    }
+
+    /* Sticky Chapter Navigation */
+    .chapter-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(244, 237, 224, 0.96);
+      backdrop-filter: blur(4px);
+      border-bottom: 2px solid var(--navy);
+      box-shadow: 0 2px 6px rgba(22, 34, 56, 0.08);
+    }
+
+    .chapter-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.55rem 0;
+      scrollbar-width: thin;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--cream);
+      border-color: var(--navy);
+      color: var(--orange);
+    }
+
+    .nav-link.dissect-link {
+      margin-left: auto;
+      background: var(--orange);
+      color: var(--cream);
+      border-color: var(--navy);
+    }
+
+    .nav-link.dissect-link:hover {
+      background: #B94816;
+      color: var(--cream);
+    }
+
+    /* Hero / Central Question */
+    .hero {
+      padding: 2.25rem 0 1.75rem;
+      border-bottom: 2px dashed var(--navy-faint);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .central-question-box {
+      background: var(--cream);
+      border: 2px solid var(--navy);
+      padding: 1.5rem;
+      box-shadow: 5px 5px 0 var(--navy);
+    }
+
+    .eyebrow {
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 0.4rem;
+    }
+
+    .central-question {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .journey-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .journey-card {
+      background: var(--cream-warm);
+      border: 1px solid var(--navy);
+      padding: 0.6rem;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .journey-card strong {
+      display: block;
+      color: var(--orange);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .journey-card:hover {
+      background: var(--cream);
+      border-color: var(--orange);
+    }
+
+    /* Chapter Section Shell */
+    .chapter-section {
+      padding: 2.5rem 0;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .chapter-num {
+      font-family: var(--font-tech);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .chapter-title {
+      font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    }
+
+    .chapter-subtitle {
+      font-size: 1rem;
+      color: var(--navy-soft);
+      font-style: italic;
+    }
+
+    /* Pedagogical 6-Step Sequence Bar */
+    .pedagogy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.25rem;
+      background: var(--parchment-deep);
+      padding: 0.5rem;
+      border: 1px solid var(--navy);
+    }
+
+    .step-btn {
+      background: var(--cream);
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      padding: 0.38rem 0.7rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-btn:hover {
+      background: var(--orange-soft);
+    }
+
+    .step-btn.active {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .step-panel {
+      display: none;
+      background: var(--cream);
+      border: 1px solid var(--navy);
+      border-left: 5px solid var(--orange);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .step-panel h4 {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Legend Bar */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      background: var(--cream-warm);
+      border: 1px solid var(--navy);
+      padding: 0.5rem 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 22px;
+      height: 4px;
+    }
+
+    .swatch-orange { background: var(--orange); }
+    .swatch-blue { background: var(--blue); }
+    .swatch-green { background: var(--green); }
+    .swatch-dashed {
+      background: repeating-linear-gradient(to right, var(--navy) 0, var(--navy) 5px, transparent 5px, transparent 9px);
+      height: 2px;
+    }
+    .swatch-solid { background: var(--wood-dark); height: 4px; }
+
+    /* Lab Workbench Grid */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .diagram-frame {
+      background: var(--cream);
+      border: 2px solid var(--navy);
+      padding: 0.75rem;
+      box-shadow: 4px 4px 0 rgba(22, 34, 56, 0.15);
+      position: relative;
+    }
+
+    .diagram-caption {
+      font-family: var(--font-tech);
+      font-size: 0.76rem;
+      color: var(--navy-soft);
+      border-top: 1px solid var(--navy-faint);
+      margin-top: 0.5rem;
+      padding-top: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    svg.lab-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(to right, rgba(22, 34, 56, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 34, 56, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--navy-faint);
+      user-select: none;
+    }
+
+    /* Controls & Readouts */
+    .control-panel {
+      background: var(--cream);
+      border: 2px solid var(--navy);
+      padding: 1rem;
+    }
+
+    .panel-title {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      color: var(--orange);
+      font-size: 0.85rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border: 1px solid var(--navy);
+      background: var(--cream-warm);
+      color: var(--navy);
+      font-size: 0.85rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn {
+      background: var(--navy);
+      color: var(--cream);
+      border: 1px solid var(--navy);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .btn:hover { background: #263859; }
+    .btn.btn-orange { background: var(--orange); border-color: var(--navy); color: var(--cream); }
+    .btn.btn-orange:hover { background: #B84917; }
+    .btn.btn-green { background: var(--green); border-color: var(--navy); color: var(--cream); }
+    .btn.btn-outline { background: var(--cream); color: var(--navy); }
+    .btn.btn-outline:hover { background: var(--parchment-deep); }
+    .btn.active-toggle { background: var(--orange); color: var(--cream); }
+
+    /* Scientific Readout Grid */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--navy-faint);
+    }
+
+    .readout-box {
+      background: var(--cream-warm);
+      border: 1px solid var(--navy-faint);
+      padding: 0.45rem 0.6rem;
+    }
+
+    .readout-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-soft);
+    }
+
+    .readout-value {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Physics Equation & Explanation Card */
+    .physics-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .physics-card {
+      background: var(--cream);
+      border: 1px solid var(--navy);
+      padding: 1rem 1.15rem;
+    }
+
+    .physics-card h4 {
+      font-family: var(--font-tech);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .equation-box {
+      background: var(--parchment);
+      border: 1px solid var(--navy);
+      padding: 0.6rem 0.9rem;
+      margin: 0.5rem 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .symbol-list {
+      list-style: none;
+      font-family: var(--font-tech);
+      font-size: 0.82rem;
+      margin-top: 0.45rem;
+    }
+
+    .symbol-list li {
+      padding: 0.18rem 0;
+      border-bottom: 1px dotted rgba(22, 34, 56, 0.15);
+    }
+
+    .symbol-list strong {
+      color: var(--orange);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+    }
+
+    /* Sub-tabs inside Chapter 3 */
+    .sublab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sublab-panel {
+      display: none;
+    }
+
+    .sublab-panel.active {
+      display: block;
+    }
+
+    /* Challenge Cards */
+    .challenge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+    }
+
+    .challenge-btn {
+      font-family: var(--font-tech);
+      font-size: 0.76rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--cream-warm);
+      border: 1px solid var(--navy);
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .challenge-btn:hover, .challenge-btn.active {
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    /* Engineering Report */
+    .report-sheet {
+      background: var(--cream);
+      border: 2px solid var(--navy);
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+      box-shadow: 5px 5px 0 rgba(22, 34, 56, 0.12);
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .report-field {
+      border-bottom: 1px solid var(--navy-faint);
+      padding-bottom: 0.45rem;
+    }
+
+    .report-field strong {
+      display: block;
+      font-family: var(--font-tech);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+    }
+
+    /* Dissection Inspector */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      background: var(--cream-warm);
+      border: 1px solid var(--navy);
+      padding: 0.35rem 0.5rem;
+      cursor: pointer;
+    }
+
+    .inspect-card {
+      background: var(--cream-warm);
+      border: 1px solid var(--navy);
+      border-left: 4px solid var(--green);
+      padding: 0.85rem;
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .inspect-card h4 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .inspect-row {
+      margin-bottom: 0.38rem;
+      font-family: var(--font-tech);
+      font-size: 0.82rem;
+    }
+
+    .inspect-row strong {
+      color: var(--orange);
+    }
+
+    /* Footer */
+    .workshop-footer {
+      background: var(--navy);
+      color: var(--cream);
+      padding: 2.25rem 0;
+      text-align: center;
+    }
+
+    .final-quote {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-style: italic;
+      color: var(--wood-light);
+      max-width: 780px;
+      margin: 0 auto 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid, .lab-grid, .physics-strip, .report-grid {
+        grid-template-columns: 1fr;
+      }
+      .journey-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .journey-strip, .readout-grid, .toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+
+    /* Print Styles for Chapter 4 Engineering Report */
+    @media print {
+      body { background: #fff; color: #000; }
+      .masthead, .chapter-nav, .hero, #chapter1, #chapter2, #chapter3, #dissection,
+      #chapter4 .pedagogy-bar, #chapter4 .step-panel, #chapter4 .control-panel, #chapter4 .no-print, .workshop-footer {
+        display: none !important;
+      }
+      #chapter4 {
+        border: none;
+        padding: 0;
+      }
+      #chapter4 .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .report-sheet {
+        box-shadow: none;
+        border: 2px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared SVG Arrowhead & Pattern Definitions -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D95D24"/>
+      </marker>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#246EB9"/>
+      </marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2A6041"/>
+      </marker>
+      <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 0 2 L 8 5 L 0 8 z" fill="#162238"/>
+      </marker>
+      <pattern id="wood-grain" width="24" height="12" patternUnits="userSpaceOnUse">
+        <rect width="24" height="12" fill="#DFC092"/>
+        <path d="M0 3 Q6 1 12 3 T24 3 M0 9 Q8 11 16 9 T24 9" stroke="#B9874E" stroke-width="0.8" fill="none" opacity="0.55"/>
+      </pattern>
+      <pattern id="wood-dark-grain" width="20" height="10" patternUnits="userSpaceOnUse">
+        <rect width="20" height="10" fill="#B9874E"/>
+        <path d="M0 4 Q5 2 10 4 T20 4 M0 8 Q7 10 14 8 T20 8" stroke="#7A4F26" stroke-width="0.9" fill="none" opacity="0.55"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div>
+        <div class="festival-tag">NAXXATRA &times; DHAATU INTERNATIONAL PUPPET FESTIVAL 2027</div>
+        <h1 class="masthead-title">THE MECHANICAL PUPPET LAB</h1>
+      </div>
+      <div class="masthead-sub">
+        Interactive Mechanical Engineering &amp; Puppetry Workshop
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY CHAPTER NAVIGATION -->
+  <nav class="chapter-nav" aria-label="Laboratory Chapters">
+    <div class="wrap chapter-nav-inner">
+      <a class="nav-link" href="#intro">Workshop</a>
+      <a class="nav-link" href="#chapter1">1. Movement</a>
+      <a class="nav-link" href="#chapter2">2. Transmission</a>
+      <a class="nav-link" href="#chapter3">3. Transformation</a>
+      <a class="nav-link" href="#chapter4">4. Creation</a>
+      <a class="nav-link dissect-link" href="#dissection">Take the Puppet Apart</a>
+    </div>
+  </nav>
+
+  <!-- INTRO HERO -->
+  <section id="intro" class="hero">
+    <div class="wrap hero-grid">
+      <div class="central-question-box">
+        <div class="eyebrow">Central Investigation</div>
+        <h2 class="central-question">HOW DOES A FORCE BECOME A MOVEMENT?</h2>
+        <p>
+          A puppet on a workbench is a motionless assembly of carved wood, pins, and cord.
+          Yet a pull of a finger or the release of a counterweight brings it to life.
+          In this laboratory, you will investigate the four mechanical stages that turn a physical force into expressive motion.
+        </p>
+        <div class="journey-strip">
+          <a href="#chapter1" class="journey-card"><strong>CH 1: MOVEMENT</strong>Gravity &amp; Pendulum Oscillation</a>
+          <a href="#chapter2" class="journey-card"><strong>CH 2: TRANSMISSION</strong>Strings, Tension &amp; Joints</a>
+          <a href="#chapter3" class="journey-card"><strong>CH 3: TRANSFORMATION</strong>Levers, Pulleys &amp; Gears</a>
+          <a href="#chapter4" class="journey-card"><strong>CH 4: CREATION</strong>Design &amp; Engineering Report</a>
+        </div>
+      </div>
+
+      <!-- Workshop Overview Diagram -->
+      <div class="diagram-frame">
+        <svg class="lab-svg" viewBox="0 0 460 230" role="img" aria-label="Diagram showing Force becoming Mechanism and then Movement">
+          <!-- Stage 1: Force -->
+          <rect x="20" y="55" width="110" height="105" fill="#FAF4E6" stroke="#162238" stroke-width="2"/>
+          <text x="75" y="42" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">1. INPUT FORCE</text>
+          <circle cx="75" cy="95" r="18" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+          <line x1="75" y1="115" x2="75" y2="148" stroke="#2A6041" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+          <text x="86" y="138" font-family="Arial" font-size="10" fill="#2A6041" font-weight="bold">mg / F</text>
+          <text x="75" y="176" text-anchor="middle" font-family="Georgia" font-size="11" fill="#162238">Gravity or Hand Pull</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="136" y1="108" x2="168" y2="108" stroke="#D95D24" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+
+          <!-- Stage 2: Mechanism -->
+          <rect x="175" y="55" width="110" height="105" fill="#FAF4E6" stroke="#162238" stroke-width="2"/>
+          <text x="230" y="42" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">2. MECHANISM</text>
+          <!-- Mini lever & pulley icon -->
+          <polygon points="230,118 220,138 240,138" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+          <line x1="192" y1="118" x2="268" y2="106" stroke="#B9874E" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="230" cy="112" r="3" fill="#C89B3C" stroke="#162238"/>
+          <line x1="200" y1="72" x2="200" y2="115" stroke="#D95D24" stroke-width="1.8"/>
+          <text x="230" y="176" text-anchor="middle" font-family="Georgia" font-size="11" fill="#162238">String, Lever, Gear</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="291" y1="108" x2="323" y2="108" stroke="#246EB9" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+          <!-- Stage 3: Movement -->
+          <rect x="330" y="55" width="110" height="105" fill="#FAF4E6" stroke="#162238" stroke-width="2"/>
+          <text x="385" y="42" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#246EB9">3. MOVEMENT</text>
+          <!-- Peacock wing/arm arc -->
+          <circle cx="370" cy="115" r="5" fill="#C89B3C" stroke="#162238"/>
+          <line x1="370" y1="115" x2="412" y2="85" stroke="#7A4F26" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 418 120 A 45 45 0 0 0 412 85" fill="none" stroke="#246EB9" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="385" y="176" text-anchor="middle" font-family="Georgia" font-size="11" fill="#162238">Expressive Motion</text>
+        </svg>
+        <div class="diagram-caption">
+          <span>FIG 0.1 — Causal Chain of Mechanical Puppetry</span>
+          <span class="hand-note">Observe &rarr; Question &rarr; Experiment &rarr; Explain &rarr; Apply &rarr; Challenge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER ONE — MOVEMENT: THE PENDULUM, GRAVITY AND OSCILLATION
+       ======================================================================== -->
+  <section id="chapter1" class="chapter-section">
+    <div class="wrap">
+      <div class="chapter-header">
+        <div>
+          <div class="chapter-num">Chapter One</div>
+          <h2 class="chapter-title">MOVEMENT — The Pendulum, Gravity &amp; Oscillation</h2>
+        </div>
+        <div class="chapter-subtitle">How gravity pulls a suspended puppet back toward equilibrium</div>
+      </div>
+
+      <!-- 6-Step Learning Sequence -->
+      <div class="pedagogy-bar" data-chapter="ch1">
+        <button class="step-btn active" data-step="observe">1. OBSERVE</button>
+        <button class="step-btn" data-step="question">2. QUESTION</button>
+        <button class="step-btn" data-step="experiment">3. EXPERIMENT</button>
+        <button class="step-btn" data-step="explain">4. EXPLAIN</button>
+        <button class="step-btn" data-step="apply">5. APPLY</button>
+        <button class="step-btn" data-step="challenge">6. CHALLENGE</button>
+      </div>
+
+      <div id="ch1-observe" class="step-panel active">
+        <h4>Observe the Suspended Peacock Puppet</h4>
+        <p>Watch the mechanical peacock swing beneath the wooden gantry. Notice how it speeds up as it passes the vertical dashed equilibrium line, slows down at the ends of its arc, and reverses direction without anyone pushing it.</p>
+      </div>
+      <div id="ch1-question" class="step-panel">
+        <h4>Question</h4>
+        <p><strong>Why does the peacock always return toward the center?</strong> And why does changing the heavy brass counterweight's mass not change how fast it swings back and forth?</p>
+      </div>
+      <div id="ch1-experiment" class="step-panel">
+        <h4>Experiment</h4>
+        <p>Adjust <strong>Pendulum Length (L)</strong>, <strong>Initial Angle (&theta;&#8320;)</strong>, <strong>Bob Mass (m)</strong>, and <strong>Gravity (g)</strong> in the control panel. Toggle the <em>Small-Angle Ghost</em> to compare the exact nonlinear pendulum with the small-angle approximation at large angles (&gt; 30&deg;).</p>
+      </div>
+      <div id="ch1-explain" class="step-panel">
+        <h4>Explain</h4>
+        <p>Gravity pulls straight down (green arrow), creating a restoring torque &tau; = &minus;mgL sin(&theta;) that always points opposite to the angular displacement &theta;. Because inertia also scales with mass m, mass cancels out of the acceleration equation!</p>
+      </div>
+      <div id="ch1-apply" class="step-panel">
+        <h4>Apply to Puppetry</h4>
+        <p>Puppet makers use pendulums and counterweights so a puppet's head, tail, or wings naturally return to a resting pose after being nudged—creating lifelike breathing or swaying without constant hand effort.</p>
+      </div>
+      <div id="ch1-challenge" class="step-panel">
+        <h4>Challenge</h4>
+        <p>Set the pendulum on Earth (g = 9.81 m/s&sup2;) so that its oscillation period is as close as possible to <strong>T = 2.00 s</strong> (a 1-second beat each way). Which parameter did you have to tune?</p>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend-bar">
+        <strong>Diagram Key:</strong>
+        <span class="legend-item"><span class="legend-swatch swatch-orange"></span>Applied / Initial Pull</span>
+        <span class="legend-item"><span class="legend-swatch swatch-blue"></span>Velocity / Motion</span>
+        <span class="legend-item"><span class="legend-swatch swatch-green"></span>Gravity &amp; Restoring Effect</span>
+        <span class="legend-item"><span class="legend-swatch swatch-dashed"></span>Equilibrium / Arc</span>
+        <span class="legend-item"><span class="legend-swatch swatch-solid"></span>Wooden &amp; Brass Parts</span>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Main Pendulum SVG -->
+        <div class="diagram-frame">
+          <svg id="ch1-svg" class="lab-svg" viewBox="0 0 640 430" role="img" aria-label="Interactive mechanical peacock pendulum diagram">
+            <!-- Wooden Support Frame -->
+            <rect x="60" y="385" width="520" height="22" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+            <rect x="95" y="45" width="22" height="340" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+            <rect x="523" y="45" width="22" height="340" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+            <rect x="80" y="25" width="480" height="24" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+            <!-- Corner braces -->
+            <polygon points="117,49 162,49 117,94" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+            <polygon points="523,49 478,49 523,94" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+
+            <!-- Equilibrium Dashed Line -->
+            <line x1="320" y1="55" x2="320" y2="375" stroke="#162238" stroke-width="1.5" stroke-dasharray="6,5" opacity="0.65"/>
+            <text x="326" y="370" font-family="Arial" font-size="11" fill="#162238" font-weight="bold">Equilibrium (&theta; = 0&deg;)</text>
+
+            <!-- Oscillation Arc (dynamic) -->
+            <path id="ch1-arc" d="M 220 260 A 210 210 0 0 0 420 260" fill="none" stroke="#162238" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.55"/>
+
+            <!-- Angular Displacement Sector & Label -->
+            <path id="ch1-angle-arc" d="" fill="rgba(217, 93, 36, 0.14)" stroke="#D95D24" stroke-width="1.5"/>
+            <text id="ch1-angle-label" x="345" y="125" font-family="Arial" font-size="12" font-weight="bold" fill="#D95D24">&theta;</text>
+
+            <!-- Small-Angle Ghost Pendulum (optional comparison) -->
+            <g id="ch1-ghost-group" opacity="0.35" style="display:none;">
+              <line id="ch1-ghost-rod" x1="320" y1="55" x2="320" y2="275" stroke="#246EB9" stroke-width="2" stroke-dasharray="4,3"/>
+              <circle id="ch1-ghost-bob" cx="320" cy="275" r="14" fill="none" stroke="#246EB9" stroke-width="2" stroke-dasharray="3,2"/>
+            </g>
+
+            <!-- Active Peacock Pendulum Group -->
+            <g id="ch1-pendulum-group">
+              <!-- Pendulum Rod -->
+              <line id="ch1-rod" x1="320" y1="55" x2="320" y2="275" stroke="#7A4F26" stroke-width="5" stroke-linecap="round"/>
+
+              <!-- Mechanical Peacock Puppet Body Mounted on Rod -->
+              <g id="ch1-peacock-body" transform="translate(320, 210)">
+                <!-- Tail Fan (wooden feathers) -->
+                <path d="M 0,0 L -42,-42 L -25,-52 Z" fill="#2A6041" stroke="#162238" stroke-width="1.3"/>
+                <path d="M 0,0 L -18,-52 L 0,-56 Z" fill="#3B7A57" stroke="#162238" stroke-width="1.3"/>
+                <path d="M 0,0 L 18,-52 L 38,-44 Z" fill="#2A6041" stroke="#162238" stroke-width="1.3"/>
+                <!-- Feather eyes -->
+                <circle cx="-26" cy="-38" r="4" fill="#C89B3C" stroke="#162238" stroke-width="1"/>
+                <circle cx="-6" cy="-45" r="4" fill="#C89B3C" stroke="#162238" stroke-width="1"/>
+                <circle cx="20" cy="-39" r="4" fill="#C89B3C" stroke="#162238" stroke-width="1"/>
+                <!-- Carved Wooden Torso -->
+                <ellipse cx="0" cy="6" rx="18" ry="26" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+                <!-- Neck & Crest Head -->
+                <path d="M 4,-14 Q 16,-34 22,-42" fill="none" stroke="#7A4F26" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="24" cy="-44" r="8" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.8"/>
+                <polygon points="31,-45 41,-42 31,-39" fill="#D95D24" stroke="#162238" stroke-width="1"/>
+                <circle cx="26" cy="-45" r="1.5" fill="#162238"/>
+                <!-- Pivot Collar -->
+                <circle cx="0" cy="0" r="4.5" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+              </g>
+
+              <!-- Brass Counterweight / Bob -->
+              <circle id="ch1-bob" cx="320" cy="275" r="18" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+              <circle id="ch1-cm-dot" cx="320" cy="275" r="3.5" fill="#162238"/>
+              <text id="ch1-cm-label" x="342" y="279" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">Bob / CM</text>
+            </g>
+
+            <!-- Force & Motion Vectors (updated dynamically in world coordinates) -->
+            <!-- Gravity Vector (Green) -->
+            <line id="ch1-vec-g" x1="320" y1="275" x2="320" y2="335" stroke="#2A6041" stroke-width="2.8" marker-end="url(#arrow-green)"/>
+            <text id="ch1-lbl-g" x="328" y="330" font-family="Arial" font-size="11" font-weight="bold" fill="#2A6041">mg</text>
+
+            <!-- Restoring Tangential Force (Green) -->
+            <line id="ch1-vec-tau" x1="320" y1="275" x2="320" y2="275" stroke="#2A6041" stroke-width="2.2" stroke-dasharray="3,2" marker-end="url(#arrow-green)"/>
+
+            <!-- Velocity Vector (Blue) -->
+            <line id="ch1-vec-v" x1="320" y1="275" x2="320" y2="275" stroke="#246EB9" stroke-width="2.8" marker-end="url(#arrow-blue)"/>
+            <text id="ch1-lbl-v" x="320" y="275" font-family="Arial" font-size="11" font-weight="bold" fill="#246EB9">v</text>
+
+            <!-- Suspension Pivot Pin -->
+            <circle cx="320" cy="55" r="7" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+            <circle cx="320" cy="55" r="2.5" fill="#162238"/>
+            <text x="334" y="64" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">Suspension Pivot</text>
+
+            <!-- Length Dimension Indicator -->
+            <text id="ch1-len-label" x="155" y="160" font-family="Arial" font-size="11" font-weight="bold" fill="#7A4F26">L = 1.20 m</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>FIG 1.1 — Mechanical Peacock Pendulum (Nonlinear Solver)</span>
+            <span id="ch1-phase-note" class="hand-note">Restoring torque &tau; = &minus;mgL sin(&theta;)</span>
+          </div>
+        </div>
+
+        <!-- Chapter 1 Controls & Readouts -->
+        <div class="control-panel">
+          <div class="panel-title">
+            <span>Pendulum Parameters</span>
+            <span class="mono" style="font-size:0.75rem;color:var(--green);">RK4 / Verlet</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="ch1-length">Pendulum Length (L)</label>
+              <span class="control-val" id="ch1-length-val">1.20 m</span>
+            </div>
+            <input type="range" id="ch1-length" min="0.4" max="2.4" step="0.05" value="1.2">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="ch1-angle">Initial Angle (&theta;&#8320;)</label>
+              <span class="control-val" id="ch1-angle-val">35&deg;</span>
+            </div>
+            <input type="range" id="ch1-angle" min="5" max="75" step="1" value="35">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="ch1-mass">Bob / Counterweight Mass (m)</label>
+              <span class="control-val" id="ch1-mass-val">1.50 kg</span>
+            </div>
+            <input type="range" id="ch1-mass" min="0.2" max="5.0" step="0.1" value="1.5">
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="ch1-gravity">Gravitational Acceleration (g)</label>
+              <span class="control-val" id="ch1-gravity-val">9.81 m/s&sup2;</span>
+            </div>
+            <select id="ch1-gravity">
+              <option value="1.62">Moon (1.62 m/s&sup2;)</option>
+              <option value="3.72">Mars (3.72 m/s&sup2;)</option>
+              <option value="9.81" selected>Earth (9.81 m/s&sup2;)</option>
+              <option value="24.79">Jupiter (24.79 m/s&sup2;)</option>
+            </select>
+          </div>
+
+          <div class="control-group" style="display:flex;align-items:center;gap:0.5rem;">
+            <input type="checkbox" id="ch1-show-ghost" style="width:auto;">
+            <label for="ch1-show-ghost" style="font-size:0.82rem;cursor:pointer;">Show Small-Angle Approximation Ghost (&theta;'' = &minus;(g/L)&theta;)</label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-orange" id="ch1-play-btn">Pause</button>
+            <button class="btn btn-outline" id="ch1-reset-btn">Reset to &theta;&#8320;</button>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-box">
+              <div class="readout-label">Current Angle (&theta;)</div>
+              <div class="readout-value" id="ch1-out-theta">35.0&deg;</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Angular Velocity (&omega;)</div>
+              <div class="readout-value" id="ch1-out-omega">0.00 rad/s</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Period T (Exact / Small)</div>
+              <div class="readout-value" id="ch1-out-period">2.25 s / 2.20 s</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Frequency (f = 1/T)</div>
+              <div class="readout-value" id="ch1-out-freq">0.44 Hz</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Potential Energy (U)</div>
+              <div class="readout-value" id="ch1-out-pe">3.19 J</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Kinetic Energy (K)</div>
+              <div class="readout-value" id="ch1-out-ke">0.00 J</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physics & Mechanical Connection Strip -->
+      <div class="physics-strip">
+        <div class="physics-card">
+          <h4>Physics Principles: Period &amp; Restoring Torque</h4>
+          <div class="equation-box">T = 2&pi; &radic;(L / g) &nbsp;&nbsp;|&nbsp;&nbsp; &tau; = &minus;mgL sin(&theta;)</div>
+          <ul class="symbol-list">
+            <li><strong>T</strong>: Oscillation period (seconds) — time for one full back-and-forth swing.</li>
+            <li><strong>L</strong>: Pendulum length (meters) — distance from pivot to center of mass.</li>
+            <li><strong>g</strong>: Gravitational acceleration (m/s&sup2;).</li>
+            <li><strong>&tau;</strong>: Restoring torque (N&middot;m). The <strong>negative sign (&minus;)</strong> means torque always pulls opposite to displacement &theta;, back toward equilibrium.</li>
+          </ul>
+          <p style="font-size:0.86rem;margin-top:0.5rem;">
+            <strong>Small-Angle vs Nonlinear:</strong> For small angles (&lt; 15&deg;), sin(&theta;) &approx; &theta; (in radians), so period depends only on L and g. At larger angles, sin(&theta;) &lt; &theta;, so the restoring torque is weaker than the linear approximation and the true period is slightly longer!
+          </p>
+        </div>
+
+        <div class="physics-card">
+          <h4>Mechanical Connection: Counterweight Return in Puppets</h4>
+          <p style="font-size:0.88rem;margin-bottom:0.6rem;">
+            In wooden automata and shadow puppets, a weighted pendulum bob hung below a pivot acts as an automatic return spring powered by gravity. When the puppeteer nudges the bird's head, the counterweight rises—gaining gravitational potential energy—and gravity smoothly swings it back.
+          </p>
+          <svg class="lab-svg" viewBox="0 0 420 150" role="img" aria-label="Counterweight pendulum return mechanism in a puppet">
+            <rect x="20" y="128" width="380" height="12" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="1.5"/>
+            <rect x="145" y="45" width="14" height="83" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+            <circle cx="152" cy="52" r="5" fill="#C89B3C" stroke="#162238"/>
+            <!-- Rocker beam + bird head -->
+            <g id="ch1-mini-rocker" transform="translate(152, 52)">
+              <line x1="-55" y1="0" x2="65" y2="0" stroke="#7A4F26" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="65" cy="-6" r="10" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+              <polygon points="75,-7 86,-4 75,-1" fill="#D95D24" stroke="#162238"/>
+              <!-- Counterweight hanging below pivot -->
+              <line x1="0" y1="0" x2="0" y2="52" stroke="#162238" stroke-width="2"/>
+              <circle cx="0" cy="52" r="11" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+            </g>
+            <text x="245" y="34" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">Repeated Nodding Motion</text>
+            <text x="172" y="114" font-family="Arial" font-size="10" font-weight="bold" fill="#2A6041">Gravity pulls counterweight down</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER TWO — TRANSMISSION: STRINGS, TENSION AND MECHANICAL CONNECTIONS
+       ======================================================================== -->
+  <section id="chapter2" class="chapter-section">
+    <div class="wrap">
+      <div class="chapter-header">
+        <div>
+          <div class="chapter-num">Chapter Two</div>
+          <h2 class="chapter-title">TRANSMISSION — Strings, Tension &amp; Mechanical Connections</h2>
+        </div>
+        <div class="chapter-subtitle">How a puppeteer's hand transmits pulling force through taut cords</div>
+      </div>
+
+      <!-- 6-Step Learning Sequence -->
+      <div class="pedagogy-bar" data-chapter="ch2">
+        <button class="step-btn active" data-step="observe">1. OBSERVE</button>
+        <button class="step-btn" data-step="question">2. QUESTION</button>
+        <button class="step-btn" data-step="experiment">3. EXPERIMENT</button>
+        <button class="step-btn" data-step="explain">4. EXPLAIN</button>
+        <button class="step-btn" data-step="apply">5. APPLY</button>
+        <button class="step-btn" data-step="challenge">6. CHALLENGE</button>
+      </div>
+
+      <div id="ch2-observe" class="step-panel active">
+        <h4>Observe the Marionette &amp; Control Cross</h4>
+        <p>Every limb on this wooden marionette is connected by a cord to a peg on the overhead cross-shaped control bar. Click any string or select it in the panel to see how a pull at the top becomes rotation at a joint below.</p>
+      </div>
+      <div id="ch2-question" class="step-panel">
+        <h4>Question</h4>
+        <p><strong>Can you push a puppet's arm downward by pushing on its string?</strong> What happens when a string loses tension and goes slack?</p>
+      </div>
+      <div id="ch2-experiment" class="step-panel">
+        <h4>Experiment</h4>
+        <p>Select individual strings, adjust their <strong>Pull Force</strong> sliders, and turn on <strong>Introduce Slack</strong>. Watch the string curve and notice what happens to the tension vector and the limb's motion.</p>
+      </div>
+      <div id="ch2-explain" class="step-panel">
+        <h4>Explain</h4>
+        <p>An ideal massless string transmits tension <strong>T = F</strong> along its length only when taut. When slack, T = 0 N, so only gravity (mg) acts on the limb (&Sigma;F = ma). Strings can <em>pull</em>, never <em>push</em> (no compression).</p>
+      </div>
+      <div id="ch2-apply" class="step-panel">
+        <h4>Apply to Puppetry</h4>
+        <p>Marionette makers choose attachment points carefully: tying a string at the wrist gives a large lift for a small pull, while tying near the elbow gives faster angular swing with more tension required.</p>
+      </div>
+      <div id="ch2-challenge" class="step-panel">
+        <h4>Challenge</h4>
+        <p>Use the 5 Guided Experiments below—especially <strong>Compare Attachment Points</strong>—to see how moving the left-arm string from the wrist to the elbow changes the arm's angle for the same pull!</p>
+      </div>
+
+      <div class="legend-bar">
+        <strong>Diagram Key:</strong>
+        <span class="legend-item"><span class="legend-swatch swatch-orange"></span>String Tension (T)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-blue"></span>Joint Motion</span>
+        <span class="legend-item"><span class="legend-swatch swatch-green"></span>Gravity (mg)</span>
+        <span class="legend-item"><span class="legend-swatch swatch-solid"></span>Marionette Wood &amp; Joints</span>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Main Marionette SVG -->
+        <div class="diagram-frame">
+          <svg id="ch2-svg" class="lab-svg" viewBox="0 0 640 460" role="img" aria-label="Interactive marionette with control cross, strings, and joints">
+            <!-- Control Cross (top) -->
+            <g id="ch2-control-cross">
+              <rect x="195" y="34" width="250" height="14" rx="3" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+              <rect x="311" y="16" width="18" height="58" rx="3" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+              <text x="320" y="12" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">Cross-Shaped Control Bar</text>
+              <!-- Pegs -->
+              <circle id="peg-larm" cx="215" cy="41" r="4.5" fill="#C89B3C" stroke="#162238"/>
+              <circle id="peg-lleg" cx="255" cy="41" r="4.5" fill="#C89B3C" stroke="#162238"/>
+              <circle id="peg-head" cx="320" cy="41" r="4.5" fill="#C89B3C" stroke="#162238"/>
+              <circle id="peg-rleg" cx="385" cy="41" r="4.5" fill="#C89B3C" stroke="#162238"/>
+              <circle id="peg-rarm" cx="425" cy="41" r="4.5" fill="#C89B3C" stroke="#162238"/>
+            </g>
+
+            <!-- Suspension Strings (permanent structural support to shoulders) -->
+            <line x1="288" y1="48" x2="288" y2="188" stroke="#7A4F26" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.65"/>
+            <line x1="352" y1="48" x2="352" y2="188" stroke="#7A4F26" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.65"/>
+
+            <!-- Marionette Body (drawn below strings or behind active highlights) -->
+            <g id="ch2-puppet">
+              <!-- Torso -->
+              <path d="M 290 185 L 350 185 L 342 280 L 298 280 Z" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+              <text x="320" y="236" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#162238">TORSO</text>
+
+              <!-- Head (pivots around neck at 320, 182) -->
+              <g id="ch2-head-group" transform="translate(320,182)">
+                <rect x="-6" y="-12" width="12" height="14" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+                <circle cx="0" cy="-32" r="24" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+                <circle cx="-8" cy="-35" r="2.5" fill="#162238"/>
+                <circle cx="8" cy="-35" r="2.5" fill="#162238"/>
+                <path d="M -7 -22 Q 0 -17 7 -22" fill="none" stroke="#162238" stroke-width="1.8"/>
+                <!-- Head attachment eyelet -->
+                <circle id="eyelet-head" cx="0" cy="-56" r="4" fill="#C89B3C" stroke="#162238" stroke-width="1.3"/>
+              </g>
+              <circle cx="320" cy="182" r="4" fill="#C89B3C" stroke="#162238"/>
+
+              <!-- Left Arm (shoulder at 288,192) -->
+              <g id="ch2-larm-upper" transform="translate(288,192)">
+                <line x1="0" y1="0" x2="-38" y2="34" stroke="#B9874E" stroke-width="11" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="-38" y2="34" stroke="#162238" stroke-width="1.5" stroke-linecap="round" opacity="0.25"/>
+                <circle id="eyelet-larm-elbow" cx="-38" cy="34" r="4.5" fill="#C89B3C" stroke="#162238" stroke-width="1.3"/>
+                <g id="ch2-larm-lower" transform="translate(-38,34)">
+                  <line x1="0" y1="0" x2="-30" y2="36" stroke="#DFC092" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="-30" cy="36" r="6" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+                  <circle id="eyelet-larm-wrist" cx="-30" cy="36" r="3.5" fill="#C89B3C" stroke="#162238"/>
+                </g>
+              </g>
+              <circle cx="288" cy="192" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+
+              <!-- Right Arm (shoulder at 352,192) -->
+              <g id="ch2-rarm-upper" transform="translate(352,192)">
+                <line x1="0" y1="0" x2="38" y2="34" stroke="#B9874E" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="38" cy="34" r="4.5" fill="#C89B3C" stroke="#162238" stroke-width="1.3"/>
+                <g id="ch2-rarm-lower" transform="translate(38,34)">
+                  <line x1="0" y1="0" x2="30" y2="36" stroke="#DFC092" stroke-width="9" stroke-linecap="round"/>
+                  <circle cx="30" cy="36" r="6" fill="url(#wood-grain)" stroke="#162238" stroke-width="1.5"/>
+                  <circle id="eyelet-rarm-wrist" cx="30" cy="36" r="3.5" fill="#C89B3C" stroke="#162238"/>
+                </g>
+              </g>
+              <circle cx="352" cy="192" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+
+              <!-- Left Leg (hip at 304,280) -->
+              <g id="ch2-lleg-upper" transform="translate(304,280)">
+                <line x1="0" y1="0" x2="-10" y2="62" stroke="#B9874E" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="-10" cy="62" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.4"/>
+                <circle id="eyelet-lleg-knee" cx="-10" cy="62" r="3.5" fill="#C89B3C" stroke="#162238"/>
+                <g id="ch2-lleg-lower" transform="translate(-10,62)">
+                  <line x1="0" y1="0" x2="-4" y2="62" stroke="#DFC092" stroke-width="10" stroke-linecap="round"/>
+                  <ellipse cx="-8" cy="66" rx="12" ry="6" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+                </g>
+              </g>
+              <circle cx="304" cy="280" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+
+              <!-- Right Leg (hip at 336,280) -->
+              <g id="ch2-rleg-upper" transform="translate(336,280)">
+                <line x1="0" y1="0" x2="10" y2="62" stroke="#B9874E" stroke-width="12" stroke-linecap="round"/>
+                <circle cx="10" cy="62" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.4"/>
+                <circle id="eyelet-rleg-knee" cx="10" cy="62" r="3.5" fill="#C89B3C" stroke="#162238"/>
+                <g id="ch2-rleg-lower" transform="translate(10,62)">
+                  <line x1="0" y1="0" x2="4" y2="62" stroke="#DFC092" stroke-width="10" stroke-linecap="round"/>
+                  <ellipse cx="8" cy="66" rx="12" ry="6" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+                </g>
+              </g>
+              <circle cx="336" cy="280" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+            </g>
+
+            <!-- Interactive Control Strings (paths updated dynamically in JS) -->
+            <path id="str-larm" class="marionette-string" data-str="larm" d="" fill="none" stroke="#162238" stroke-width="2" style="cursor:pointer;"/>
+            <path id="str-rarm" class="marionette-string" data-str="rarm" d="" fill="none" stroke="#162238" stroke-width="2" style="cursor:pointer;"/>
+            <path id="str-head" class="marionette-string" data-str="head" d="" fill="none" stroke="#162238" stroke-width="2" style="cursor:pointer;"/>
+            <path id="str-lleg" class="marionette-string" data-str="lleg" d="" fill="none" stroke="#162238" stroke-width="2" style="cursor:pointer;"/>
+            <path id="str-rleg" class="marionette-string" data-str="rleg" d="" fill="none" stroke="#162238" stroke-width="2" style="cursor:pointer;"/>
+
+            <!-- Active Selection Highlights & Force/Motion Vectors -->
+            <circle id="ch2-attach-highlight" cx="0" cy="0" r="9" fill="none" stroke="#D95D24" stroke-width="2.5"/>
+            <line id="ch2-vec-tension" x1="0" y1="0" x2="0" y2="0" stroke="#D95D24" stroke-width="3" marker-end="url(#arrow-orange)"/>
+            <text id="ch2-lbl-tension" x="0" y="0" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">T</text>
+
+            <line id="ch2-vec-gravity" x1="0" y1="0" x2="0" y2="0" stroke="#2A6041" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+            <text id="ch2-lbl-gravity" x="0" y="0" font-family="Arial" font-size="11" font-weight="bold" fill="#2A6041">mg</text>
+
+            <path id="ch2-vec-motion" d="" fill="none" stroke="#246EB9" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+            <!-- Anatomical Callout Labels -->
+            <text x="115" y="195" font-family="Arial" font-size="10" fill="#3D4D66">Shoulder Joint</text>
+            <text x="115" y="232" font-family="Arial" font-size="10" fill="#3D4D66">Elbow Joint</text>
+            <text x="415" y="284" font-family="Arial" font-size="10" fill="#3D4D66">Hip Joint</text>
+            <text x="415" y="346" font-family="Arial" font-size="10" fill="#3D4D66">Knee Joint</text>
+          </svg>
+          <div class="diagram-caption">
+            <span>FIG 2.1 — Marionette String &amp; Joint Transmission</span>
+            <span id="ch2-status-note" class="hand-note">Click any string on the diagram to inspect its tension.</span>
+          </div>
+        </div>
+
+        <!-- Chapter 2 Controls & Free Body Diagram -->
+        <div class="control-panel">
+          <div class="panel-title">
+            <span>String &amp; Tension Controls</span>
+            <button class="btn btn-outline" id="ch2-reset-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;">Release All</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label for="ch2-select-str">Active Selected String</label>
+            </div>
+            <select id="ch2-select-str">
+              <option value="larm">Left Arm String</option>
+              <option value="rarm">Right Arm String</option>
+              <option value="head">Head Control String</option>
+              <option value="lleg">Left Leg (Knee) String</option>
+              <option value="rleg">Right Leg (Knee) String</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header"><label for="ch2-pull-larm">Left Arm Pull</label><span class="control-val" id="ch2-val-larm">0%</span></div>
+            <input type="range" id="ch2-pull-larm" min="0" max="100" value="0">
+          </div>
+          <div class="control-group">
+            <div class="control-header"><label for="ch2-pull-rarm">Right Arm Pull</label><span class="control-val" id="ch2-val-rarm">0%</span></div>
+            <input type="range" id="ch2-pull-rarm" min="0" max="100" value="0">
+          </div>
+          <div class="control-group">
+            <div class="control-header"><label for="ch2-pull-head">Head Lift / Tilt</label><span class="control-val" id="ch2-val-head">20%</span></div>
+            <input type="range" id="ch2-pull-head" min="0" max="100" value="20">
+          </div>
+          <div class="control-group">
+            <div class="control-header"><label for="ch2-pull-lleg">Left Leg Lift</label><span class="control-val" id="ch2-val-lleg">0%</span></div>
+            <input type="range" id="ch2-pull-lleg" min="0" max="100" value="0">
+          </div>
+          <div class="control-group">
+            <div class="control-header"><label for="ch2-pull-rleg">Right Leg Lift</label><span class="control-val" id="ch2-val-rleg">0%</span></div>
+            <input type="range" id="ch2-pull-rleg" min="0" max="100" value="0">
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-outline" id="ch2-slack-btn">Introduce Slack: OFF</button>
+            <button class="btn btn-outline" id="ch2-attach-btn">Left Arm Attach: Wrist</button>
+          </div>
+
+          <!-- Readouts -->
+          <div class="readout-grid">
+            <div class="readout-box">
+              <div class="readout-label">String Tension (T)</div>
+              <div class="readout-value" id="ch2-out-tension">0.0 N</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Limb Weight (mg)</div>
+              <div class="readout-value" id="ch2-out-weight">2.45 N</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">String State</div>
+              <div class="readout-value" id="ch2-out-state">TAUT</div>
+            </div>
+            <div class="readout-box">
+              <div class="readout-label">Affected Joint</div>
+              <div class="readout-value" id="ch2-out-joint">Left Shoulder</div>
+            </div>
+          </div>
+
+          <!-- Guided Experiments -->
+          <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px dashed var(--navy-faint);">
+            <div class="tech-label" style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:var(--green);">Guided Experiments:</div>
+            <div class="challenge-list">
+              <button class="challenge-btn" data-ch2exp="1">1. Pull Left Arm</button>
+              <button class="challenge-btn" data-ch2exp="2">2. Pull Both Arms</button>
+              <button class="challenge-btn" data-ch2exp="3">3. Release String</button>
+              <button class="challenge-btn" data-ch2exp="4">4. Introduce Slack</button>
+              <button class="challenge-btn" data-ch2exp="5">5. Compare Attachment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physics & Free-Body Diagram Strip -->
+      <div class="physics-strip">
+        <div class="physics-card">
+          <h4>Physics Principles: Tension &amp; Newton's Second Law</h4>
+          <div class="equation-box">T = F &nbsp;&nbsp;|&nbsp;&nbsp; &Sigma;F = ma</div>
+          <ul class="symbol-list">
+            <li><strong>T</strong>: Tension force transmitted along a taut, massless string (Newtons).</li>
+            <li><strong>F</strong>: Pulling force applied by the puppeteer's hand at the control bar.</li>
+            <li><strong>&Sigma;F</strong>: Net force on the limb (Tension upward minus Gravity downward).</li>
+            <li><strong>m, a</strong>: Limb mass (kg) and resulting acceleration (m/s&sup2;).</li>
+          </ul>
+          <p style="font-size:0.86rem;margin-top:0.5rem;">
+            <strong>Why Slack Breaks Control:</strong> A flexible cord has zero compressive stiffness. If you lower the control bar faster than gravity pulls the limb down, the string goes slack (T = 0) and transmits no force.
+          </p>
+        </div>
+
+        <div class="physics-card">
+          <h4>Live Free-Body Diagram (Selected Component)</h4>
+          <svg id="ch2-fbd-svg" class="lab-svg" viewBox="0 0 380 165" role="img" aria-label="Free-body diagram of suspended puppet limb">
+            <rect x="155" y="65" width="70" height="34" rx="6" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+            <circle cx="190" cy="82" r="4" fill="#162238"/>
+            <text x="190" y="57" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#162238" id="ch2-fbd-name">Left Arm</text>
+            <!-- Tension arrow up -->
+            <line id="ch2-fbd-t" x1="190" y1="65" x2="190" y2="25" stroke="#D95D24" stroke-width="3" marker-end="url(#arrow-orange)"/>
+            <text id="ch2-fbd-t-lbl" x="202" y="34" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">T = 0.0 N</text>
+            <!-- Gravity arrow down -->
+            <line id="ch2-fbd-g" x1="190" y1="99" x2="190" y2="142" stroke="#2A6041" stroke-width="3" marker-end="url(#arrow-green)"/>
+            <text id="ch2-fbd-g-lbl" x="202" y="138" font-family="Arial" font-size="11" font-weight="bold" fill="#2A6041">mg = 2.45 N</text>
+            <!-- Net force readout -->
+            <text id="ch2-fbd-net" x="20" y="154" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#162238">&Sigma;F = 0.00 N (Balanced)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER THREE — TRANSFORMATION: LEVERS, PULLEYS, GEARS & MECHANICAL ADVANTAGE
+       ======================================================================== -->
+  <section id="chapter3" class="chapter-section">
+    <div class="wrap">
+      <div class="chapter-header">
+        <div>
+          <div class="chapter-num">Chapter Three</div>
+          <h2 class="chapter-title">TRANSFORMATION — Levers, Pulleys, Gears &amp; Mechanical Advantage</h2>
+        </div>
+        <div class="chapter-subtitle">How mechanical arrangements multiply force, change direction, or transform speed</div>
+      </div>
+
+      <!-- 6-Step Learning Sequence -->
+      <div class="pedagogy-bar" data-chapter="ch3">
+        <button class="step-btn active" data-step="observe">1. OBSERVE</button>
+        <button class="step-btn" data-step="question">2. QUESTION</button>
+        <button class="step-btn" data-step="experiment">3. EXPERIMENT</button>
+        <button class="step-btn" data-step="explain">4. EXPLAIN</button>
+        <button class="step-btn" data-step="apply">5. APPLY</button>
+        <button class="step-btn" data-step="challenge">6. CHALLENGE</button>
+      </div>
+
+      <div id="ch3-observe" class="step-panel active">
+        <h4>Observe Three Ways to Transform a Force</h4>
+        <p>Switch between the <strong>Lever</strong>, <strong>Pulley</strong>, and <strong>Gear</strong> workbenches below. Notice how each mechanism takes an input force or rotation and transforms its size, direction, or speed.</p>
+      </div>
+      <div id="ch3-question" class="step-panel">
+        <h4>Question</h4>
+        <p><strong>If a lever or pulley lets you lift a heavy load with a small force, are you getting "free" energy?</strong> Look closely at the distance your hand moves compared to the load.</p>
+      </div>
+      <div id="ch3-experiment" class="step-panel">
+        <h4>Experiment</h4>
+        <p>Slide the <strong>Fulcrum</strong> on the lever, switch between <strong>Fixed, Movable, and Compound Pulleys</strong> while pulling the rope, and change the <strong>Teeth Ratio</strong> on the meshing gears.</p>
+      </div>
+      <div id="ch3-explain" class="step-panel">
+        <h4>Explain</h4>
+        <p>Ideal machines conserve work (W = F &times; d). By applying a smaller force over a longer distance—or spinning a small gear faster to turn a large gear with more torque—you trade distance or speed for mechanical advantage.</p>
+      </div>
+      <div id="ch3-apply" class="step-panel">
+        <h4>Apply to Puppetry</h4>
+        <p>Explore the <strong>Puppet Mechanisms</strong> strip at the bottom of this chapter to see how levers snap a crocodile's jaw, pulleys lift heavy wings, and gears turn a puppet's head smoothly.</p>
+      </div>
+      <div id="ch3-challenge" class="step-panel">
+        <h4>Challenge</h4>
+        <p>In the Lever Workbench, place the 100 N load at the right end and move the fulcrum until you can balance it with only <strong>25 N</strong> of effort (MA = 4.0). Then switch to Gears and create a <strong>3:1 torque multiplier</strong>.</p>
+      </div>
+
+      <div class="legend-bar">
+        <strong>Diagram Key:</strong>
+        <span class="legend-item"><span class="legend-swatch swatch-orange"></span>Applied Effort / Torque</span>
+        <span class="legend-item"><span class="legend-swatch swatch-blue"></span>Motion / Rotation</span>
+        <span class="legend-item"><span class="legend-swatch swatch-green"></span>Load / Weight</span>
+        <span class="legend-item"><span class="legend-swatch swatch-dashed"></span>Dimension / Axis</span>
+      </div>
+
+      <!-- Sub-Lab Selector -->
+      <div class="sublab-tabs" role="tablist" aria-label="Transformation Mechanisms">
+        <button class="btn btn-orange ch3-tab-btn" data-sublab="lever">A. First-Class Lever</button>
+        <button class="btn btn-outline ch3-tab-btn" data-sublab="pulley">B. Pulley Laboratory</button>
+        <button class="btn btn-outline ch3-tab-btn" data-sublab="gear">C. Meshing Gears</button>
+      </div>
+
+      <!-- SUB-LAB A: LEVER -->
+      <div id="ch3-sublab-lever" class="sublab-panel active">
+        <div class="lab-grid">
+          <div class="diagram-frame">
+            <svg id="ch3-lever-svg" class="lab-svg" viewBox="0 0 640 360" role="img" aria-label="Interactive first-class lever with movable fulcrum">
+              <!-- Ground & Support -->
+              <rect x="40" y="305" width="560" height="20" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+              <line x1="80" y1="305" x2="560" y2="305" stroke="#162238" stroke-width="1"/>
+
+              <!-- Movable Fulcrum -->
+              <g id="ch3-fulcrum-group" transform="translate(320, 240)">
+                <polygon points="0,0 -24,65 24,65" fill="#7A4F26" stroke="#162238" stroke-width="2"/>
+                <circle cx="0" cy="4" r="5" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+                <text x="0" y="82" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">Fulcrum</text>
+              </g>
+
+              <!-- Lever Beam Group (pivots at fulcrum) -->
+              <g id="ch3-beam-group" transform="translate(320, 240)">
+                <rect id="ch3-beam-rect" x="-220" y="-10" width="440" height="16" rx="3" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+                <!-- Effort Point (left end at x = -200 relative to beam center, adjusted dynamically) -->
+                <g id="ch3-effort-marker">
+                  <circle cx="0" cy="0" r="5" fill="#D95D24" stroke="#162238"/>
+                </g>
+                <!-- Load Box (right end) -->
+                <g id="ch3-load-box">
+                  <rect x="-24" y="-48" width="48" height="38" fill="#2A6041" stroke="#162238" stroke-width="2"/>
+                  <text id="ch3-load-box-txt" x="0" y="-25" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#FFFDF7">60 N</text>
+                </g>
+              </g>
+
+              <!-- Force & Dimension Vectors (world coordinates) -->
+              <line id="ch3-vec-effort" x1="120" y1="165" x2="120" y2="230" stroke="#D95D24" stroke-width="3" marker-end="url(#arrow-orange)"/>
+              <text id="ch3-lbl-effort" x="128" y="182" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">Effort F&#8321;</text>
+
+              <line id="ch3-vec-load" x1="520" y1="240" x2="520" y2="295" stroke="#2A6041" stroke-width="3" marker-end="url(#arrow-green)"/>
+              <text id="ch3-lbl-load" x="528" y="285" font-family="Arial" font-size="11" font-weight="bold" fill="#2A6041">Load F&#8322;</text>
+
+              <!-- Arm Dimension Lines -->
+              <line id="ch3-dim-d1" x1="120" y1="120" x2="320" y2="120" stroke="#162238" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text id="ch3-lbl-d1" x="220" y="112" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">d&#8321; = 1.00 m</text>
+
+              <line id="ch3-dim-d2" x1="320" y1="120" x2="520" y2="120" stroke="#162238" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text id="ch3-lbl-d2" x="420" y="112" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#2A6041">d&#8322; = 1.00 m</text>
+
+              <!-- Rotation Indicator -->
+              <path id="ch3-lever-rot" d="" fill="none" stroke="#246EB9" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+              <text id="ch3-lever-balance-badge" x="320" y="38" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#2A6041">BALANCED (F&#8321;d&#8321; = F&#8322;d&#8322;)</text>
+            </svg>
+            <div class="diagram-caption">
+              <span>FIG 3.1 — First-Class Lever &amp; Principle of Moments</span>
+              <span class="hand-note">Move the fulcrum to change d&#8321; and d&#8322;</span>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="panel-title">
+              <span>Lever Controls</span>
+              <button class="btn btn-outline" id="ch3-lever-balance-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;">Auto-Balance</button>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-fulcrum">Fulcrum Position (x)</label><span class="control-val" id="ch3-fulcrum-val">Center (0.00 m)</span></div>
+              <input type="range" id="ch3-fulcrum" min="-0.60" max="0.60" step="0.05" value="0">
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-effort">Applied Effort (F&#8321;)</label><span class="control-val" id="ch3-effort-val">60 N</span></div>
+              <input type="range" id="ch3-effort" min="5" max="200" step="1" value="60">
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-load">Load Weight (F&#8322;)</label><span class="control-val" id="ch3-load-val">60 N</span></div>
+              <input type="range" id="ch3-load" min="10" max="200" step="5" value="60">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><div class="readout-label">Effort Arm (d&#8321;)</div><div class="readout-value" id="ch3-out-d1">1.00 m</div></div>
+              <div class="readout-box"><div class="readout-label">Load Arm (d&#8322;)</div><div class="readout-value" id="ch3-out-d2">1.00 m</div></div>
+              <div class="readout-box"><div class="readout-label">Balancing Effort Req.</div><div class="readout-value" id="ch3-out-req">60.0 N</div></div>
+              <div class="readout-box"><div class="readout-label">Mechanical Adv. (MA)</div><div class="readout-value" id="ch3-out-ma">1.00&times;</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB B: PULLEY LABORATORY -->
+      <div id="ch3-sublab-pulley" class="sublab-panel">
+        <div class="lab-grid">
+          <div class="diagram-frame">
+            <svg id="ch3-pulley-svg" class="lab-svg" viewBox="0 0 640 380" role="img" aria-label="Interactive pulley laboratory">
+              <!-- Overhead Beam -->
+              <rect x="80" y="22" width="480" height="22" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+              <text x="320" y="16" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">Fixed Overhead Support Beam</text>
+
+              <!-- Dynamic Pulley System Container -->
+              <g id="ch3-pulley-scene"></g>
+            </svg>
+            <div class="diagram-caption">
+              <span id="ch3-pulley-fig-lbl">FIG 3.2 — Single Fixed Pulley (IMA = 1)</span>
+              <span class="hand-note">Count the rope segments supporting the load!</span>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="panel-title"><span>Pulley Configuration</span></div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-pulley-type">Pulley System</label></div>
+              <select id="ch3-pulley-type">
+                <option value="fixed">1. Fixed Pulley (1 supporting rope, IMA = 1)</option>
+                <option value="movable">2. Movable Pulley (2 supporting ropes, IMA = 2)</option>
+                <option value="compound">3. Compound Block &amp; Tackle (4 supporting ropes, IMA = 4)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-pulley-load">Load Weight (F_load)</label><span class="control-val" id="ch3-pulley-load-val">120 N</span></div>
+              <input type="range" id="ch3-pulley-load" min="20" max="240" step="10" value="120">
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-pulley-pull">Rope Pull Distance (d_effort)</label><span class="control-val" id="ch3-pulley-pull-val">0.40 m</span></div>
+              <input type="range" id="ch3-pulley-pull" min="0" max="1.20" step="0.04" value="0.40">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-orange" id="ch3-pulley-anim-btn">Pull Rope Smoothly</button>
+              <button class="btn btn-outline" id="ch3-pulley-reset-btn">Reset</button>
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><div class="readout-label">Supporting Segments (n)</div><div class="readout-value" id="ch3-p-seg">1</div></div>
+              <div class="readout-box"><div class="readout-label">Ideal Mech. Adv. (IMA)</div><div class="readout-value" id="ch3-p-ima">1&times;</div></div>
+              <div class="readout-box"><div class="readout-label">Required Effort (F_eff)</div><div class="readout-value" id="ch3-p-eff">120.0 N</div></div>
+              <div class="readout-box"><div class="readout-label">Load Lift (d_load)</div><div class="readout-value" id="ch3-p-lift">0.40 m</div></div>
+              <div class="readout-box"><div class="readout-label">Work In (F_eff &middot; d_eff)</div><div class="readout-value" id="ch3-p-win">48.0 J</div></div>
+              <div class="readout-box"><div class="readout-label">Work Out (F_load &middot; d_load)</div><div class="readout-value" id="ch3-p-wout">48.0 J</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-LAB C: GEAR MECHANISM -->
+      <div id="ch3-sublab-gear" class="sublab-panel">
+        <div class="lab-grid">
+          <div class="diagram-frame">
+            <svg id="ch3-gear-svg" class="lab-svg" viewBox="0 0 640 360" role="img" aria-label="Interactive meshing gears experiment">
+              <!-- Wooden Mounting Plate -->
+              <rect x="70" y="55" width="500" height="250" rx="6" fill="#FAF4E6" stroke="#162238" stroke-width="2"/>
+              <text x="320" y="42" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#162238">Gearbox Mounting Plate (Pitch Circles Tangent)</text>
+
+              <!-- Dynamic Gears Container -->
+              <g id="ch3-gear1-group"></g>
+              <g id="ch3-gear2-group"></g>
+
+              <!-- Direction Arrows & Labels -->
+              <path id="ch3-gear1-arrow" d="" fill="none" stroke="#D95D24" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+              <path id="ch3-gear2-arrow" d="" fill="none" stroke="#246EB9" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+              <text id="ch3-gear1-lbl" x="200" y="330" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">Driver Gear (N&#8321;)</text>
+              <text id="ch3-gear2-lbl" x="440" y="330" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#246EB9">Driven Gear (N&#8322;)</text>
+            </svg>
+            <div class="diagram-caption">
+              <span>FIG 3.3 — Meshing Spur Gears (Opposite Rotation)</span>
+              <span class="hand-note">&omega;&#8321;N&#8321; = &omega;&#8322;N&#8322; (no tooth slip)</span>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="panel-title">
+              <span>Gear Train Parameters</span>
+              <button class="btn btn-orange" id="ch3-gear-play-btn" style="padding:0.25rem 0.55rem;font-size:0.74rem;">Pause</button>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-n1">Driver Gear Teeth (N&#8321;)</label><span class="control-val" id="ch3-n1-val">12 teeth</span></div>
+              <input type="range" id="ch3-n1" min="8" max="28" step="1" value="12">
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-n2">Driven Gear Teeth (N&#8322;)</label><span class="control-val" id="ch3-n2-val">24 teeth</span></div>
+              <input type="range" id="ch3-n2" min="8" max="28" step="1" value="24">
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch3-w1">Driver Speed (&omega;&#8321;)</label><span class="control-val" id="ch3-w1-val">30 RPM</span></div>
+              <input type="range" id="ch3-w1" min="5" max="80" step="5" value="30">
+            </div>
+            <div class="readout-grid">
+              <div class="readout-box"><div class="readout-label">Driver Rotation</div><div class="readout-value" id="ch3-g-dir1">Clockwise (CW)</div></div>
+              <div class="readout-box"><div class="readout-label">Driven Rotation</div><div class="readout-value" id="ch3-g-dir2">Counter-CW (CCW)</div></div>
+              <div class="readout-box"><div class="readout-label">Driven Speed (&omega;&#8322;)</div><div class="readout-value" id="ch3-g-w2">15.0 RPM</div></div>
+              <div class="readout-box"><div class="readout-label">Torque Ratio (&tau;&#8322;/&tau;&#8321;)</div><div class="readout-value" id="ch3-g-trq">2.00&times;</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physics Equations + Mechanical Application in Puppets -->
+      <div class="physics-strip">
+        <div class="physics-card">
+          <h4>Physics Principles: Moments, Work &amp; Gear Ratios</h4>
+          <div class="equation-box">F&#8321;d&#8321; = F&#8322;d&#8322; &nbsp;|&nbsp; W = F&middot;d &nbsp;|&nbsp; &omega;&#8321;N&#8321; = &omega;&#8322;N&#8322;</div>
+          <ul class="symbol-list">
+            <li><strong>F&#8321;d&#8321; = F&#8322;d&#8322;</strong>: Principle of moments—a small effort at a larger distance balances a heavy load.</li>
+            <li><strong>IMA = n</strong>: For ideal pulleys, mechanical advantage equals the number of supporting rope segments.</li>
+            <li><strong>&omega;&#8321;N&#8321; = &omega;&#8322;N&#8322;</strong>: Meshing teeth move at the same linear speed, so a larger gear turns slower with proportionally greater torque (&tau;&#8322;/&tau;&#8321; = N&#8322;/N&#8321;).</li>
+          </ul>
+        </div>
+
+        <div class="physics-card">
+          <h4>Mechanical Application: Machines Inside Puppets</h4>
+          <div class="btn-row" style="margin-top:0;margin-bottom:0.65rem;">
+            <button class="btn btn-outline ch3-app-btn active-toggle" data-app="jaw">Hinged Jaw (Lever)</button>
+            <button class="btn btn-outline ch3-app-btn" data-app="wing">Wing Lift (Pulley)</button>
+            <button class="btn btn-outline ch3-app-btn" data-app="head">Head Turn (Gears)</button>
+          </div>
+          <svg id="ch3-app-svg" class="lab-svg" viewBox="0 0 420 140" role="img" aria-label="Puppet mechanism application diagram"></svg>
+          <p id="ch3-app-desc" style="font-size:0.84rem;margin-top:0.45rem;">
+            A puppet's lower jaw is a lever: pressing a small tab behind the pivot snaps the long wooden jaw open.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHAPTER FOUR — CREATION: DESIGN YOUR OWN MECHANICAL PUPPET
+       ======================================================================== -->
+  <section id="chapter4" class="chapter-section">
+    <div class="wrap">
+      <div class="chapter-header">
+        <div>
+          <div class="chapter-num">Chapter Four</div>
+          <h2 class="chapter-title">CREATION — Design Your Own Mechanical Puppet</h2>
+        </div>
+        <div class="chapter-subtitle">Combine gravity, strings, levers, pulleys, and gears into an original invention</div>
+      </div>
+
+      <!-- 6-Step Learning Sequence -->
+      <div class="pedagogy-bar" data-chapter="ch4">
+        <button class="step-btn active" data-step="observe">1. OBSERVE</button>
+        <button class="step-btn" data-step="question">2. QUESTION</button>
+        <button class="step-btn" data-step="experiment">3. EXPERIMENT</button>
+        <button class="step-btn" data-step="explain">4. EXPLAIN</button>
+        <button class="step-btn" data-step="apply">5. APPLY</button>
+        <button class="step-btn" data-step="challenge">6. CHALLENGE</button>
+      </div>
+
+      <div id="ch4-observe" class="step-panel active">
+        <h4>Observe Your Assembly Workbench</h4>
+        <p>Start with the base wooden puppet in the assembly studio. Notice the orange attachment rings, brass pivot pins, and counterweight node on the canvas.</p>
+      </div>
+      <div id="ch4-question" class="step-panel">
+        <h4>Question</h4>
+        <p><strong>Which mechanism best matches each expressive movement?</strong> A snappy jaw, a graceful wingbeat, and a rhythmic swaying tail each call for a different mechanical principle.</p>
+      </div>
+      <div id="ch4-experiment" class="step-panel">
+        <h4>Experiment</h4>
+        <p>Configure the puppet's anatomy, assign mechanisms to each body part, and <strong>drag the orange Control Attachment Point</strong> directly on the SVG workbench. Press <strong>PLAY SIMULATION</strong> to test your design.</p>
+      </div>
+      <div id="ch4-explain" class="step-panel">
+        <h4>Explain</h4>
+        <p>Your Engineering Report below traces the complete chain of causality: <em>Input Force &rarr; Transmission &rarr; Transformation &rarr; Output Movement</em>, including the role of gravity as a return force.</p>
+      </div>
+      <div id="ch4-apply" class="step-panel">
+        <h4>Apply</h4>
+        <p>Print or save your Engineering Report as a workshop blueprint—just as master puppet builders document their linkages before carving wood.</p>
+      </div>
+      <div id="ch4-challenge" class="step-panel">
+        <h4>Challenge</h4>
+        <p>Design a <strong>Mechanical Bird</strong> with a <em>Hinged Jaw</em>, a <em>Wing Linkage</em>, and a <em>Pendulum Counterweight</em> tail that returns automatically under gravity.</p>
+      </div>
+
+      <div class="lab-grid">
+        <!-- Assembly & Live Preview SVG -->
+        <div class="diagram-frame">
+          <svg id="ch4-svg" class="lab-svg" viewBox="0 0 640 430" role="img" aria-label="Interactive custom mechanical puppet assembly studio">
+            <!-- Overhead Control Bar / Frame -->
+            <rect x="170" y="20" width="300" height="14" rx="3" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+            <text x="320" y="14" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#162238">Workshop Assembly Rig (Drag Orange Attachment Ring)</text>
+
+            <!-- Dynamic Puppet Assembly Container -->
+            <g id="ch4-puppet-stage"></g>
+
+            <!-- Draggable Control Attachment Node -->
+            <g id="ch4-drag-node" style="cursor:grab;">
+              <circle cx="240" cy="110" r="11" fill="rgba(217, 93, 36, 0.2)" stroke="#D95D24" stroke-width="2" stroke-dasharray="3,2"/>
+              <circle cx="240" cy="110" r="5" fill="#D95D24" stroke="#162238" stroke-width="1.5"/>
+              <text id="ch4-drag-lbl" x="255" y="114" font-family="Arial" font-size="10" font-weight="bold" fill="#D95D24">Drag Anchor</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">
+            <span>FIG 4.1 — Custom Puppet Assembly &amp; Live Motion Preview</span>
+            <span id="ch4-sim-status" class="hand-note">Press PLAY to animate your mechanisms</span>
+          </div>
+        </div>
+
+        <!-- Puppet Designer Controls -->
+        <div class="control-panel">
+          <div class="panel-title">
+            <span>Puppet Designer</span>
+            <button class="btn btn-orange" id="ch4-play-btn" style="padding:0.3rem 0.7rem;font-size:0.78rem;">PLAY Simulation</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header"><label for="ch4-name">Puppet Name</label></div>
+            <input type="text" id="ch4-name" value="Aether Peacock Mk. I" maxlength="40">
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-body">Body Type</label></div>
+              <select id="ch4-body">
+                <option value="marionette">Human Marionette</option>
+                <option value="bird" selected>Mechanical Bird</option>
+                <option value="dragon">Dragon / Beast</option>
+                <option value="automaton">Tabletop Automaton</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-head">Head Shape</label></div>
+              <select id="ch4-head">
+                <option value="round">Round Wooden</option>
+                <option value="angular">Angular Geometric</option>
+                <option value="beaked" selected>Beaked Avian</option>
+                <option value="jaw">Hinged Jaw</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-limbs">Moving Limbs</label></div>
+              <select id="ch4-limbs">
+                <option value="2">2 Limbs</option>
+                <option value="4" selected>4 Limbs</option>
+                <option value="6">6 Limbs</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-appendage">Tail / Wing</label></div>
+              <select id="ch4-appendage">
+                <option value="wing" selected>Articulated Wings</option>
+                <option value="tail">Counterweight Tail</option>
+                <option value="both">Both Wings &amp; Tail</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-armlen">Arm / Wing Span</label><span class="control-val" id="ch4-armlen-val">75 px</span></div>
+              <input type="range" id="ch4-armlen" min="45" max="105" value="75">
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-leglen">Leg Length</label><span class="control-val" id="ch4-leglen-val">70 px</span></div>
+              <input type="range" id="ch4-leglen" min="45" max="100" value="70">
+            </div>
+          </div>
+
+          <div class="panel-title" style="margin-top:0.5rem;"><span>Body-Part Mechanism Assignment</span></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-mech-arm">Arm / Wing</label></div>
+              <select id="ch4-mech-arm">
+                <option value="string">String &amp; Tension</option>
+                <option value="linkage" selected>Four-Bar Linkage</option>
+                <option value="pulley">Pulley &amp; Cord</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-mech-head">Head / Jaw</label></div>
+              <select id="ch4-mech-head">
+                <option value="lever" selected>Lever &amp; Pivot</option>
+                <option value="gear">Meshing Gear</option>
+                <option value="string">String &amp; Tension</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-mech-tail">Tail / Repeated</label></div>
+              <select id="ch4-mech-tail">
+                <option value="pendulum" selected>Pendulum Counterweight</option>
+                <option value="pulley">Pulley &amp; String</option>
+                <option value="none">Fixed</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-header"><label for="ch4-mech-leg">Legs</label></div>
+              <select id="ch4-mech-leg">
+                <option value="joint" selected>Joint &amp; Linkage</option>
+                <option value="string">String &amp; Tension</option>
+                <option value="pendulum">Gravity Swing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row no-print">
+            <button class="btn btn-green" id="ch4-print-btn">Print Engineering Report</button>
+            <button class="btn btn-outline" id="ch4-reset-btn">Reset Design</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engineering Report -->
+      <div class="report-sheet" id="ch4-report">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:0.5rem;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0;">NAXXATRA &times; DHAATU WORKSHOP BLUEPRINT</div>
+            <h3 style="margin:0;">Engineering Design Report: <span id="rep-name">Aether Peacock Mk. I</span></h3>
+          </div>
+          <span class="mono" style="font-size:0.8rem;color:var(--navy-soft);">REV 2027.1</span>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-field"><strong>Body Architecture &amp; Components</strong><span id="rep-components"></span></div>
+          <div class="report-field"><strong>Intended Movements</strong><span id="rep-movements"></span></div>
+          <div class="report-field"><strong>Selected Mechanisms</strong><span id="rep-mechanisms"></span></div>
+          <div class="report-field"><strong>Source of Applied Force</strong><span id="rep-source"></span></div>
+          <div class="report-field"><strong>How Force Is Transmitted</strong><span id="rep-transmission"></span></div>
+          <div class="report-field"><strong>How Movement Is Produced</strong><span id="rep-production"></span></div>
+          <div class="report-field"><strong>Role of Gravity</strong><span id="rep-gravity"></span></div>
+          <div class="report-field"><strong>Core Physical Principles</strong><span id="rep-principles"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MECHANICAL DISSECTION MODE — TAKE THE PUPPET APART
+       ======================================================================== -->
+  <section id="dissection" class="chapter-section" style="background:rgba(232, 222, 201, 0.45);">
+    <div class="wrap">
+      <div class="chapter-header">
+        <div>
+          <div class="chapter-num" style="color:var(--orange);">Mechanical Dissection Mode</div>
+          <h2 class="chapter-title">TAKE THE PUPPET APART</h2>
+        </div>
+        <div class="chapter-subtitle">Exploded-view inspection of every mechanical component</div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="diagram-frame">
+          <svg id="dissect-svg" class="lab-svg" viewBox="0 0 640 420" role="img" aria-label="Exploded view dissection of a mechanical puppet">
+            <!-- Explosion Axis Guides -->
+            <line x1="320" y1="30" x2="320" y2="395" stroke="#162238" stroke-width="1" stroke-dasharray="4,4" opacity="0.35"/>
+            <line x1="110" y1="215" x2="530" y2="215" stroke="#162238" stroke-width="1" stroke-dasharray="4,4" opacity="0.35"/>
+
+            <!-- Component Groups (translated dynamically by explosion factor) -->
+            <g id="dcomp-control" class="d-part" data-part="control" style="cursor:pointer;">
+              <rect x="210" y="34" width="220" height="14" rx="3" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>
+              <rect x="311" y="20" width="18" height="44" rx="3" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+              <text x="442" y="45" font-family="Arial" font-size="10" font-weight="bold" fill="#162238">Control Bar</text>
+            </g>
+
+            <g id="dcomp-strings" class="d-part" data-part="strings" style="cursor:pointer;">
+              <line x1="230" y1="48" x2="230" y2="185" stroke="#D95D24" stroke-width="2.2"/>
+              <line x1="320" y1="48" x2="320" y2="128" stroke="#D95D24" stroke-width="2.2"/>
+              <line x1="410" y1="48" x2="410" y2="185" stroke="#D95D24" stroke-width="2.2"/>
+              <text x="418" y="115" font-family="Arial" font-size="10" font-weight="bold" fill="#D95D24">Control Strings</text>
+            </g>
+
+            <g id="dcomp-body" class="d-part" data-part="body" style="cursor:pointer;">
+              <!-- Head -->
+              <circle cx="320" cy="148" r="22" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+              <!-- Torso -->
+              <path d="M 288 182 L 352 182 L 344 275 L 296 275 Z" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+              <!-- Limbs -->
+              <line x1="280" y1="190" x2="225" y2="238" stroke="#B9874E" stroke-width="10" stroke-linecap="round"/>
+              <line x1="360" y1="190" x2="415" y2="238" stroke="#B9874E" stroke-width="10" stroke-linecap="round"/>
+              <line x1="304" y1="282" x2="294" y2="362" stroke="#B9874E" stroke-width="11" stroke-linecap="round"/>
+              <line x1="336" y1="282" x2="346" y2="362" stroke="#B9874E" stroke-width="11" stroke-linecap="round"/>
+            </g>
+
+            <g id="dcomp-joints" class="d-part" data-part="joints" style="cursor:pointer;">
+              <circle cx="284" cy="188" r="7" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+              <circle cx="356" cy="188" r="7" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+              <circle cx="304" cy="278" r="7" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+              <circle cx="336" cy="278" r="7" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+              <text x="200" y="280" font-family="Arial" font-size="10" font-weight="bold" fill="#7A4F26">Hinge Joints</text>
+            </g>
+
+            <g id="dcomp-pivots" class="d-part" data-part="pivots" style="cursor:pointer;">
+              <circle cx="320" cy="174" r="6" fill="#246EB9" stroke="#162238" stroke-width="2"/>
+              <polygon points="320,174 313,184 327,184" fill="#246EB9" stroke="#162238" stroke-width="1.2"/>
+              <text x="366" y="166" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">Neck Pivot</text>
+            </g>
+
+            <g id="dcomp-levers" class="d-part" data-part="levers" style="cursor:pointer;">
+              <rect x="292" y="206" width="56" height="10" rx="2" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+              <circle cx="320" cy="211" r="3.5" fill="#C89B3C" stroke="#162238"/>
+              <text x="360" y="214" font-family="Arial" font-size="10" font-weight="bold" fill="#7A4F26">Internal Lever</text>
+            </g>
+
+            <g id="dcomp-counterweights" class="d-part" data-part="counterweights" style="cursor:pointer;">
+              <line x1="320" y1="275" x2="320" y2="320" stroke="#162238" stroke-width="2"/>
+              <circle cx="320" cy="328" r="13" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+              <text x="340" y="332" font-family="Arial" font-size="10" font-weight="bold" fill="#2A6041">Counterweight</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">
+            <span>FIG 5.1 — Exploded Mechanical Assembly</span>
+            <span class="hand-note">Click any component to inspect its role &amp; failure mode</span>
+          </div>
+        </div>
+
+        <div class="control-panel">
+          <div class="panel-title">
+            <span>Dissection Controls</span>
+            <button class="btn btn-orange" id="dissect-explode-btn" style="padding:0.25rem 0.6rem;font-size:0.74rem;">Explode View</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header"><label for="dissect-slider">Exploded Separation</label><span class="control-val" id="dissect-val">0%</span></div>
+            <input type="range" id="dissect-slider" min="0" max="100" value="0">
+          </div>
+
+          <div class="tech-label" style="font-size:0.76rem;font-weight:700;text-transform:uppercase;margin-bottom:0.35rem;">Toggle Layer Visibility:</div>
+          <div class="toggle-grid">
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="strings" checked> Strings</label>
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="body" checked> Body Structure</label>
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="joints" checked> Joints</label>
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="pivots" checked> Pivots</label>
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="levers" checked> Levers</label>
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="counterweights" checked> Counterweights</label>
+            <label class="toggle-chip"><input type="checkbox" class="dissect-vis" data-part="control" checked> Control Bar</label>
+          </div>
+
+          <div class="tech-label" style="font-size:0.76rem;font-weight:700;text-transform:uppercase;margin-bottom:0.35rem;">Inspect Component:</div>
+          <div class="challenge-list" id="dissect-select-btns">
+            <button class="challenge-btn active" data-part="strings">Strings</button>
+            <button class="challenge-btn" data-part="body">Body Structure</button>
+            <button class="challenge-btn" data-part="joints">Joints</button>
+            <button class="challenge-btn" data-part="pivots">Pivots</button>
+            <button class="challenge-btn" data-part="levers">Levers</button>
+            <button class="challenge-btn" data-part="counterweights">Counterweights</button>
+            <button class="challenge-btn" data-part="control">Control Bar</button>
+          </div>
+
+          <div class="inspect-card" id="dissect-inspector">
+            <h4 id="ins-name">Control Strings</h4>
+            <div class="inspect-row"><strong>Function:</strong> <span id="ins-func"></span></div>
+            <div class="inspect-row"><strong>Forces Acting:</strong> <span id="ins-force"></span></div>
+            <div class="inspect-row"><strong>Connections:</strong> <span id="ins-conn"></span></div>
+            <div class="inspect-row"><strong>If Removed / Disconnected:</strong> <span id="ins-remove"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="workshop-footer">
+    <div class="wrap">
+      <p class="final-quote">
+        &ldquo;Every movement has a mechanism. Every mechanism has a physical principle. And every physical principle can become an invention.&rdquo;
+      </p>
+      <div class="festival-tag">NAXXATRA &times; DHAATU INTERNATIONAL PUPPET FESTIVAL 2027 &mdash; THE MECHANICAL PUPPET LAB</div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ========================================================================
+       SHARED UI: PEDAGOGY TABS & STICKY NAV HIGHLIGHT
+       ======================================================================== */
+    document.querySelectorAll('.pedagogy-bar').forEach(bar => {
+      const chapter = bar.dataset.chapter;
+      bar.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bar.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll(`[id^="${chapter}-"]`).forEach(panel => {
+            if (panel.classList.contains('step-panel')) {
+              panel.classList.remove('active');
+            }
+          });
+          const target = document.getElementById(`${chapter}-${btn.dataset.step}`);
+          if (target) target.classList.add('active');
+        });
+      });
+    });
+
+    /* ========================================================================
+       CHAPTER 1: NONLINEAR PENDULUM PHYSICS & SVG RENDERER
+       ======================================================================== */
+    const ch1 = {
+      L: 1.2,
+      theta0: 35 * Math.PI / 180,
+      m: 1.5,
+      g: 9.81,
+      theta: 35 * Math.PI / 180,
+      omega: 0,
+      thetaLin: 35 * Math.PI / 180,
+      omegaLin: 0,
+      playing: !prefersReducedMotion,
+      showGhost: false,
+      pivotX: 320,
+      pivotY: 55
+    };
+
+    const elCh1 = {
+      len: document.getElementById('ch1-length'),
+      lenVal: document.getElementById('ch1-length-val'),
+      ang: document.getElementById('ch1-angle'),
+      angVal: document.getElementById('ch1-angle-val'),
+      mass: document.getElementById('ch1-mass'),
+      massVal: document.getElementById('ch1-mass-val'),
+      grav: document.getElementById('ch1-gravity'),
+      gravVal: document.getElementById('ch1-gravity-val'),
+      ghostChk: document.getElementById('ch1-show-ghost'),
+      ghostGrp: document.getElementById('ch1-ghost-group'),
+      ghostRod: document.getElementById('ch1-ghost-rod'),
+      ghostBob: document.getElementById('ch1-ghost-bob'),
+      playBtn: document.getElementById('ch1-play-btn'),
+      resetBtn: document.getElementById('ch1-reset-btn'),
+      rod: document.getElementById('ch1-rod'),
+      peacock: document.getElementById('ch1-peacock-body'),
+      bob: document.getElementById('ch1-bob'),
+      cmDot: document.getElementById('ch1-cm-dot'),
+      cmLbl: document.getElementById('ch1-cm-label'),
+      arc: document.getElementById('ch1-arc'),
+      angArc: document.getElementById('ch1-angle-arc'),
+      angLbl: document.getElementById('ch1-angle-label'),
+      lenLbl: document.getElementById('ch1-len-label'),
+      vecG: document.getElementById('ch1-vec-g'),
+      lblG: document.getElementById('ch1-lbl-g'),
+      vecTau: document.getElementById('ch1-vec-tau'),
+      vecV: document.getElementById('ch1-vec-v'),
+      lblV: document.getElementById('ch1-lbl-v'),
+      miniRocker: document.getElementById('ch1-mini-rocker'),
+      outTheta: document.getElementById('ch1-out-theta'),
+      outOmega: document.getElementById('ch1-out-omega'),
+      outPeriod: document.getElementById('ch1-out-period'),
+      outFreq: document.getElementById('ch1-out-freq'),
+      outPe: document.getElementById('ch1-out-pe'),
+      outKe: document.getElementById('ch1-out-ke')
+    };
+
+    function agm(a, b) {
+      for (let i = 0; i < 8; i++) {
+        const na = 0.5 * (a + b);
+        const nb = Math.sqrt(a * b);
+        a = na;
+        b = nb;
+      }
+      return a;
+    }
+
+    function stepPendulumPhysics(dt) {
+      const subSteps = 10;
+      const h = dt / subSteps;
+      const gOverL = ch1.g / ch1.L;
+      for (let i = 0; i < subSteps; i++) {
+        // Velocity Verlet for exact nonlinear pendulum
+        const a1 = -gOverL * Math.sin(ch1.theta);
+        ch1.theta += ch1.omega * h + 0.5 * a1 * h * h;
+        const a2 = -gOverL * Math.sin(ch1.theta);
+        ch1.omega += 0.5 * (a1 + a2) * h;
+
+        // Small-angle linear pendulum
+        const al1 = -gOverL * ch1.thetaLin;
+        ch1.thetaLin += ch1.omegaLin * h + 0.5 * al1 * h * h;
+        const al2 = -gOverL * ch1.thetaLin;
+        ch1.omegaLin += 0.5 * (al1 + al2) * h;
+      }
+    }
+
+    function renderPendulum() {
+      // Scale length L (0.4 - 2.4 m) to SVG pixels (125 - 295 px)
+      const pxLen = 90 + ch1.L * 85;
+      const px = ch1.pivotX + pxLen * Math.sin(ch1.theta);
+      const py = ch1.pivotY + pxLen * Math.cos(ch1.theta);
+
+      elCh1.rod.setAttribute('x2', px.toFixed(1));
+      elCh1.rod.setAttribute('y2', py.toFixed(1));
+
+      // Peacock mounted at 62% along rod
+      const bodyLen = pxLen * 0.62;
+      const bx = ch1.pivotX + bodyLen * Math.sin(ch1.theta);
+      const by = ch1.pivotY + bodyLen * Math.cos(ch1.theta);
+      const deg = ch1.theta * 180 / Math.PI;
+      elCh1.peacock.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)}) rotate(${(-deg).toFixed(2)})`);
+
+      // Bob & CM
+      const bobR = 11 + Math.sqrt(ch1.m) * 4.5;
+      elCh1.bob.setAttribute('cx', px.toFixed(1));
+      elCh1.bob.setAttribute('cy', py.toFixed(1));
+      elCh1.bob.setAttribute('r', bobR.toFixed(1));
+      elCh1.cmDot.setAttribute('cx', px.toFixed(1));
+      elCh1.cmDot.setAttribute('cy', py.toFixed(1));
+      elCh1.cmLbl.setAttribute('x', (px + bobR + 6).toFixed(1));
+      elCh1.cmLbl.setAttribute('y', (py + 4).toFixed(1));
+
+      // Ghost small-angle pendulum
+      if (ch1.showGhost) {
+        const gx = ch1.pivotX + pxLen * Math.sin(ch1.thetaLin);
+        const gy = ch1.pivotY + pxLen * Math.cos(ch1.thetaLin);
+        elCh1.ghostRod.setAttribute('x2', gx.toFixed(1));
+        elCh1.ghostRod.setAttribute('y2', gy.toFixed(1));
+        elCh1.ghostBob.setAttribute('cx', gx.toFixed(1));
+        elCh1.ghostBob.setAttribute('cy', gy.toFixed(1));
+        elCh1.ghostBob.setAttribute('r', bobR.toFixed(1));
+      }
+
+      // Oscillation arc
+      const a0 = ch1.theta0;
+      const ax1 = ch1.pivotX - pxLen * Math.sin(a0);
+      const ay1 = ch1.pivotY + pxLen * Math.cos(a0);
+      const ax2 = ch1.pivotX + pxLen * Math.sin(a0);
+      const ay2 = ch1.pivotY + pxLen * Math.cos(a0);
+      elCh1.arc.setAttribute('d', `M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${pxLen} ${pxLen} 0 0 0 ${ax2.toFixed(1)} ${ay2.toFixed(1)}`);
+
+      // Angle sector near pivot
+      const rArc = 58;
+      const sx = ch1.pivotX + rArc * Math.sin(ch1.theta);
+      const sy = ch1.pivotY + rArc * Math.cos(ch1.theta);
+      const sweep = ch1.theta >= 0 ? 0 : 1;
+      elCh1.angArc.setAttribute('d', `M ${ch1.pivotX} ${ch1.pivotY} L ${ch1.pivotX} ${ch1.pivotY + rArc} A ${rArc} ${rArc} 0 0 ${sweep} ${sx.toFixed(1)} ${sy.toFixed(1)} Z`);
+      elCh1.angLbl.setAttribute('x', (ch1.pivotX + (ch1.theta >= 0 ? 18 : -44)).toFixed(1));
+      elCh1.angLbl.setAttribute('y', (ch1.pivotY + rArc + 16).toFixed(1));
+      elCh1.angLbl.textContent = `θ = ${deg.toFixed(1)}°`;
+
+      // Gravity vector (green downward)
+      const gLen = Math.min(62, 18 + ch1.m * (ch1.g / 9.81) * 14);
+      elCh1.vecG.setAttribute('x1', px.toFixed(1));
+      elCh1.vecG.setAttribute('y1', py.toFixed(1));
+      elCh1.vecG.setAttribute('x2', px.toFixed(1));
+      elCh1.vecG.setAttribute('y2', (py + gLen).toFixed(1));
+      elCh1.lblG.setAttribute('x', (px + 8).toFixed(1));
+      elCh1.lblG.setAttribute('y', (py + gLen - 4).toFixed(1));
+
+      // Restoring tangential force vector (green dashed)
+      const fTan = -Math.sin(ch1.theta) * gLen;
+      const tx = Math.cos(ch1.theta);
+      const ty = -Math.sin(ch1.theta);
+      elCh1.vecTau.setAttribute('x1', px.toFixed(1));
+      elCh1.vecTau.setAttribute('y1', py.toFixed(1));
+      elCh1.vecTau.setAttribute('x2', (px + tx * fTan).toFixed(1));
+      elCh1.vecTau.setAttribute('y2', (py + ty * fTan).toFixed(1));
+
+      // Velocity vector (blue tangential)
+      const vTang = ch1.L * ch1.omega * 18;
+      if (Math.abs(vTang) > 2) {
+        elCh1.vecV.style.display = '';
+        elCh1.lblV.style.display = '';
+        elCh1.vecV.setAttribute('x1', px.toFixed(1));
+        elCh1.vecV.setAttribute('y1', py.toFixed(1));
+        elCh1.vecV.setAttribute('x2', (px + tx * vTang).toFixed(1));
+        elCh1.vecV.setAttribute('y2', (py + ty * vTang).toFixed(1));
+        elCh1.lblV.setAttribute('x', (px + tx * vTang + 6).toFixed(1));
+        elCh1.lblV.setAttribute('y', (py + ty * vTang - 4).toFixed(1));
+      } else {
+        elCh1.vecV.style.display = 'none';
+        elCh1.lblV.style.display = 'none';
+      }
+
+      // Mini counterweight rocker in Mechanical Connection card
+      elCh1.miniRocker.setAttribute('transform', `translate(152, 52) rotate(${(-deg * 0.45).toFixed(2)})`);
+
+      // Readouts
+      const T0 = 2 * Math.PI * Math.sqrt(ch1.L / ch1.g);
+      const Texact = T0 / agm(1, Math.cos(ch1.theta0 / 2));
+      const freq = 1 / Texact;
+      const pe = ch1.m * ch1.g * ch1.L * (1 - Math.cos(ch1.theta));
+      const ke = 0.5 * ch1.m * Math.pow(ch1.L * ch1.omega, 2);
+
+      elCh1.outTheta.textContent = `${deg.toFixed(1)}° (${ch1.theta.toFixed(2)} rad)`;
+      elCh1.outOmega.textContent = `${ch1.omega.toFixed(2)} rad/s`;
+      elCh1.outPeriod.textContent = `${Texact.toFixed(2)} s / ${T0.toFixed(2)} s`;
+      elCh1.outFreq.textContent = `${freq.toFixed(2)} Hz`;
+      elCh1.outPe.textContent = `${pe.toFixed(2)} J`;
+      elCh1.outKe.textContent = `${ke.toFixed(2)} J`;
+      elCh1.lenLbl.textContent = `L = ${ch1.L.toFixed(2)} m`;
+    }
+
+    function resetPendulum() {
+      ch1.theta = ch1.theta0;
+      ch1.omega = 0;
+      ch1.thetaLin = ch1.theta0;
+      ch1.omegaLin = 0;
+      renderPendulum();
+    }
+
+    elCh1.len.addEventListener('input', () => {
+      ch1.L = parseFloat(elCh1.len.value);
+      elCh1.lenVal.textContent = `${ch1.L.toFixed(2)} m`;
+      renderPendulum();
+    });
+    elCh1.ang.addEventListener('input', () => {
+      const deg = parseFloat(elCh1.ang.value);
+      ch1.theta0 = deg * Math.PI / 180;
+      elCh1.angVal.textContent = `${deg}°`;
+      resetPendulum();
+    });
+    elCh1.mass.addEventListener('input', () => {
+      ch1.m = parseFloat(elCh1.mass.value);
+      elCh1.massVal.textContent = `${ch1.m.toFixed(2)} kg`;
+      renderPendulum();
+    });
+    elCh1.grav.addEventListener('change', () => {
+      ch1.g = parseFloat(elCh1.grav.value);
+      elCh1.gravVal.textContent = `${ch1.g.toFixed(2)} m/s²`;
+      renderPendulum();
+    });
+    elCh1.ghostChk.addEventListener('change', () => {
+      ch1.showGhost = elCh1.ghostChk.checked;
+      elCh1.ghostGrp.style.display = ch1.showGhost ? '' : 'none';
+      renderPendulum();
+    });
+    elCh1.playBtn.addEventListener('click', () => {
+      ch1.playing = !ch1.playing;
+      elCh1.playBtn.textContent = ch1.playing ? 'Pause' : 'Resume';
+    });
+    elCh1.resetBtn.addEventListener('click', resetPendulum);
+    elCh1.playBtn.textContent = ch1.playing ? 'Pause' : 'Play';
+
+    /* ========================================================================
+       CHAPTER 2: MARIONETTE STRINGS, TENSION & FREE-BODY DIAGRAM
+       ======================================================================== */
+    const ch2 = {
+      selected: 'larm',
+      pulls: { larm: 0, rarm: 0, head: 20, lleg: 0, rleg: 0 },
+      slack: false,
+      larmAttach: 'wrist', // 'wrist' or 'elbow'
+      weights: { larm: 2.45, rarm: 2.45, head: 3.92, lleg: 3.43, rleg: 3.43 },
+      joints: { larm: 'Left Shoulder / Elbow', rarm: 'Right Shoulder / Elbow', head: 'Neck Pivot', lleg: 'Left Hip / Knee', rleg: 'Right Hip / Knee' },
+      names: { larm: 'Left Arm', rarm: 'Right Arm', head: 'Puppet Head', lleg: 'Left Leg', rleg: 'Right Leg' }
+    };
+
+    const elCh2 = {
+      select: document.getElementById('ch2-select-str'),
+      sliders: {
+        larm: document.getElementById('ch2-pull-larm'),
+        rarm: document.getElementById('ch2-pull-rarm'),
+        head: document.getElementById('ch2-pull-head'),
+        lleg: document.getElementById('ch2-pull-lleg'),
+        rleg: document.getElementById('ch2-pull-rleg')
+      },
+      vals: {
+        larm: document.getElementById('ch2-val-larm'),
+        rarm: document.getElementById('ch2-val-rarm'),
+        head: document.getElementById('ch2-val-head'),
+        lleg: document.getElementById('ch2-val-lleg'),
+        rleg: document.getElementById('ch2-val-rleg')
+      },
+      slackBtn: document.getElementById('ch2-slack-btn'),
+      attachBtn: document.getElementById('ch2-attach-btn'),
+      resetBtn: document.getElementById('ch2-reset-btn'),
+      strings: {
+        larm: document.getElementById('str-larm'),
+        rarm: document.getElementById('str-rarm'),
+        head: document.getElementById('str-head'),
+        lleg: document.getElementById('str-lleg'),
+        rleg: document.getElementById('str-rleg')
+      },
+      larmUpper: document.getElementById('ch2-larm-upper'),
+      larmLower: document.getElementById('ch2-larm-lower'),
+      rarmUpper: document.getElementById('ch2-rarm-upper'),
+      rarmLower: document.getElementById('ch2-rarm-lower'),
+      headGrp: document.getElementById('ch2-head-group'),
+      llegUpper: document.getElementById('ch2-lleg-upper'),
+      llegLower: document.getElementById('ch2-lleg-lower'),
+      rlegUpper: document.getElementById('ch2-rleg-upper'),
+      rlegLower: document.getElementById('ch2-rleg-lower'),
+      cross: document.getElementById('ch2-control-cross'),
+      highlight: document.getElementById('ch2-attach-highlight'),
+      vecT: document.getElementById('ch2-vec-tension'),
+      lblT: document.getElementById('ch2-lbl-tension'),
+      vecG: document.getElementById('ch2-vec-gravity'),
+      lblG: document.getElementById('ch2-lbl-gravity'),
+      vecM: document.getElementById('ch2-vec-motion'),
+      outT: document.getElementById('ch2-out-tension'),
+      outW: document.getElementById('ch2-out-weight'),
+      outState: document.getElementById('ch2-out-state'),
+      outJoint: document.getElementById('ch2-out-joint'),
+      statusNote: document.getElementById('ch2-status-note'),
+      fbdName: document.getElementById('ch2-fbd-name'),
+      fbdT: document.getElementById('ch2-fbd-t'),
+      fbdTLbl: document.getElementById('ch2-fbd-t-lbl'),
+      fbdGLbl: document.getElementById('ch2-fbd-g-lbl'),
+      fbdNet: document.getElementById('ch2-fbd-net')
+    };
+
+    function rotPt(x, y, cx, cy, deg) {
+      const r = deg * Math.PI / 180;
+      const dx = x - cx, dy = y - cy;
+      return {
+        x: cx + dx * Math.cos(r) - dy * Math.sin(r),
+        y: cy + dx * Math.sin(r) + dy * Math.cos(r)
+      };
+    }
+
+    function updateMarionette() {
+      const eff = key => ch2.slack ? 0 : ch2.pulls[key];
+
+      // Control cross subtle tilt based on left vs right pull
+      const crossTilt = (eff('rarm') - eff('larm')) * 0.08;
+      elCh2.cross.setAttribute('transform', `rotate(${crossTilt.toFixed(2)}, 320, 41)`);
+
+      // Left arm kinematics (attachment at wrist vs elbow changes leverage!)
+      const lPull = eff('larm') / 100;
+      const lAngUpper = ch2.larmAttach === 'wrist' ? lPull * 55 : lPull * 78;
+      const lAngLower = ch2.larmAttach === 'wrist' ? lPull * 35 : -lPull * 15;
+      elCh2.larmUpper.setAttribute('transform', `translate(288,192) rotate(${lAngUpper.toFixed(1)})`);
+      elCh2.larmLower.setAttribute('transform', `translate(-38,34) rotate(${lAngLower.toFixed(1)})`);
+
+      // Compute exact world coordinates of Left Arm attachment
+      let lAttachPt;
+      if (ch2.larmAttach === 'wrist') {
+        const elbowWorld = rotPt(288 - 38, 192 + 34, 288, 192, lAngUpper);
+        const wristLocal = rotPt(elbowWorld.x - 30, elbowWorld.y + 36, elbowWorld.x, elbowWorld.y, lAngUpper + lAngLower);
+        lAttachPt = wristLocal;
+      } else {
+        lAttachPt = rotPt(288 - 38, 192 + 34, 288, 192, lAngUpper);
+      }
+
+      // Right arm kinematics
+      const rPull = eff('rarm') / 100;
+      const rAngUpper = -rPull * 55;
+      const rAngLower = -rPull * 35;
+      elCh2.rarmUpper.setAttribute('transform', `translate(352,192) rotate(${rAngUpper.toFixed(1)})`);
+      elCh2.rarmLower.setAttribute('transform', `translate(38,34) rotate(${rAngLower.toFixed(1)})`);
+      const rElbow = rotPt(352 + 38, 192 + 34, 352, 192, rAngUpper);
+      const rAttachPt = rotPt(rElbow.x + 30, rElbow.y + 36, rElbow.x, rElbow.y, rAngUpper + rAngLower);
+
+      // Head kinematics
+      const hPull = eff('head') / 100;
+      const hTilt = (hPull - 0.2) * 28;
+      elCh2.headGrp.setAttribute('transform', `translate(320,182) rotate(${hTilt.toFixed(1)})`);
+      const hAttachPt = rotPt(320, 182 - 56, 320, 182, hTilt);
+
+      // Left leg kinematics
+      const llPull = eff('lleg') / 100;
+      const llAngU = llPull * 48;
+      const llAngL = -llPull * 55;
+      elCh2.llegUpper.setAttribute('transform', `translate(304,280) rotate(${llAngU.toFixed(1)})`);
+      elCh2.llegLower.setAttribute('transform', `translate(-10,62) rotate(${llAngL.toFixed(1)})`);
+      const llAttachPt = rotPt(304 - 10, 280 + 62, 304, 280, llAngU);
+
+      // Right leg kinematics
+      const rlPull = eff('rleg') / 100;
+      const rlAngU = -rlPull * 48;
+      const rlAngL = rlPull * 55;
+      elCh2.rlegUpper.setAttribute('transform', `translate(336,280) rotate(${rlAngU.toFixed(1)})`);
+      elCh2.rlegLower.setAttribute('transform', `translate(10,62) rotate(${rlAngL.toFixed(1)})`);
+      const rlAttachPt = rotPt(336 + 10, 280 + 62, 336, 280, rlAngU);
+
+      const pegs = {
+        larm: rotPt(215, 41, 320, 41, crossTilt),
+        lleg: rotPt(255, 41, 320, 41, crossTilt),
+        head: rotPt(320, 41, 320, 41, crossTilt),
+        rleg: rotPt(385, 41, 320, 41, crossTilt),
+        rarm: rotPt(425, 41, 320, 41, crossTilt)
+      };
+
+      const targets = {
+        larm: lAttachPt,
+        rarm: rAttachPt,
+        head: hAttachPt,
+        lleg: llAttachPt,
+        rleg: rlAttachPt
+      };
+
+      // Update string SVG paths (taut line vs slack curved path)
+      Object.keys(elCh2.strings).forEach(k => {
+        const p = pegs[k];
+        const t = targets[k];
+        const pathEl = elCh2.strings[k];
+        const isSel = k === ch2.selected;
+        pathEl.setAttribute('stroke', isSel ? '#D95D24' : '#162238');
+        pathEl.setAttribute('stroke-width', isSel ? '3' : '1.6');
+        pathEl.setAttribute('opacity', isSel ? '1' : '0.65');
+
+        if (ch2.slack) {
+          const mx = (p.x + t.x) / 2 - 22;
+          const my = (p.y + t.y) / 2 + 24;
+          pathEl.setAttribute('d', `M ${p.x.toFixed(1)} ${p.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${t.x.toFixed(1)} ${t.y.toFixed(1)}`);
+          pathEl.setAttribute('stroke-dasharray', '5,3');
+        } else {
+          pathEl.setAttribute('d', `M ${p.x.toFixed(1)} ${p.y.toFixed(1)} L ${t.x.toFixed(1)} ${t.y.toFixed(1)}`);
+          pathEl.removeAttribute('stroke-dasharray');
+        }
+      });
+
+      // Highlight selected attachment & draw Tension, Gravity, and Motion vectors
+      const selPeg = pegs[ch2.selected];
+      const selTarget = targets[ch2.selected];
+      elCh2.highlight.setAttribute('cx', selTarget.x.toFixed(1));
+      elCh2.highlight.setAttribute('cy', selTarget.y.toFixed(1));
+
+      const pullPct = ch2.pulls[ch2.selected];
+      const weight = ch2.weights[ch2.selected];
+      const tension = ch2.slack ? 0 : (pullPct / 100) * weight * 1.6;
+
+      // Tension vector along string direction
+      const dx = selPeg.x - selTarget.x;
+      const dy = selPeg.y - selTarget.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const tLen = ch2.slack ? 0 : Math.min(55, 14 + tension * 8);
+
+      if (tLen > 2) {
+        elCh2.vecT.style.display = '';
+        elCh2.lblT.style.display = '';
+        const tx2 = selTarget.x + (dx / dist) * tLen;
+        const ty2 = selTarget.y + (dy / dist) * tLen;
+        elCh2.vecT.setAttribute('x1', selTarget.x.toFixed(1));
+        elCh2.vecT.setAttribute('y1', selTarget.y.toFixed(1));
+        elCh2.vecT.setAttribute('x2', tx2.toFixed(1));
+        elCh2.vecT.setAttribute('y2', ty2.toFixed(1));
+        elCh2.lblT.setAttribute('x', (tx2 + 7).toFixed(1));
+        elCh2.lblT.setAttribute('y', (ty2 + 4).toFixed(1));
+        elCh2.lblT.textContent = `T = ${tension.toFixed(1)} N`;
+      } else {
+        elCh2.vecT.style.display = 'none';
+        elCh2.lblT.style.display = 'none';
+      }
+
+      // Gravity vector downward
+      elCh2.vecG.setAttribute('x1', selTarget.x.toFixed(1));
+      elCh2.vecG.setAttribute('y1', selTarget.y.toFixed(1));
+      elCh2.vecG.setAttribute('x2', selTarget.x.toFixed(1));
+      elCh2.vecG.setAttribute('y2', (selTarget.y + 38).toFixed(1));
+      elCh2.lblG.setAttribute('x', (selTarget.x + 8).toFixed(1));
+      elCh2.lblG.setAttribute('y', (selTarget.y + 36).toFixed(1));
+
+      // Motion arc near joint
+      if (!ch2.slack && pullPct > 5) {
+        elCh2.vecM.style.display = '';
+        elCh2.vecM.setAttribute('d', `M ${(selTarget.x - 16).toFixed(1)} ${(selTarget.y + 12).toFixed(1)} A 22 22 0 0 1 ${(selTarget.x - 12).toFixed(1)} ${(selTarget.y - 18).toFixed(1)}`);
+      } else {
+        elCh2.vecM.style.display = 'none';
+      }
+
+      // Readouts & FBD
+      elCh2.outT.textContent = `${tension.toFixed(2)} N`;
+      elCh2.outW.textContent = `${weight.toFixed(2)} N`;
+      elCh2.outState.textContent = ch2.slack ? 'SLACK (T = 0)' : (pullPct > 0 ? 'TAUT (Pulling)' : 'RESTING');
+      elCh2.outJoint.textContent = ch2.joints[ch2.selected];
+
+      elCh2.fbdName.textContent = ch2.names[ch2.selected];
+      elCh2.fbdTLbl.textContent = `T = ${tension.toFixed(2)} N`;
+      elCh2.fbdGLbl.textContent = `mg = ${weight.toFixed(2)} N`;
+      const tArrowH = ch2.slack ? 0 : Math.min(48, 10 + tension * 8);
+      if (tArrowH > 1) {
+        elCh2.fbdT.style.display = '';
+        elCh2.fbdT.setAttribute('y2', (65 - tArrowH).toFixed(1));
+      } else {
+        elCh2.fbdT.style.display = 'none';
+      }
+      const netF = tension - weight;
+      const netDesc = ch2.slack ? 'Slack: Gravity pulls limb down' : (Math.abs(netF) < 0.15 ? 'Balanced' : (netF > 0 ? 'Accelerating Upward' : 'Lowering / Gravity'));
+      elCh2.fbdNet.textContent = `ΣF = ${netF.toFixed(2)} N (${netDesc})`;
+    }
+
+    Object.keys(elCh2.sliders).forEach(k => {
+      elCh2.sliders[k].addEventListener('input', () => {
+        ch2.pulls[k] = parseInt(elCh2.sliders[k].value, 10);
+        elCh2.vals[k].textContent = `${ch2.pulls[k]}%`;
+        ch2.selected = k;
+        elCh2.select.value = k;
+        updateMarionette();
+      });
+    });
+
+    elCh2.select.addEventListener('change', () => {
+      ch2.selected = elCh2.select.value;
+      updateMarionette();
+    });
+
+    Object.keys(elCh2.strings).forEach(k => {
+      elCh2.strings[k].addEventListener('click', () => {
+        ch2.selected = k;
+        elCh2.select.value = k;
+        elCh2.statusNote.textContent = `Selected: ${ch2.names[k]} — Tension transmits only along taut cord.`;
+        updateMarionette();
+      });
+    });
+
+    elCh2.slackBtn.addEventListener('click', () => {
+      ch2.slack = !ch2.slack;
+      elCh2.slackBtn.textContent = `Introduce Slack: ${ch2.slack ? 'ON' : 'OFF'}`;
+      elCh2.slackBtn.classList.toggle('active-toggle', ch2.slack);
+      elCh2.statusNote.textContent = ch2.slack ? 'Slack active: String curves and cannot push! Tension drops to 0 N.' : 'String taut: Pulling transmits tension T = F.';
+      updateMarionette();
+    });
+
+    elCh2.attachBtn.addEventListener('click', () => {
+      ch2.larmAttach = ch2.larmAttach === 'wrist' ? 'elbow' : 'wrist';
+      elCh2.attachBtn.textContent = `Left Arm Attach: ${ch2.larmAttach === 'wrist' ? 'Wrist' : 'Elbow'}`;
+      ch2.selected = 'larm';
+      elCh2.select.value = 'larm';
+      elCh2.statusNote.textContent = ch2.larmAttach === 'elbow' ? 'Attached at Elbow: shorter lever arm swings upper arm higher!' : 'Attached at Wrist: lifts full forearm smoothly.';
+      updateMarionette();
+    });
+
+    elCh2.resetBtn.addEventListener('click', () => {
+      ch2.slack = false;
+      elCh2.slackBtn.textContent = 'Introduce Slack: OFF';
+      elCh2.slackBtn.classList.remove('active-toggle');
+      Object.keys(ch2.pulls).forEach(k => {
+        ch2.pulls[k] = k === 'head' ? 20 : 0;
+        elCh2.sliders[k].value = ch2.pulls[k];
+        elCh2.vals[k].textContent = `${ch2.pulls[k]}%`;
+      });
+      updateMarionette();
+    });
+
+    // 5 Guided Experiments
+    document.querySelectorAll('[data-ch2exp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const exp = btn.dataset.ch2exp;
+        ch2.slack = false;
+        elCh2.slackBtn.textContent = 'Introduce Slack: OFF';
+        elCh2.slackBtn.classList.remove('active-toggle');
+
+        if (exp === '1') {
+          ch2.pulls.larm = 75; ch2.pulls.rarm = 0; ch2.selected = 'larm';
+          elCh2.statusNote.textContent = 'Exp 1: Only Left Arm string pulled — isolated joint motion.';
+        } else if (exp === '2') {
+          ch2.pulls.larm = 75; ch2.pulls.rarm = 75; ch2.selected = 'rarm';
+          elCh2.statusNote.textContent = 'Exp 2: Both arm strings pulled simultaneously.';
+        } else if (exp === '3') {
+          ch2.pulls.larm = 0; ch2.pulls.rarm = 0; ch2.selected = 'larm';
+          elCh2.statusNote.textContent = 'Exp 3: String released — gravity returns the arms downward.';
+        } else if (exp === '4') {
+          ch2.pulls.larm = 60; ch2.slack = true; ch2.selected = 'larm';
+          elCh2.slackBtn.textContent = 'Introduce Slack: ON';
+          elCh2.slackBtn.classList.add('active-toggle');
+          elCh2.statusNote.textContent = 'Exp 4: Slack introduced — strings cannot transmit compression!';
+        } else if (exp === '5') {
+          ch2.larmAttach = ch2.larmAttach === 'wrist' ? 'elbow' : 'wrist';
+          elCh2.attachBtn.textContent = `Left Arm Attach: ${ch2.larmAttach === 'wrist' ? 'Wrist' : 'Elbow'}`;
+          ch2.pulls.larm = 70; ch2.selected = 'larm';
+          elCh2.statusNote.textContent = `Exp 5: Attachment moved to ${ch2.larmAttach.toUpperCase()} — compare the arm angle!`;
+        }
+        Object.keys(ch2.pulls).forEach(k => {
+          elCh2.sliders[k].value = ch2.pulls[k];
+          elCh2.vals[k].textContent = `${ch2.pulls[k]}%`;
+        });
+        elCh2.select.value = ch2.selected;
+        updateMarionette();
+      });
+    });
+
+    /* ========================================================================
+       CHAPTER 3: LEVERS, PULLEYS, GEARS & PUPPET APPLICATIONS
+       ======================================================================== */
+    document.querySelectorAll('.ch3-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ch3-tab-btn').forEach(b => {
+          b.classList.remove('btn-orange');
+          b.classList.add('btn-outline');
+        });
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-orange');
+        document.querySelectorAll('.sublab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`ch3-sublab-${btn.dataset.sublab}`).classList.add('active');
+      });
+    });
+
+    // --- 3A. Lever ---
+    const elLever = {
+      fulcrum: document.getElementById('ch3-fulcrum'),
+      fulcrumVal: document.getElementById('ch3-fulcrum-val'),
+      effort: document.getElementById('ch3-effort'),
+      effortVal: document.getElementById('ch3-effort-val'),
+      load: document.getElementById('ch3-load'),
+      loadVal: document.getElementById('ch3-load-val'),
+      balBtn: document.getElementById('ch3-lever-balance-btn'),
+      fulcrumGrp: document.getElementById('ch3-fulcrum-group'),
+      beamGrp: document.getElementById('ch3-beam-group'),
+      beamRect: document.getElementById('ch3-beam-rect'),
+      loadBox: document.getElementById('ch3-load-box'),
+      loadBoxTxt: document.getElementById('ch3-load-box-txt'),
+      vecEff: document.getElementById('ch3-vec-effort'),
+      lblEff: document.getElementById('ch3-lbl-effort'),
+      vecLoad: document.getElementById('ch3-vec-load'),
+      lblLoad: document.getElementById('ch3-lbl-load'),
+      dimD1: document.getElementById('ch3-dim-d1'),
+      lblD1: document.getElementById('ch3-lbl-d1'),
+      dimD2: document.getElementById('ch3-dim-d2'),
+      lblD2: document.getElementById('ch3-lbl-d2'),
+      rotArc: document.getElementById('ch3-lever-rot'),
+      badge: document.getElementById('ch3-lever-balance-badge'),
+      outD1: document.getElementById('ch3-out-d1'),
+      outD2: document.getElementById('ch3-out-d2'),
+      outReq: document.getElementById('ch3-out-req'),
+      outMa: document.getElementById('ch3-out-ma')
+    };
+
+    function updateLever() {
+      const fx = parseFloat(elLever.fulcrum.value); // -0.60 to +0.60 m
+      const F1 = parseFloat(elLever.effort.value);
+      const F2 = parseFloat(elLever.load.value);
+
+      const d1 = 1.0 + fx; // Effort arm (left)
+      const d2 = 1.0 - fx; // Load arm (right)
+      const ma = d1 / d2;
+      const f1Req = F2 * (d2 / d1);
+      const netMoment = F1 * d1 - F2 * d2; // positive = CCW (effort side goes down)
+      const tiltDeg = Math.abs(netMoment) < 0.8 ? 0 : -Math.tanh(netMoment / 35) * 16;
+
+      // Pixel coordinates: total beam spans x=120 to x=520 (400 px for 2.00 m -> 200 px/m)
+      const fulPx = 320 + fx * 200;
+      const leftPx = -d1 * 200;
+      const rightPx = d2 * 200;
+
+      elLever.fulcrumGrp.setAttribute('transform', `translate(${fulPx.toFixed(1)}, 240)`);
+      elLever.beamGrp.setAttribute('transform', `translate(${fulPx.toFixed(1)}, 240) rotate(${tiltDeg.toFixed(2)})`);
+      elLever.beamRect.setAttribute('x', (leftPx - 16).toFixed(1));
+      elLever.beamRect.setAttribute('width', ((d1 + d2) * 200 + 32).toFixed(1));
+      elLever.loadBox.setAttribute('transform', `translate(${rightPx.toFixed(1)}, -10)`);
+      elLever.loadBoxTxt.textContent = `${F2} N`;
+
+      // World positions of effort & load endpoints
+      const effPt = rotPt(fulPx + leftPx, 240, fulPx, 240, tiltDeg);
+      const loadPt = rotPt(fulPx + rightPx, 240, fulPx, 240, tiltDeg);
+
+      elLever.vecEff.setAttribute('x1', effPt.x.toFixed(1));
+      elLever.vecEff.setAttribute('y1', (effPt.y - 68).toFixed(1));
+      elLever.vecEff.setAttribute('x2', effPt.x.toFixed(1));
+      elLever.vecEff.setAttribute('y2', (effPt.y - 10).toFixed(1));
+      elLever.lblEff.setAttribute('x', (effPt.x + 8).toFixed(1));
+      elLever.lblEff.setAttribute('y', (effPt.y - 54).toFixed(1));
+      elLever.lblEff.textContent = `F₁ = ${F1} N`;
+
+      elLever.vecLoad.setAttribute('x1', loadPt.x.toFixed(1));
+      elLever.vecLoad.setAttribute('y1', (loadPt.y - 2).toFixed(1));
+      elLever.vecLoad.setAttribute('x2', loadPt.x.toFixed(1));
+      elLever.vecLoad.setAttribute('y2', (loadPt.y + 52).toFixed(1));
+      elLever.lblLoad.setAttribute('x', (loadPt.x - 42).toFixed(1));
+      elLever.lblLoad.setAttribute('y', (loadPt.y + 46).toFixed(1));
+      elLever.lblLoad.textContent = `F₂ = ${F2} N`;
+
+      elLever.dimD1.setAttribute('x2', fulPx.toFixed(1));
+      elLever.lblD1.setAttribute('x', ((120 + fulPx) / 2).toFixed(1));
+      elLever.lblD1.textContent = `d₁ = ${d1.toFixed(2)} m`;
+
+      elLever.dimD2.setAttribute('x1', fulPx.toFixed(1));
+      elLever.lblD2.setAttribute('x', ((fulPx + 520) / 2).toFixed(1));
+      elLever.lblD2.textContent = `d₂ = ${d2.toFixed(2)} m`;
+
+      if (Math.abs(netMoment) < 0.8) {
+        elLever.badge.textContent = 'BALANCED (F₁d₁ = F₂d₂)';
+        elLever.badge.setAttribute('fill', '#2A6041');
+        elLever.rotArc.style.display = 'none';
+      } else if (netMoment > 0) {
+        elLever.badge.textContent = 'ROTATING COUNTER-CLOCKWISE (Effort Wins)';
+        elLever.badge.setAttribute('fill', '#D95D24');
+        elLever.rotArc.style.display = '';
+        elLever.rotArc.setAttribute('d', `M ${(fulPx - 35).toFixed(1)} 210 A 38 38 0 0 0 ${(fulPx - 35).toFixed(1)} 265`);
+      } else {
+        elLever.badge.textContent = 'ROTATING CLOCKWISE (Load Wins)';
+        elLever.badge.setAttribute('fill', '#246EB9');
+        elLever.rotArc.style.display = '';
+        elLever.rotArc.setAttribute('d', `M ${(fulPx + 35).toFixed(1)} 210 A 38 38 0 0 1 ${(fulPx + 35).toFixed(1)} 265`);
+      }
+
+      elLever.fulcrumVal.textContent = `${fx === 0 ? 'Center' : (fx > 0 ? '+' : '') + fx.toFixed(2) + ' m'}`;
+      elLever.effortVal.textContent = `${F1} N`;
+      elLever.loadVal.textContent = `${F2} N`;
+      elLever.outD1.textContent = `${d1.toFixed(2)} m`;
+      elLever.outD2.textContent = `${d2.toFixed(2)} m`;
+      elLever.outReq.textContent = `${f1Req.toFixed(1)} N`;
+      elLever.outMa.textContent = `${ma.toFixed(2)}×`;
+    }
+
+    elLever.fulcrum.addEventListener('input', updateLever);
+    elLever.effort.addEventListener('input', updateLever);
+    elLever.load.addEventListener('input', updateLever);
+    elLever.balBtn.addEventListener('click', () => {
+      const fx = parseFloat(elLever.fulcrum.value);
+      const F2 = parseFloat(elLever.load.value);
+      const req = Math.min(200, Math.max(5, Math.round(F2 * (1 - fx) / (1 + fx))));
+      elLever.effort.value = req;
+      updateLever();
+    });
+
+    // --- 3B. Pulley Laboratory ---
+    const elPulley = {
+      type: document.getElementById('ch3-pulley-type'),
+      load: document.getElementById('ch3-pulley-load'),
+      loadVal: document.getElementById('ch3-pulley-load-val'),
+      pull: document.getElementById('ch3-pulley-pull'),
+      pullVal: document.getElementById('ch3-pulley-pull-val'),
+      animBtn: document.getElementById('ch3-pulley-anim-btn'),
+      resetBtn: document.getElementById('ch3-pulley-reset-btn'),
+      scene: document.getElementById('ch3-pulley-scene'),
+      figLbl: document.getElementById('ch3-pulley-fig-lbl'),
+      seg: document.getElementById('ch3-p-seg'),
+      ima: document.getElementById('ch3-p-ima'),
+      eff: document.getElementById('ch3-p-eff'),
+      lift: document.getElementById('ch3-p-lift'),
+      win: document.getElementById('ch3-p-win'),
+      wout: document.getElementById('ch3-p-wout')
+    };
+
+    function drawPulleyWheel(cx, cy, r) {
+      return `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#C89B3C" stroke="#162238" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="${r - 6}" fill="#DFC092" stroke="#162238" stroke-width="1"/>
+        <circle cx="${cx}" cy="${cy}" r="4.5" fill="#162238"/>
+      `;
+    }
+
+    function updatePulley() {
+      const type = elPulley.type.value;
+      const Fload = parseFloat(elPulley.load.value);
+      const dEff = parseFloat(elPulley.pull.value);
+      const ima = type === 'fixed' ? 1 : (type === 'movable' ? 2 : 4);
+      const dLoad = dEff / ima;
+      const Feff = Fload / ima;
+      const work = Fload * dLoad;
+
+      elPulley.loadVal.textContent = `${Fload} N`;
+      elPulley.pullVal.textContent = `${dEff.toFixed(2)} m`;
+      elPulley.seg.textContent = `${ima}`;
+      elPulley.ima.textContent = `${ima}×`;
+      elPulley.eff.textContent = `${Feff.toFixed(1)} N`;
+      elPulley.lift.textContent = `${dLoad.toFixed(2)} m`;
+      elPulley.win.textContent = `${work.toFixed(1)} J`;
+      elPulley.wout.textContent = `${work.toFixed(1)} J`;
+
+      const liftPx = dLoad * 85;
+      const pullPx = dEff * 85;
+      let svg = '';
+
+      if (type === 'fixed') {
+        elPulley.figLbl.textContent = 'FIG 3.2 — Single Fixed Pulley (Changes Direction, IMA = 1)';
+        const loadY = 250 - liftPx;
+        const handY = 175 + pullPx;
+        svg = `
+          <rect x="313" y="44" width="14" height="36" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+          <line x1="294" y1="80" x2="294" y2="${loadY}" stroke="#2A6041" stroke-width="3"/>
+          <line x1="346" y1="80" x2="346" y2="${handY}" stroke="#D95D24" stroke-width="3"/>
+          ${drawPulleyWheel(320, 80, 26)}
+          <rect x="268" y="${loadY}" width="52" height="44" fill="#2A6041" stroke="#162238" stroke-width="2"/>
+          <text x="294" y="${loadY + 26}" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#FFFDF7">${Fload} N</text>
+          <line x1="346" y1="${handY}" x2="346" y2="${handY + 38}" stroke="#D95D24" stroke-width="3" marker-end="url(#arrow-orange)"/>
+          <text x="358" y="${handY + 24}" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">Effort = ${Feff.toFixed(0)} N</text>
+          <text x="215" y="${loadY + 24}" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">1 supporting rope</text>
+        `;
+      } else if (type === 'movable') {
+        elPulley.figLbl.textContent = 'FIG 3.2 — Movable Pulley (2 Supporting Segments, IMA = 2)';
+        const pulY = 230 - liftPx;
+        const handY = 175 - pullPx * 0.65;
+        svg = `
+          <line x1="270" y1="44" x2="270" y2="${pulY}" stroke="#2A6041" stroke-width="3"/>
+          <line x1="322" y1="${pulY}" x2="322" y2="${handY}" stroke="#D95D24" stroke-width="3"/>
+          ${drawPulleyWheel(296, pulY, 26)}
+          <line x1="296" y1="${pulY + 26}" x2="296" y2="${pulY + 46}" stroke="#162238" stroke-width="2.5"/>
+          <rect x="270" y="${pulY + 46}" width="52" height="42" fill="#2A6041" stroke="#162238" stroke-width="2"/>
+          <text x="296" y="${pulY + 71}" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#FFFDF7">${Fload} N</text>
+          <line x1="322" y1="${handY}" x2="322" y2="${handY - 38}" stroke="#D95D24" stroke-width="3" marker-end="url(#arrow-orange)"/>
+          <text x="334" y="${handY - 18}" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">Effort = ${Feff.toFixed(0)} N (Up)</text>
+          <text x="155" y="${pulY}" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">2 supporting ropes</text>
+        `;
+      } else {
+        elPulley.figLbl.textContent = 'FIG 3.2 — Compound Block & Tackle (4 Supporting Segments, IMA = 4)';
+        const botY = 235 - liftPx;
+        const handY = 175 + pullPx * 0.7;
+        svg = `
+          <rect x="293" y="44" width="14" height="36" fill="#7A4F26" stroke="#162238" stroke-width="1.5"/>
+          <!-- 4 supporting rope segments -->
+          <line x1="274" y1="80" x2="274" y2="${botY}" stroke="#2A6041" stroke-width="2.5"/>
+          <line x1="292" y1="80" x2="292" y2="${botY}" stroke="#2A6041" stroke-width="2.5"/>
+          <line x1="308" y1="80" x2="308" y2="${botY}" stroke="#2A6041" stroke-width="2.5"/>
+          <line x1="326" y1="80" x2="326" y2="${botY}" stroke="#2A6041" stroke-width="2.5"/>
+          <!-- Effort rope -->
+          <line x1="346" y1="80" x2="386" y2="${handY}" stroke="#D95D24" stroke-width="3"/>
+          ${drawPulleyWheel(300, 80, 26)}
+          ${drawPulleyWheel(300, botY, 26)}
+          <rect x="274" y="${botY + 34}" width="52" height="40" fill="#2A6041" stroke="#162238" stroke-width="2"/>
+          <text x="300" y="${botY + 58}" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#FFFDF7">${Fload} N</text>
+          <line x1="386" y1="${handY}" x2="404" y2="${handY + 36}" stroke="#D95D24" stroke-width="3" marker-end="url(#arrow-orange)"/>
+          <text x="412" y="${handY + 24}" font-family="Arial" font-size="11" font-weight="bold" fill="#D95D24">Effort = ${Feff.toFixed(0)} N</text>
+          <text x="145" y="${(80 + botY) / 2}" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">4 supporting ropes</text>
+        `;
+      }
+      elPulley.scene.innerHTML = svg;
+    }
+
+    elPulley.type.addEventListener('change', updatePulley);
+    elPulley.load.addEventListener('input', updatePulley);
+    elPulley.pull.addEventListener('input', updatePulley);
+    elPulley.resetBtn.addEventListener('click', () => { elPulley.pull.value = 0; updatePulley(); });
+    elPulley.animBtn.addEventListener('click', () => {
+      if (prefersReducedMotion) {
+        elPulley.pull.value = 1.0;
+        updatePulley();
+        return;
+      }
+      let p = 0;
+      const step = () => {
+        p += 0.025;
+        if (p >= 1.12) { elPulley.pull.value = 1.12; updatePulley(); return; }
+        elPulley.pull.value = p.toFixed(2);
+        updatePulley();
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
+    // --- 3C. Meshing Gears ---
+    const ch3Gear = {
+      n1: 12,
+      n2: 24,
+      w1Rpm: 30,
+      theta1: 0,
+      playing: !prefersReducedMotion
+    };
+    const elGear = {
+      n1: document.getElementById('ch3-n1'),
+      n1Val: document.getElementById('ch3-n1-val'),
+      n2: document.getElementById('ch3-n2'),
+      n2Val: document.getElementById('ch3-n2-val'),
+      w1: document.getElementById('ch3-w1'),
+      w1Val: document.getElementById('ch3-w1-val'),
+      playBtn: document.getElementById('ch3-gear-play-btn'),
+      g1: document.getElementById('ch3-gear1-group'),
+      g2: document.getElementById('ch3-gear2-group'),
+      arr1: document.getElementById('ch3-gear1-arrow'),
+      arr2: document.getElementById('ch3-gear2-arrow'),
+      lbl1: document.getElementById('ch3-gear1-lbl'),
+      lbl2: document.getElementById('ch3-gear2-lbl'),
+      outW2: document.getElementById('ch3-g-w2'),
+      outTrq: document.getElementById('ch3-g-trq')
+    };
+
+    function buildGearSVG(teeth, pitchR, fill) {
+      const addendum = 6;
+      const dedendum = 7;
+      const rOut = pitchR + addendum;
+      const rIn = Math.max(12, pitchR - dedendum);
+      let d = '';
+      for (let i = 0; i < teeth; i++) {
+        const a0 = (i / teeth) * 2 * Math.PI;
+        const a1 = ((i + 0.22) / teeth) * 2 * Math.PI;
+        const a2 = ((i + 0.45) / teeth) * 2 * Math.PI;
+        const a3 = ((i + 0.72) / teeth) * 2 * Math.PI;
+        const p0 = `${(rIn * Math.cos(a0)).toFixed(1)},${(rIn * Math.sin(a0)).toFixed(1)}`;
+        const p1 = `${(rOut * Math.cos(a1)).toFixed(1)},${(rOut * Math.sin(a1)).toFixed(1)}`;
+        const p2 = `${(rOut * Math.cos(a2)).toFixed(1)},${(rOut * Math.sin(a2)).toFixed(1)}`;
+        const p3 = `${(rIn * Math.cos(a3)).toFixed(1)},${(rIn * Math.sin(a3)).toFixed(1)}`;
+        d += (i === 0 ? `M ${p0}` : ` L ${p0}`) + ` L ${p1} L ${p2} L ${p3}`;
+      }
+      d += ' Z';
+      return `
+        <path d="${d}" fill="${fill}" stroke="#162238" stroke-width="1.6"/>
+        <circle cx="0" cy="0" r="${(pitchR * 0.35).toFixed(1)}" fill="#FAF4E6" stroke="#162238" stroke-width="1.5"/>
+        <line x1="-${(pitchR * 0.6).toFixed(1)}" y1="0" x2="${(pitchR * 0.6).toFixed(1)}" y2="0" stroke="#162238" stroke-width="2"/>
+        <circle cx="0" cy="0" r="5" fill="#162238"/>
+      `;
+    }
+
+    function rebuildGearsGeometry() {
+      const mod = 4.4;
+      const r1 = ch3Gear.n1 * mod;
+      const r2 = ch3Gear.n2 * mod;
+      const cx1 = 320 - r2 * 0.5 - r1 * 0.5;
+      const cx2 = cx1 + r1 + r2 + 2;
+      ch3Gear.cx1 = cx1;
+      ch3Gear.cx2 = cx2;
+
+      elGear.g1.innerHTML = buildGearSVG(ch3Gear.n1, r1, '#DFC092');
+      elGear.g2.innerHTML = buildGearSVG(ch3Gear.n2, r2, '#C89B3C');
+
+      elGear.arr1.setAttribute('d', `M ${(cx1 - 22).toFixed(1)} ${(180 - r1 - 20).toFixed(1)} A 30 30 0 0 1 ${(cx1 + 22).toFixed(1)} ${(180 - r1 - 20).toFixed(1)}`);
+      elGear.arr2.setAttribute('d', `M ${(cx2 + 22).toFixed(1)} ${(180 - r2 - 20).toFixed(1)} A 30 30 0 0 0 ${(cx2 - 22).toFixed(1)} ${(180 - r2 - 20).toFixed(1)}`);
+      elGear.lbl1.setAttribute('x', cx1.toFixed(1));
+      elGear.lbl1.textContent = `Driver (N₁ = ${ch3Gear.n1})`;
+      elGear.lbl2.setAttribute('x', cx2.toFixed(1));
+      elGear.lbl2.textContent = `Driven (N₂ = ${ch3Gear.n2})`;
+
+      const w2 = ch3Gear.w1Rpm * (ch3Gear.n1 / ch3Gear.n2);
+      const trq = ch3Gear.n2 / ch3Gear.n1;
+      elGear.n1Val.textContent = `${ch3Gear.n1} teeth`;
+      elGear.n2Val.textContent = `${ch3Gear.n2} teeth`;
+      elGear.w1Val.textContent = `${ch3Gear.w1Rpm} RPM`;
+      elGear.outW2.textContent = `${w2.toFixed(1)} RPM`;
+      elGear.outTrq.textContent = `${trq.toFixed(2)}×`;
+    }
+
+    function renderGears() {
+      const deg1 = ch3Gear.theta1 * 180 / Math.PI;
+      const deg2 = -deg1 * (ch3Gear.n1 / ch3Gear.n2) + (180 / ch3Gear.n2);
+      elGear.g1.setAttribute('transform', `translate(${ch3Gear.cx1.toFixed(1)}, 180) rotate(${deg1.toFixed(2)})`);
+      elGear.g2.setAttribute('transform', `translate(${ch3Gear.cx2.toFixed(1)}, 180) rotate(${deg2.toFixed(2)})`);
+    }
+
+    elGear.n1.addEventListener('input', () => { ch3Gear.n1 = parseInt(elGear.n1.value, 10); rebuildGearsGeometry(); renderGears(); });
+    elGear.n2.addEventListener('input', () => { ch3Gear.n2 = parseInt(elGear.n2.value, 10); rebuildGearsGeometry(); renderGears(); });
+    elGear.w1.addEventListener('input', () => { ch3Gear.w1Rpm = parseInt(elGear.w1.value, 10); rebuildGearsGeometry(); });
+    elGear.playBtn.addEventListener('click', () => {
+      ch3Gear.playing = !ch3Gear.playing;
+      elGear.playBtn.textContent = ch3Gear.playing ? 'Pause' : 'Play';
+    });
+    elGear.playBtn.textContent = ch3Gear.playing ? 'Pause' : 'Play';
+
+    // --- 3D. Puppet Mechanism Applications ---
+    let ch3AppMode = 'jaw';
+    const appSvg = document.getElementById('ch3-app-svg');
+    const appDesc = document.getElementById('ch3-app-desc');
+    document.querySelectorAll('.ch3-app-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ch3-app-btn').forEach(b => b.classList.remove('active-toggle'));
+        btn.classList.add('active-toggle');
+        ch3AppMode = btn.dataset.app;
+        if (ch3AppMode === 'jaw') {
+          appDesc.textContent = "A puppet's lower jaw is a lever: pressing a small tab behind the pivot snaps the long wooden jaw open.";
+        } else if (ch3AppMode === 'wing') {
+          appDesc.textContent = "A pulley system inside the torso routes a downward string pull into an upward wing-flapping force.";
+        } else {
+          appDesc.textContent = "A bevel or spur gear pair turns a finger twist into smooth, controlled 180-degree head rotation.";
+        }
+      });
+    });
+
+    function renderAppMini(t) {
+      const s = 0.5 + 0.5 * Math.sin(t * 2.4);
+      if (ch3AppMode === 'jaw') {
+        const ang = s * 26;
+        appSvg.innerHTML = `
+          <path d="M 140 50 L 245 50 L 235 72 L 140 72 Z" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+          <circle cx="170" cy="76" r="5" fill="#C89B3C" stroke="#162238"/>
+          <g transform="translate(170,76) rotate(${ang.toFixed(1)})">
+            <rect x="-35" y="-5" width="100" height="14" fill="#B9874E" stroke="#162238" stroke-width="2"/>
+          </g>
+          <line x1="142" y1="30" x2="142" y2="66" stroke="#D95D24" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+          <text x="20" y="38" font-family="Arial" font-size="10" font-weight="bold" fill="#D95D24">Thumb Lever Effort</text>
+          <text x="260" y="95" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">Jaw Opens</text>
+        `;
+      } else if (ch3AppMode === 'wing') {
+        const wy = 48 - s * 28;
+        appSvg.innerHTML = `
+          <rect x="175" y="45" width="40" height="70" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+          <circle cx="195" cy="30" r="12" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>
+          <line x1="183" y1="30" x2="183" y2="95" stroke="#D95D24" stroke-width="2.2"/>
+          <line x1="207" y1="30" x2="255" y2="${wy.toFixed(1)}" stroke="#D95D24" stroke-width="2.2"/>
+          <line x1="215" y1="68" x2="285" y2="${wy.toFixed(1)}" stroke="#7A4F26" stroke-width="7" stroke-linecap="round"/>
+          <text x="55" y="90" font-family="Arial" font-size="10" font-weight="bold" fill="#D95D24">Pull Down</text>
+          <text x="295" y="${wy.toFixed(1)}" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">Wing Lifts</text>
+        `;
+      } else {
+        const rot = (t * 60) % 360;
+        appSvg.innerHTML = `
+          <g transform="translate(170,70) rotate(${rot.toFixed(1)})">${buildGearSVG(10, 22, '#DFC092')}</g>
+          <g transform="translate(222,70) rotate(${(-rot * 0.5).toFixed(1)})">${buildGearSVG(20, 30, '#C89B3C')}</g>
+          <text x="55" y="34" font-family="Arial" font-size="10" font-weight="bold" fill="#D95D24">Hand Crank</text>
+          <text x="270" y="74" font-family="Arial" font-size="10" font-weight="bold" fill="#246EB9">Smooth Head Turn</text>
+        `;
+      }
+    }
+
+    /* ========================================================================
+       CHAPTER 4: CUSTOM PUPPET STUDIO, DRAG ANCHOR & ENGINEERING REPORT
+       ======================================================================== */
+    const ch4 = {
+      playing: !prefersReducedMotion,
+      t: 0,
+      anchorX: 240,
+      anchorY: 110,
+      dragging: false
+    };
+
+    const elCh4 = {
+      name: document.getElementById('ch4-name'),
+      body: document.getElementById('ch4-body'),
+      head: document.getElementById('ch4-head'),
+      limbs: document.getElementById('ch4-limbs'),
+      appendage: document.getElementById('ch4-appendage'),
+      armLen: document.getElementById('ch4-armlen'),
+      armLenVal: document.getElementById('ch4-armlen-val'),
+      legLen: document.getElementById('ch4-leglen'),
+      legLenVal: document.getElementById('ch4-leglen-val'),
+      mechArm: document.getElementById('ch4-mech-arm'),
+      mechHead: document.getElementById('ch4-mech-head'),
+      mechTail: document.getElementById('ch4-mech-tail'),
+      mechLeg: document.getElementById('ch4-mech-leg'),
+      playBtn: document.getElementById('ch4-play-btn'),
+      printBtn: document.getElementById('ch4-print-btn'),
+      resetBtn: document.getElementById('ch4-reset-btn'),
+      svg: document.getElementById('ch4-svg'),
+      stage: document.getElementById('ch4-puppet-stage'),
+      dragNode: document.getElementById('ch4-drag-node'),
+      simStatus: document.getElementById('ch4-sim-status')
+    };
+
+    function updateEngineeringReport() {
+      const name = elCh4.name.value || 'Unnamed Puppet';
+      const bodyTxt = elCh4.body.options[elCh4.body.selectedIndex].text;
+      const headTxt = elCh4.head.options[elCh4.head.selectedIndex].text;
+      const limbCount = elCh4.limbs.value;
+      const appTxt = elCh4.appendage.options[elCh4.appendage.selectedIndex].text;
+
+      const mArm = elCh4.mechArm.options[elCh4.mechArm.selectedIndex].text;
+      const mHead = elCh4.mechHead.options[elCh4.mechHead.selectedIndex].text;
+      const mTail = elCh4.mechTail.options[elCh4.mechTail.selectedIndex].text;
+      const mLeg = elCh4.mechLeg.options[elCh4.mechLeg.selectedIndex].text;
+
+      document.getElementById('rep-name').textContent = name;
+      document.getElementById('rep-components').textContent = `${bodyTxt} chassis, ${headTxt} head, ${limbCount} articulated limbs (span ${elCh4.armLen.value} px, legs ${elCh4.legLen.value} px), plus ${appTxt}.`;
+      document.getElementById('rep-movements').textContent = `Arm/wing lift, head/jaw articulation, ${mTail !== 'Fixed' ? 'repeated tail oscillation, ' : ''}and limb stepping.`;
+      document.getElementById('rep-mechanisms').textContent = `Arms/Wings: ${mArm}; Head: ${mHead}; Tail: ${mTail}; Legs: ${mLeg}.`;
+      document.getElementById('rep-source').textContent = `Puppeteer hand pull at overhead anchor (${Math.round(ch4.anchorX)}, ${Math.round(ch4.anchorY)}) combined with gravitational potential energy.`;
+      document.getElementById('rep-transmission').textContent = `Taut cords transmit tension (T = F) from the control bar to attachment eyelets, while rigid wooden links and pivots transfer torque.`;
+      document.getElementById('rep-production').textContent = `Applied tension or crank rotation creates torque around brass pivot pins, transforming linear pulls into expressive angular limb motion.`;
+      document.getElementById('rep-gravity').textContent = mTail.includes('Pendulum') || mLeg.includes('Gravity')
+        ? 'Essential: Gravity provides the restoring torque (τ = −mgL sin θ) that returns limbs and the counterweight tail to equilibrium.'
+        : 'Provides downward weight (mg) keeping strings taut and returning released limbs to rest.';
+      document.getElementById('rep-principles').textContent = "Newton's Second Law (ΣF = ma), String Tension (T = F), Principle of Moments (F₁d₁ = F₂d₂), and Pendulum Restoring Torque.";
+    }
+
+    function renderCustomPuppet() {
+      const body = elCh4.body.value;
+      const head = elCh4.head.value;
+      const limbs = parseInt(elCh4.limbs.value, 10);
+      const app = elCh4.appendage.value;
+      const armL = parseInt(elCh4.armLen.value, 10);
+      const legL = parseInt(elCh4.legLen.value, 10);
+
+      elCh4.armLenVal.textContent = `${armL} px`;
+      elCh4.legLenVal.textContent = `${legL} px`;
+
+      const t = ch4.t;
+      const armSwing = ch4.playing ? Math.sin(t * 2.5) * 28 : 0;
+      const headTurn = ch4.playing ? Math.sin(t * 1.8) * 16 : 0;
+      const tailSwing = elCh4.mechTail.value === 'none' ? 0 : (ch4.playing ? Math.sin(t * 2.2) * 24 : 0);
+      const legStep = ch4.playing ? Math.sin(t * 3.0) * 18 : 0;
+
+      const cx = 320, torsoY = 195;
+      let svg = '';
+
+      // Control strings from overhead bar to draggable anchor and puppet
+      svg += `<line x1="320" y1="34" x2="320" y2="145" stroke="#7A4F26" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      svg += `<line x1="${ch4.anchorX}" y1="34" x2="${ch4.anchorX}" y2="${ch4.anchorY}" stroke="#D95D24" stroke-width="2.2"/>`;
+      svg += `<line x1="${ch4.anchorX}" y1="${ch4.anchorY}" x2="${cx - 32}" y2="${torsoY + 5}" stroke="#D95D24" stroke-width="2"/>`;
+
+      // Tail / Counterweight
+      if (app === 'tail' || app === 'both') {
+        svg += `
+          <g transform="translate(${cx}, ${torsoY + 75}) rotate(${tailSwing.toFixed(1)})">
+            <line x1="0" y1="0" x2="0" y2="55" stroke="#7A4F26" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="0" cy="60" r="11" fill="#C89B3C" stroke="#162238" stroke-width="1.8"/>
+            <text x="16" y="64" font-family="Arial" font-size="9" font-weight="bold" fill="#2A6041">Counterweight</text>
+          </g>
+        `;
+      }
+
+      // Legs (2 or 6 limbs)
+      svg += `
+        <g transform="translate(${cx - 16}, ${torsoY + 82}) rotate(${legStep.toFixed(1)})">
+          <line x1="0" y1="0" x2="-6" y2="${legL}" stroke="#B9874E" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="4.5" fill="#C89B3C" stroke="#162238"/>
+        </g>
+        <g transform="translate(${cx + 16}, ${torsoY + 82}) rotate(${(-legStep).toFixed(1)})">
+          <line x1="0" y1="0" x2="6" y2="${legL}" stroke="#B9874E" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="0" cy="0" r="4.5" fill="#C89B3C" stroke="#162238"/>
+        </g>
+      `;
+
+      // Torso by body type
+      if (body === 'bird') {
+        svg += `<ellipse cx="${cx}" cy="${torsoY + 42}" rx="34" ry="46" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>`;
+      } else if (body === 'dragon') {
+        svg += `<polygon points="${cx - 32},${torsoY} ${cx + 32},${torsoY} ${cx + 22},${torsoY + 88} ${cx - 22},${torsoY + 88}" fill="#2A6041" stroke="#162238" stroke-width="2"/>`;
+      } else if (body === 'automaton') {
+        svg += `<rect x="${cx - 34}" y="${torsoY}" width="68" height="84" rx="4" fill="url(#wood-dark-grain)" stroke="#162238" stroke-width="2"/>`;
+        svg += `<circle cx="${cx}" cy="${torsoY + 42}" r="18" fill="#C89B3C" stroke="#162238" stroke-width="1.5"/>`;
+      } else {
+        svg += `<path d="M ${cx - 30} ${torsoY} L ${cx + 30} ${torsoY} L ${cx + 22} ${torsoY + 84} L ${cx - 22} ${torsoY + 84} Z" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>`;
+      }
+
+      // Arms / Wings
+      if (limbs >= 2) {
+        const isWing = app === 'wing' || app === 'both';
+        svg += `
+          <g transform="translate(${cx - 32}, ${torsoY + 12}) rotate(${armSwing.toFixed(1)})">
+            ${isWing
+              ? `<path d="M 0,0 L ${-armL},-18 L ${-armL + 10},22 Z" fill="#2A6041" stroke="#162238" stroke-width="1.8"/>`
+              : `<line x1="0" y1="0" x2="${-armL}" y2="24" stroke="#B9874E" stroke-width="10" stroke-linecap="round"/>`
+            }
+            <circle cx="0" cy="0" r="5" fill="#C89B3C" stroke="#162238"/>
+          </g>
+          <g transform="translate(${cx + 32}, ${torsoY + 12}) rotate(${(-armSwing).toFixed(1)})">
+            ${isWing
+              ? `<path d="M 0,0 L ${armL},-18 L ${armL - 10},22 Z" fill="#2A6041" stroke="#162238" stroke-width="1.8"/>`
+              : `<line x1="0" y1="0" x2="${armL}" y2="24" stroke="#B9874E" stroke-width="10" stroke-linecap="round"/>`
+            }
+            <circle cx="0" cy="0" r="5" fill="#C89B3C" stroke="#162238"/>
+          </g>
+        `;
+      }
+
+      // Extra middle limbs if 6 limbs selected
+      if (limbs === 6) {
+        svg += `
+          <g transform="translate(${cx - 26}, ${torsoY + 48}) rotate(${(-armSwing * 0.7).toFixed(1)})">
+            <line x1="0" y1="0" x2="${-armL * 0.7}" y2="16" stroke="#7A4F26" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="4" fill="#C89B3C" stroke="#162238"/>
+          </g>
+          <g transform="translate(${cx + 26}, ${torsoY + 48}) rotate(${(armSwing * 0.7).toFixed(1)})">
+            <line x1="0" y1="0" x2="${armL * 0.7}" y2="16" stroke="#7A4F26" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="4" fill="#C89B3C" stroke="#162238"/>
+          </g>
+        `;
+      }
+
+      // Head
+      svg += `<g transform="translate(${cx}, ${torsoY - 4}) rotate(${headTurn.toFixed(1)})">`;
+      if (head === 'angular') {
+        svg += `<polygon points="-22,-48 22,-48 16,-4 -16,-4" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>`;
+      } else if (head === 'beaked') {
+        svg += `<circle cx="0" cy="-26" r="22" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+                <polygon points="20,-30 42,-24 20,-18" fill="#D95D24" stroke="#162238" stroke-width="1.5"/>`;
+      } else if (head === 'jaw') {
+        const jawOpen = ch4.playing ? Math.abs(Math.sin(t * 3)) * 18 : 6;
+        svg += `<rect x="-22" y="-48" width="44" height="28" rx="4" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>
+                <g transform="translate(-14,-20) rotate(${jawOpen.toFixed(1)})">
+                  <rect x="0" y="0" width="34" height="10" fill="#B9874E" stroke="#162238" stroke-width="1.5"/>
+                </g>`;
+      } else {
+        svg += `<circle cx="0" cy="-26" r="23" fill="url(#wood-grain)" stroke="#162238" stroke-width="2"/>`;
+      }
+      svg += `<circle cx="-7" cy="-30" r="2.5" fill="#162238"/><circle cx="7" cy="-30" r="2.5" fill="#162238"/>`;
+      svg += `<circle cx="0" cy="0" r="5" fill="#C89B3C" stroke="#162238"/></g>`;
+
+      elCh4.stage.innerHTML = svg;
+      elCh4.dragNode.setAttribute('transform', `translate(${ch4.anchorX - 240}, ${ch4.anchorY - 110})`);
+    }
+
+    ['name', 'body', 'head', 'limbs', 'appendage', 'armLen', 'legLen', 'mechArm', 'mechHead', 'mechTail', 'mechLeg'].forEach(k => {
+      elCh4[k].addEventListener('input', () => {
+        renderCustomPuppet();
+        updateEngineeringReport();
+      });
+    });
+
+    elCh4.playBtn.addEventListener('click', () => {
+      ch4.playing = !ch4.playing;
+      elCh4.playBtn.textContent = ch4.playing ? 'PAUSE Simulation' : 'PLAY Simulation';
+      elCh4.simStatus.textContent = ch4.playing ? 'Simulation running: Mechanisms active' : 'Simulation paused';
+    });
+    elCh4.playBtn.textContent = ch4.playing ? 'PAUSE Simulation' : 'PLAY Simulation';
+
+    elCh4.printBtn.addEventListener('click', () => window.print());
+    elCh4.resetBtn.addEventListener('click', () => {
+      elCh4.name.value = 'Aether Peacock Mk. I';
+      elCh4.body.value = 'bird';
+      elCh4.head.value = 'beaked';
+      elCh4.limbs.value = '4';
+      elCh4.appendage.value = 'wing';
+      elCh4.armLen.value = 75;
+      elCh4.legLen.value = 70;
+      ch4.anchorX = 240; ch4.anchorY = 110;
+      renderCustomPuppet();
+      updateEngineeringReport();
+    });
+
+    // Drag-and-drop for Control Anchor on Chapter 4 SVG
+    function svgCoords(evt) {
+      const rect = elCh4.svg.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: Math.max(120, Math.min(520, (clientX - rect.left) * (640 / rect.width))),
+        y: Math.max(48, Math.min(200, (clientY - rect.top) * (430 / rect.height)))
+      };
+    }
+
+    elCh4.dragNode.addEventListener('mousedown', () => { ch4.dragging = true; });
+    elCh4.dragNode.addEventListener('touchstart', (e) => { ch4.dragging = true; e.preventDefault(); }, { passive: false });
+    window.addEventListener('mousemove', (e) => {
+      if (!ch4.dragging) return;
+      const pt = svgCoords(e);
+      ch4.anchorX = pt.x; ch4.anchorY = pt.y;
+      renderCustomPuppet(); updateEngineeringReport();
+    });
+    window.addEventListener('touchmove', (e) => {
+      if (!ch4.dragging) return;
+      const pt = svgCoords(e);
+      ch4.anchorX = pt.x; ch4.anchorY = pt.y;
+      renderCustomPuppet(); updateEngineeringReport();
+    });
+    window.addEventListener('mouseup', () => { ch4.dragging = false; });
+    window.addEventListener('touchend', () => { ch4.dragging = false; });
+
+    /* ========================================================================
+       SECTION 5: MECHANICAL DISSECTION MODE ("TAKE THE PUPPET APART")
+       ======================================================================== */
+    const dissectData = {
+      strings: {
+        name: 'Control Strings',
+        func: 'Transmit pulling forces from the puppeteer’s hand to individual limbs and head.',
+        force: 'Tension (T = F) along the cord when taut; zero force when slack.',
+        conn: 'Connect overhead Control Bar pegs to brass eyelets on wrists, knees, and head.',
+        remove: 'The puppet goes limp under gravity; the puppeteer loses all remote control.'
+      },
+      body: {
+        name: 'Carved Wooden Body Structure',
+        func: 'Provides rigid structural framing, mass distribution, and expressive silhouette.',
+        force: 'Gravitational weight (mg) downward and reaction forces at joints.',
+        conn: 'Holds all hinge joints, internal levers, and attachment eyelets.',
+        remove: 'No rigid links remain—forces have nothing to move or support.'
+      },
+      joints: {
+        name: 'Hinge & Pin Joints',
+        func: 'Constrain limb motion to smooth rotation in a single plane or pivot axis.',
+        force: 'Shear and bearing reaction forces between adjacent wooden limbs.',
+        conn: 'Link shoulders, elbows, hips, and knees to the torso.',
+        remove: 'Limbs detach or collide unpredictably instead of swinging smoothly.'
+      },
+      pivots: {
+        name: 'Neck Fulcrum & Pivot Pin',
+        func: 'Acts as the central axis of rotation for head nodding and turning.',
+        force: 'Normal reaction force supporting the head’s weight plus lever torque.',
+        conn: 'Connects the head assembly to the upper torso frame.',
+        remove: 'The head loses its rotational axis and cannot nod or balance.'
+      },
+      levers: {
+        name: 'Internal Lever Arm',
+        func: 'Multiplies or redirects small string pulls into larger jaw or wing movements.',
+        force: 'Applied effort (F₁) and load torque (F₂d₂) balanced about the pivot.',
+        conn: 'Couples control strings to moving jaws, beaks, or wings.',
+        remove: 'Mechanical advantage is lost; internal parts cannot be actuated.'
+      },
+      counterweights: {
+        name: 'Brass Counterweight',
+        func: 'Lowers the center of mass and uses gravity to return parts to equilibrium.',
+        force: 'Gravitational restoring torque (τ = −mgL sin θ).',
+        conn: 'Suspended beneath the torso or tail pivot.',
+        remove: 'The puppet loses self-righting stability and stays tilted after being moved.'
+      },
+      control: {
+        name: 'Cross-Shaped Control Bar',
+        func: 'Organizes all strings in one ergonomic handle so one hand can coordinate motion.',
+        force: 'Puppeteer’s upward support force and finger pulls.',
+        conn: 'Top anchor for every suspension and control string.',
+        remove: 'Strings tangle and cannot be coordinated simultaneously.'
+      }
+    };
+
+    const explodeOffsets = {
+      control: [0, -24],
+      strings: [0, -10],
+      body: [0, 0],
+      joints: [-42, 18],
+      pivots: [48, -14],
+      levers: [64, 14],
+      counterweights: [0, 44]
+    };
+
+    const dissectSlider = document.getElementById('dissect-slider');
+    const dissectVal = document.getElementById('dissect-val');
+    const dissectExplodeBtn = document.getElementById('dissect-explode-btn');
+
+    function updateDissection() {
+      const pct = parseInt(dissectSlider.value, 10) / 100;
+      dissectVal.textContent = `${Math.round(pct * 100)}%`;
+      Object.keys(explodeOffsets).forEach(part => {
+        const g = document.getElementById(`dcomp-${part}`);
+        const [dx, dy] = explodeOffsets[part];
+        g.setAttribute('transform', `translate(${(dx * pct).toFixed(1)}, ${(dy * pct).toFixed(1)})`);
+      });
+    }
+
+    function selectDissectPart(part) {
+      const info = dissectData[part];
+      if (!info) return;
+      document.getElementById('ins-name').textContent = info.name;
+      document.getElementById('ins-func').textContent = info.func;
+      document.getElementById('ins-force').textContent = info.force;
+      document.getElementById('ins-conn').textContent = info.conn;
+      document.getElementById('ins-remove').textContent = info.remove;
+
+      document.querySelectorAll('#dissect-select-btns .challenge-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.part === part);
+      });
+      document.querySelectorAll('.d-part').forEach(g => {
+        g.style.opacity = g.dataset.part === part ? '1' : '0.78';
+      });
+    }
+
+    dissectSlider.addEventListener('input', updateDissection);
+    dissectExplodeBtn.addEventListener('click', () => {
+      const isExp = parseInt(dissectSlider.value, 10) > 50;
+      dissectSlider.value = isExp ? 0 : 100;
+      dissectExplodeBtn.textContent = isExp ? 'Explode View' : 'Assemble View';
+      updateDissection();
+    });
+
+    document.querySelectorAll('.dissect-vis').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const g = document.getElementById(`dcomp-${chk.dataset.part}`);
+        if (g) g.style.display = chk.checked ? '' : 'none';
+      });
+    });
+
+    document.querySelectorAll('.d-part, #dissect-select-btns .challenge-btn').forEach(el => {
+      el.addEventListener('click', () => selectDissectPart(el.dataset.part));
+    });
+
+    /* ========================================================================
+       INITIALIZATION & MAIN ANIMATION LOOP
+       ======================================================================== */
+    renderPendulum();
+    updateMarionette();
+    updateLever();
+    updatePulley();
+    rebuildGearsGeometry();
+    renderGears();
+    renderAppMini(0);
+    renderCustomPuppet();
+    updateEngineeringReport();
+    selectDissectPart('strings');
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (ch1.playing) {
+        stepPendulumPhysics(dt);
+        renderPendulum();
+      }
+      if (ch3Gear.playing) {
+        ch3Gear.theta1 += (ch3Gear.w1Rpm * 2 * Math.PI / 60) * dt;
+        renderGears();
+      }
+      if (!prefersReducedMotion) {
+        renderAppMini(now / 1000);
+      }
+      if (ch4.playing) {
+        ch4.t += dt;
+        renderCustomPuppet();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
