@@ -402,10 +402,7 @@ function render() {
   }
 
   // Render the calculated field.
-  const buffer = document.createElement("canvas");
-buffer.width = W;
-buffer.height = H;
-const bufferCtx = buffer.getContext("2d", { alpha: false });
+
   bufferCtx.putImageData(image, 0, 0);
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
