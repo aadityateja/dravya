@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mechanical Puppet Lab</title>
+
+<style>
+:root {
+  --bg: #f5f0e5;
+  --dark: #172238;
+  --orange: #e66b36;
+  --green: #287451;
+  --blue: #354b9b;
+  --paper: #fffaf0;
+  --muted: #687080;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--dark);
+  font-family: Georgia, serif;
+}
+
+header {
+  background: var(--dark);
+  color: var(--paper);
+  padding: 45px 7%;
+}
+
+.kicker {
+  color: #f3a36d;
+  font: bold 11px Arial;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 75px);
+  line-height: .95;
+  margin: 25px 0;
+}
+
+header p {
+  max-width: 650px;
+  font: 15px/1.7 Arial;
+  color: #d8deea;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 20px 70px;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.intro h2 { font-size: 30px; }
+
+.intro p {
+  color: var(--muted);
+  font: 14px/1.7 Arial;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.tab {
+  padding: 15px 10px;
+  border: 1px solid #ded5c5;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: var(--dark);
+  font: bold 12px Arial;
+}
+
+.tab span {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.tab.active {
+  background: var(--dark);
+  color: white;
+}
+
+.tab.active span { color: #f3bd9b; }
+
+.chapter { display: none; }
+.chapter.active { display: block; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 18px;
+}
+
+.stage, .controls {
+  background: var(--paper);
+  border: 1px solid #ded5c5;
+  padding: 22px;
+}
+
+.stage {
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage h3, .controls h3 {
+  font-size: 23px;
+  margin-top: 0;
+}
+
+.stage svg {
+  width: 100%;
+  max-height: 310px;
+  margin: auto;
+}
+
+.controls p {
+  font: 14px/1.7 Arial;
+  color: var(--muted);
+}
+
+.control { margin: 23px 0; }
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font: bold 12px Arial;
+  margin-bottom: 10px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--orange);
+}
+
+input[type=text], select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded5c5;
+  background: white;
+}
+
+button.action {
+  padding: 13px 17px;
+  background: var(--orange);
+  color: white;
+  border: 0;
+  cursor: pointer;
+  font: bold 12px Arial;
+}
+
+button.action:hover { background: #bb5027; }
+
+.readout {
+  background: #eee7d9;
+  padding: 14px;
+  margin-top: 20px;
+  font: 13px/1.7 Arial;
+}
+
+.note {
+  border-left: 3px solid var(--orange);
+  padding: 10px;
+  margin-top: 18px;
+  color: var(--muted);
+  font: 13px/1.6 Arial;
+}
+
+.challenge {
+  margin-top: 20px;
+  padding: 20px;
+  background: #e6eee5;
+  font: 14px/1.7 Arial;
+}
+
+.challenge strong {
+  display: block;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.tag {
+  color: var(--green);
+  font: bold 10px Arial;
+  letter-spacing: 2px;
+}
+
+footer {
+  padding: 25px 7%;
+  background: #e9e0d0;
+  font: 12px/1.7 Arial;
+}
+
+@media(max-width:750px) {
+  .tabs { grid-template-columns: repeat(2, 1fr); }
+  .layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="kicker">
+    NAXXATRA × DHAATU INTERNATIONAL PUPPET FESTIVAL 2027
+  </div>
+
+  <h1>THE MECHANICAL<br>PUPPET LAB</h1>
+
+  <p>
+    What makes a puppet move?
+
+    Explore the hidden physics of strings, levers, pulleys,
+    pendulums and gravity. Experiment, observe and become
+    the engineer.
+  </p>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>Enter the workshop.</h2>
+  <p>
+    Four chapters. Countless possibilities.
+    Change the controls and discover how mechanical
+    puppets transform simple forces into movement.
+  </p>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="movement">
+    01 / MOVEMENT
+    <span>Pendulum + Gravity</span>
+  </button>
+
+  <button class="tab" data-tab="tension">
+    02 / TRANSMISSION
+    <span>Tension + Strings</span>
+  </button>
+
+  <button class="tab" data-tab="levers">
+    03 / TRANSFORMATION
+    <span>Levers + Pulleys</span>
+  </button>
+
+  <button class="tab" data-tab="creation">
+    04 / CREATION
+    <span>Design a Puppet</span>
+  </button>
+</nav>
+
+
+<!-- CHAPTER 1: MOVEMENT -->
+
+<section class="chapter active" id="movement">
+
+<div class="layout">
+
+<div class="stage">
+  <div class="tag">CHAPTER 01 · LIVE EXPERIMENT</div>
+  <h3>The Pendulum Peacock</h3>
+
+  <svg viewBox="0 0 600 330">
+
+    <line x1="50" y1="270" x2="550" y2="270"
+      stroke="#9c8d79" stroke-width="5"/>
+
+    <!-- Peacock body -->
+    <ellipse cx="280" cy="180" rx="115" ry="48"
+      fill="#e6a34c"/>
+
+    <path d="M340 155 Q400 80 455 115"
+      fill="none" stroke="#354b9b"
+      stroke-width="18" stroke-linecap="round"/>
+
+    <circle cx="460" cy="110" r="23" fill="#354b9b"/>
+    <circle cx="467" cy="104" r="4" fill="white"/>
+
+    <path d="M482 110 L515 120 L482 128Z"
+      fill="#e66b36"/>
+
+    <!-- Tail -->
+    <path d="M170 160 Q80 65 75 155 Q100 220 175 195"
+      fill="#287451" stroke="#172238" stroke-width="3"/>
+
+    <!-- Pendulum -->
+    <circle cx="280" cy="235" r="8" fill="#172238"/>
+
+    <line id="rod"
+      x1="280" y1="235" x2="280" y2="295"
+      stroke="#e66b36" stroke-width="4"/>
+
+    <circle id="bob"
+      cx="280" cy="295" r="17"
+      fill="#e66b36" stroke="#172238" stroke-width="3"/>
+
+    <text x="60" y="35" fill="#287451"
+      font-size="14" font-weight="bold">PENDULUM</text>
+
+    <text x="380" y="55" fill="#354b9b"
+      font-size="14" font-weight="bold">LEVER</text>
+
+  </svg>
+
+  <p style="font:12px Arial;color:#687080">
+    Swing the pendulum and observe the mechanism.
+  </p>
+</div>
+
+<aside class="controls">
+
+  <h3>Change the pendulum</h3>
+
+  <p>
+    A pendulum swings because gravity provides
+    a restoring force. Its length determines
+    its oscillation period.
+  </p>
+
+  <div class="control">
+    <label>
+      Pendulum length
+      <output id="lengthValue">60 cm</output>
+    </label>
+    <input type="range" id="length"
+      min="20" max="100" value="60">
+  </div>
+
+  <div class="control">
+    <label>
+      Starting angle
+      <output id="angleValue">25°</output>
+    </label>
+    <input type="range" id="angle"
+      min="5" max="55" value="25">
+  </div>
+
+  <button class="action" id="swing">
+    SWING THE PENDULUM
+  </button>
+
+  <div class="readout" id="period">
+    Estimated period: 1.55 seconds
+  </div>
+
+  <div class="note">
+    Experiment: Double the pendulum length.
+    Does the period also double?
+  </div>
+
+</aside>
+</div>
+
+<div class="challenge">
+  <strong>YOUR CHALLENGE</strong>
+  Can you make the peacock move faster by
+  changing the pendulum length?
+</div>
+
+</section>
+
+
+<!-- CHAPTER 2: TENSION -->
+
+<section class="chapter" id="tension">
+
+<div class="layout">
+
+<div class="stage">
+
+  <div class="tag">CHAPTER 02 · LIVE EXPERIMENT</div>
+  <h3>The Invisible Puppeteer</h3>
+
+  <svg viewBox="0 0 600 330">
+
+    <line x1="180" y1="50" x2="420" y2="50"
+      stroke="#172238" stroke-width="9"/>
+
+    <circle cx="300" cy="110" r="25"
+      fill="#e6a34c" stroke="#172238" stroke-width="3"/>
+
+    <path d="M300 135 L300 210"
+      stroke="#354b9b" stroke-width="17"/>
+
+    <path d="M300 155 L225 210"
+      stroke="#354b9b" stroke-width="13"
+      id="leftArm"/>
+
+    <path d="M300 155 L375 210"
+      stroke="#354b9b" stroke-width="13"/>
+
+    <path d="M300 210 L260 285 M300 210 L340 285"
+      stroke="#287451" stroke-width="13"/>
+
+    <path id="string"
+      d="M225 50 L225 210"
+      stroke="#e66b36" stroke-width="3"
+      fill="none"/>
+
+    <path id="rightString"
+      d="M375 50 L375 210"
+      stroke="#e66b36" stroke-width="3"
+      fill="none"/>
+
+    <text x="65" y="35" fill="#e66b36"
+      font-size="14">STRING</text>
+
+    <text x="410" y="35" fill="#e66b36"
+      font-size="14">STRING</text>
+
+  </svg>
+
+  <p style="font:12px Arial;color:#687080">
+    Pull a string. Watch the puppet respond.
+  </p>
+
+</div>
+
+<aside class="controls">
+
+  <h3>Pull, don't push.</h3>
+
+  <p>
+    Strings transmit pulling forces called tension.
+    They cannot transmit pushing forces.
+  </p>
+
+  <div class="control">
+    <label>
+      Pull the string
+      <output id="pullValue">0%</output>
+    </label>
+
+    <input type="range" id="pull"
+      min="0" max="100" value="0">
+  </div>
+
+  <div class="readout" id="tensionReadout">
+    The string is relaxed.
+  </div>
+
+  <button class="action" id="resetTension">
+    RESET
+  </button>
+
+  <div class="note">
+    What happens when a string becomes slack?
+    Can it still pull the puppet?
+  </div>
+
+</aside>
+</div>
+
+<div class="challenge">
+  <strong>YOUR CHALLENGE</strong>
+  Can you make a puppet wave using only strings?
+  What happens when you release the string?
+</div>
+
+</section>
+
+
+<!-- CHAPTER 3: LEVERS AND PULLEYS -->
+
+<section class="chapter" id="levers">
+
+<div class="layout">
+
+<div class="stage">
+
+  <div class="tag">CHAPTER 03 · LIVE EXPERIMENT</div>
+  <h3>The Mechanical Advantage</h3>
+
+  <svg viewBox="0 0 600 330">
+
+    <line x1="65" y1="230" x2="550" y2="230"
+      stroke="#9c8d79" stroke-width="5"/>
+
+    <line id="leverBar"
+      x1="100" y1="190" x2="500" y2="190"
+      stroke="#354b9b" stroke-width="15"
+      stroke-linecap="round"/>
+
+    <path id="fulcrum"
+      d="M280 230 L300 190 L320 230Z"
+      fill="#e66b36" stroke="#172238" stroke-width="2"/>
+
+    <circle cx="100" cy="190" r="18"
+      fill="#287451"/>
+
+    <text x="75" y="270" font-size="13"
+      fill="#287451">EFFORT</text>
+
+    <text x="270" y="270" font-size="13"
+      fill="#e66b36">FULCRUM</text>
+
+    <text x="460" y="165" font-size="13"
+      fill="#354b9b">LOAD</text>
+
+  </svg>
+
+  <p style="font:12px Arial;color:#687080">
+    Move the fulcrum to change the lever arms.
+  </p>
+
+</div>
+
+<aside class="controls">
+
+  <h3>Experiment with levers</h3>
+
+  <p>
+    A lever rotates around a fixed point
+    called a fulcrum.
+  </p>
+
+  <div class="control">
+    <label>
+      Fulcrum position
+      <output id="pivotValue">50%</output>
+    </label>
+
+    <input type="range" id="pivot"
+      min="20" max="80" value="50">
+  </div>
+
+  <div class="control">
+    <label>Pulley arrangement</label>
+
+    <select id="pulley">
+      <option value="1">Fixed pulley</option>
+      <option value="2">Movable pulley</option>
+    </select>
+  </div>
+
+  <div class="readout" id="leverReadout">
+    Equal lever arms produce equal forces
+    in an ideal balanced system.
+  </div>
+
+  <div class="note">
+    Remember: a fixed pulley changes the
+    direction of force. A movable pulley
+    can reduce the effort required.
+  </div>
+
+</aside>
+</div>
+
+<div class="challenge">
+  <strong>YOUR CHALLENGE</strong>
+  Can you move the fulcrum to reduce the
+  effort needed to lift a load?
+</div>
+
+</section>
+
+
+<!-- CHAPTER 4: CREATION -->
+
+<section class="chapter" id="creation">
+
+<div class="layout">
+
+<div class="stage">
+
+  <div class="tag">CHAPTER 04 · DESIGN STUDIO</div>
+  <h3>Your Mechanical Puppet</h3>
+
+  <svg viewBox="0 0 600 330">
+
+    <circle cx="300" cy="100" r="30"
+      fill="#e6a34c" stroke="#172238" stroke-width="3"/>
+
+    <path d="M300 130 L300 220"
+      stroke="#354b9b" stroke-width="20"/>
+
+    <path id="arms"
+      d="M300 150 L225 205 M300 150 L375 205"
+      stroke="#354b9b" stroke-width="14"/>
+
+    <path d="M300 220 L260 290 M300 220 L340 290"
+      stroke="#287451" stroke-width="14"/>
+
+    <path id="tail"
+      d="M320 220 Q420 260 465 180"
+      fill="none" stroke="#e66b36" stroke-width="12"/>
+
+    <text id="puppetLabel"
+      x="300" y="320"
+      text-anchor="middle"
+      fill="#287451" font-size="14">
+      YOUR PUPPET
+    </text>
+
+  </svg>
+
+</div>
+
+<aside class="controls">
+
+  <h3>Invent something!</h3>
+
+  <p>
+    Choose an action and decide how
+    your puppet will perform it.
+  </p>
+
+  <div class="control">
+    <label>Puppet name</label>
+    <input type="text" id="name"
+      placeholder="Give your puppet a name">
+  </div>
+
+  <div class="control">
+    <label>Choose an action</label>
+    <select id="action">
+      <option value="wave">Wave its arms</option>
+      <option value="bow">Bow its head</option>
+      <option value="tail">Raise its tail</option>
+    </select>
+  </div>
+
+  <div class="control">
+    <label>Choose a mechanism</label>
+    <select id="mechanism">
+      <option value="string">String and tension</option>
+      <option value="lever">Lever and pivot</option>
+      <option value="gravity">Gravity return</option>
+    </select>
+  </div>
+
+  <button class="action" id="build">
+    BUILD MY PUPPET
+  </button>
+
+  <div class="readout" id="designReadout">
+    Your creation is waiting!
+  </div>
+
+</aside>
+</div>
+
+<div class="challenge">
+  <strong>YOUR CHALLENGE</strong>
+  Design a puppet that performs one action.
+  Explain where the force comes from and
+  how the mechanism produces movement.
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>NAXXATRA × DHAATU INTERNATIONAL PUPPET FESTIVAL 2027</strong>
+  <br>
+  An interactive exploration of the physics of mechanised puppetry.
+</footer>
+
+
+<script>
+
+// CHAPTER NAVIGATION
+
+document.querySelectorAll(".tab").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".tab").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    document.querySelectorAll(".chapter").forEach(c =>
+      c.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    document.getElementById(
+      button.dataset.tab
+    ).classList.add("active");
+
+  });
+
+});
+
+
+// CHAPTER 1: PENDULUM
+
+const length = document.getElementById("length");
+const angle = document.getElementById("angle");
+
+function updatePendulum() {
+
+  const L = Number(length.value) / 100;
+  const a = Number(angle.value);
+
+  // Simple pendulum approximation
+
+  const period = 2 * Math.PI * Math.sqrt(L / 9.81);
+
+  document.getElementById("lengthValue").textContent =
+    length.value + " cm";
+
+  document.getElementById("angleValue").textContent =
+    a + "°";
+
+  document.getElementById("period").innerHTML =
+    "Estimated period: <strong>" +
+    period.toFixed(2) +
+    " seconds</strong><br>" +
+    "A longer pendulum generally swings more slowly.";
+
+}
+
+length.addEventListener("input", updatePendulum);
+angle.addEventListener("input", updatePendulum);
+
+updatePendulum();
+
+let animation;
+
+document.getElementById("swing").addEventListener("click", () => {
+
+  clearInterval(animation);
+
+  const L = Number(length.value) / 100;
+  const a = Number(angle.value) * Math.PI / 180;
+
+  const period = 2 * Math.PI * Math.sqrt(L / 9.81);
+
+  const start = performance.now();
+
+  animation = setInterval(() => {
+
+    const t = (performance.now() - start) / 1000;
+
+    const theta =
+      a * Math.cos(2 * Math.PI * t / period);
+
+    const x = 280 + 57 * Math.sin(theta);
+    const y = 235 + 57 * Math.cos(theta);
+
+    document.getElementById("rod")
+      .setAttribute("x2", x);
+
+    document.getElementById("rod")
+      .setAttribute("y2", y);
+
+    document.getElementById("bob")
+      .setAttribute("cx", x);
+
+    document.getElementById("bob")
+      .setAttribute("cy", y);
+
+    if (t > 8) {
+      clearInterval(animation);
+    }
+
+  }, 25);
+
+});
+
+
+// CHAPTER 2: TENSION
+
+const pull = document.getElementById("pull");
+
+pull.addEventListener("input", () => {
+
+  const value = Number(pull.value);
+
+  document.getElementById("pullValue").textContent =
+    value + "%";
+
+  const displacement = value * 0.5;
+
+  document.getElementById("leftArm")
+    .setAttribute(
+      "d",
+      `M300 155 L${225-displacement} ${210-displacement}`
+    );
+
+  document.getElementById("string")
+    .setAttribute(
+      "d",
+      `M225 50 L${225-displacement} ${210-displacement}`
+    );
+
+  document.getElementById("tensionReadout").innerHTML =
+    value > 0
+      ? "The string is taut. <strong>Tension is pulling the puppet arm.</strong>"
+      : "The string is relaxed. No pulling force is being transmitted.";
+
+});
+
+document.getElementById("resetTension")
+  .addEventListener("click", () => {
+
+    pull.value = 0;
+    pull.dispatchEvent(new Event("input"));
+
+  });
+
+
+// CHAPTER 3: LEVERS AND PULLEYS
+
+const pivot = document.getElementById("pivot");
+const pulley = document.getElementById("pulley");
+
+function updateLever() {
+
+  const position = Number(pivot.value);
+
+  const fulcrumX = 100 + 4 * position;
+
+  document.getElementById("pivotValue").textContent =
+    position + "%";
+
+  document.getElementById("leverBar")
+    .setAttribute("x1", 100);
+
+  document.getElementById("leverBar")
+    .setAttribute("x2", 500);
+
+  document.getElementById("fulcrum")
+    .setAttribute(
+      "d",
+      `M${fulcrumX-20} 230 L${fulcrumX} 190 L${fulcrumX+20} 230Z`
+    );
+
+  const effortArm = fulcrumX - 100;
+  const loadArm = 500 - fulcrumX;
+
+  const forceRatio = loadArm / effortArm;
+
+  let pulleyText =
+    "Fixed pulley: changes direction, not ideal force magnitude.";
+
+  if (pulley.value === "2") {
+    pulleyText =
+      "Movable pulley: ideal effort is half the load, but twice the rope length must be pulled.";
+  }
+
+  document.getElementById("leverReadout").innerHTML =
+    "Effort arm: <strong>" + effortArm.toFixed(0) +
+    " units</strong><br>" +
+    "Load arm: <strong>" + loadArm.toFixed(0) +
+    " units</strong><br>" +
+    "Ideal balancing effort / load: <strong>" +
+    forceRatio.toFixed(2) + "</strong><br><br>" +
+    pulleyText;
+
+}
+
+pivot.addEventListener("input", updateLever);
+pulley.addEventListener("change", updateLever);
+
+updateLever();
+
+
+// CHAPTER 4: DESIGN STUDIO
+
+document.getElementById("build")
+.addEventListener("click", () => {
+
+  const name =
+    document.getElementById("name").value.trim() ||
+    "My Puppet";
+
+  const action =
+    document.getElementById("action").value;
+
+  const mechanism =
+    document.getElementById("mechanism").value;
+
+  document.getElementById("puppetLabel").textContent =
+    name.toUpperCase().slice(0, 25);
+
+  const arms = document.getElementById("arms");
+  const tail = document.getElementById("tail");
+
+  if (action === "wave") {
+
+    arms.setAttribute(
+      "d",
+      "M300 150 L225 110 M300 150 L375 205"
+    );
+
+  } else {
+
+    arms.setAttribute(
+      "d",
+      "M300 150 L225 205 M300 150 L375 205"
+    );
+
+  }
+
+  if (action === "tail") {
+
+    tail.setAttribute(
+      "d",
+      "M320 220 Q420 110 475 95"
+    );
+
+  } else {
+
+    tail.setAttribute(
+      "d",
+      "M320 220 Q420 260 465 180"
+    );
+
+  }
+
+  const explanations = {
+
+    string:
+      "A string transmits a pulling force called tension.",
+
+    lever:
+      "A lever rotates around a pivot. Its position determines the mechanical advantage.",
+
+    gravity:
+      "Gravity can return a movable part when the controlling force is released."
+
+  };
+
+  const actions = {
+
+    wave: "wave its arms",
+    bow: "bow its head",
+    tail: "raise its tail"
+
+  };
+
+  document.getElementById("designReadout").innerHTML =
+    "<strong>" + name + "</strong> will " +
+    actions[action] + ".<br><br>" +
+    explanations[mechanism];
+
+});
+
+</script>
+
+</body>
+</html>
