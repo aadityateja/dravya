@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVYA — Wave Laboratory</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050b16;
+  color: #e5eaf1;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 22px 5%;
+  border-bottom: 1px solid #263448;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand {
+  color: #f28c28;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+header a {
+  color: #aebbd0;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 42px auto;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 54px);
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: #9aabc2;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+.equation {
+  margin: 26px 0;
+  padding: 18px 0;
+  border-top: 1px solid #263448;
+  border-bottom: 1px solid #263448;
+  color: #f5a34e;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 3vw, 27px);
+}
+
+.lab {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #020711;
+  border: 1px solid #263448;
+  overflow: hidden;
+}
+
+#simulation {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#camera {
+  display: none;
+}
+
+.statusline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  color: #9aabc2;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+button {
+  background: transparent;
+  color: #e5eaf1;
+  border: 1px solid #53647c;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  border-color: #f28c28;
+  color: #f28c28;
+}
+
+button.primary {
+  border-color: #f28c28;
+  color: #f28c28;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.instructions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.instructions h3 {
+  color: #f28c28;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.instructions p {
+  color: #9aabc2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.note {
+  color: #72839b;
+  font-size: 12px;
+  line-height: 1.7;
+  border-top: 1px solid #263448;
+  padding-top: 20px;
+}
+
+@media(max-width:600px) {
+  main { margin-top: 28px; }
+  header { padding: 18px 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">DRAVYA LABORATORIES</div>
+  <a href="index.html">← RETURN TO DRAVYA</a>
+</header>
+
+<main>
+
+  <h1>The Wave Laboratory</h1>
+
+  <p class="subtitle">
+    An interactive experiment in wave propagation.
+    Use your hands to introduce disturbances and observe
+    how waves travel and interfere.
+  </p>
+
+  <div class="equation">
+    ∂²ψ / ∂t² = v² ∇²ψ
+  </div>
+
+  <div class="lab">
+    <canvas id="simulation" width="900" height="562"></canvas>
+  </div>
+
+  <div class="statusline">
+    <span id="status">CAMERA NOT ACTIVATED</span>
+    <span id="handCount">HANDS: 0</span>
+    <span id="sourceCount">ACTIVE SOURCES: 0</span>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="startButton">ACTIVATE CAMERA</button>
+    <button id="pauseButton">PAUSE SIMULATION</button>
+    <button id="resetButton">RESET FIELD</button>
+  </div>
+
+  <section class="instructions">
+    <div>
+      <h3>01 — POSITION</h3>
+      <p>Show your hand to the camera. Move your index finger to position a potential wave source.</p>
+    </div>
+    <div>
+      <h3>02 — DISTURB</h3>
+      <p>Pinch your thumb and index finger together. A wave source will begin oscillating at that position.</p>
+    </div>
+    <div>
+      <h3>03 — INTERFERE</h3>
+      <p>Use both hands and pinch with both. Two wave sources will generate overlapping waves.</p>
+    </div>
+    <div>
+      <h3>04 — OBSERVE</h3>
+      <p>Release your fingers. The waves will continue propagating through the field.</p>
+    </div>
+  </section>
+
+  <p class="note">
+    PHYSICAL MODEL — A numerical approximation of the two-dimensional
+    scalar wave equation, solved using a finite-difference method.
+    The colour represents the signed displacement of the simulated
+    wave field, not light intensity or a measured physical quantity.
+  </p>
+
+</main>
+
+<video id="camera" autoplay playsinline></video>
+
+<script>
+const canvas = document.getElementById("simulation");
+const ctx = canvas.getContext("2d");
+
+const video = document.getElementById("camera");
+
+const statusText = document.getElementById("status");
+const handText = document.getElementById("handCount");
+const sourceText = document.getElementById("sourceCount");
+
+const startButton = document.getElementById("startButton");
+const pauseButton = document.getElementById("pauseButton");
+const resetButton = document.getElementById("resetButton");
+
+const W = 180;
+const H = 112;
+const N = W * H;
+
+// Three time levels of the wave field.
+let current = new Float32Array(N);
+let previous = new Float32Array(N);
+let next = new Float32Array(N);
+
+// Spatial grid spacing is one simulation unit.
+// r = v * dt / dx. For this 2D scheme, r <= 1/sqrt(2).
+const r = 0.35;
+const r2 = r * r;
+const damping = 0.9995;
+
+const image = ctx.createImageData(W, H);
+const pixels = image.data;
+  const buffer = document.createElement("canvas");
+buffer.width = W;
+buffer.height = H;
+const bufferCtx = buffer.getContext("2d", { alpha: false });
+
+let running = true;
+let cameraStarted = false;
+let cameraInstance = null;
+let handsModel = null;
+let frameNumber = 0;
+
+let detectedHands = [];
+let activeSources = [];
+
+let waveTime = 0;
+
+function index(x, y) {
+  return y * W + x;
+}
+
+function resetField() {
+  current.fill(0);
+  previous.fill(0);
+  next.fill(0);
+  waveTime = 0;
+  frameNumber = 0;
+  render();
+}
+
+function addSource(x, y, strength = 1) {
+  const radius = 3;
+
+  for (let dy = -radius; dy <= radius; dy++) {
+    for (let dx = -radius; dx <= radius; dx++) {
+      const px = x + dx;
+      const py = y + dy;
+
+      if (px < 1 || px >= W - 1 || py < 1 || py >= H - 1) {
+        continue;
+      }
+
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const weight = Math.exp(-(distance * distance) / 3.5);
+
+      current[index(px, py)] += strength * weight;
+    }
+  }
+}
+
+function updateWave() {
+  const sources = activeSources;
+
+  // The two-dimensional finite-difference wave equation.
+  for (let y = 1; y < H - 1; y++) {
+    for (let x = 1; x < W - 1; x++) {
+      const i = index(x, y);
+
+      const laplacian =
+        current[i - 1] +
+        current[i + 1] +
+        current[i - W] +
+        current[i + W] -
+        4 * current[i];
+
+      next[i] =
+        damping * (
+          2 * current[i] -
+          previous[i] +
+          r2 * laplacian
+        );
+    }
+  }
+
+  // A sinusoidal source injects an oscillating disturbance.
+  for (const source of sources) {
+    const x = source.x;
+    const y = source.y;
+
+    const amplitude = 0.75;
+    const frequency = 0.13;
+
+    const force = amplitude * Math.sin(waveTime * frequency);
+
+    const radius = 3;
+
+    for (let dy = -radius; dy <= radius; dy++) {
+      for (let dx = -radius; dx <= radius; dx++) {
+        const px = x + dx;
+        const py = y + dy;
+
+        if (px < 1 || px >= W - 1 || py < 1 || py >= H - 1) {
+          continue;
+        }
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const weight = Math.exp(-(distance * distance) / 3.5);
+
+        next[index(px, py)] += force * weight;
+      }
+    }
+  }
+
+  previous.set(current);
+
+  const oldCurrent = current;
+  current = next;
+  next = oldCurrent;
+
+  waveTime++;
+}
+
+function render() {
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = index(x, y);
+      const p = i * 4;
+
+      const value = Math.max(-1, Math.min(1, current[i]));
+
+      // Signed wave displacement mapped to a blue/orange palette.
+      if (value >= 0) {
+        const intensity = Math.min(255, value * 230);
+
+        pixels[p] = 10 + intensity * 0.42;
+        pixels[p + 1] = 35 + intensity * 0.58;
+        pixels[p + 2] = 75 + intensity;
+      } else {
+        const intensity = Math.min(255, -value * 230);
+
+        pixels[p] = 35 + intensity;
+        pixels[p + 1] = 18 + intensity * 0.45;
+        pixels[p + 2] = 12 + intensity * 0.12;
+      }
+
+      pixels[p + 3] = 255;
+    }
+  }
+
+  // Render the calculated field.
+  const buffer = document.createElement("canvas");
+buffer.width = W;
+buffer.height = H;
+const bufferCtx = buffer.getContext("2d", { alpha: false });
+  bufferCtx.putImageData(image, 0, 0);
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(buffer, 0, 0, canvas.width, canvas.height);
+
+  // Show the active hand-controlled sources.
+  for (const hand of detectedHands) {
+    const px = hand.x / W * canvas.width;
+    const py = hand.y / H * canvas.height;
+
+    ctx.beginPath();
+    ctx.arc(px, py, hand.pinching ? 12 : 6, 0, Math.PI * 2);
+    ctx.strokeStyle = hand.pinching ? "#ff9b35" : "#d4e6ff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
+
+function animationLoop() {
+  if (running) {
+    // A few simulation steps per visual frame.
+    for (let i = 0; i < 2; i++) {
+      updateWave();
+    }
+  }
+
+  render();
+  requestAnimationFrame(animationLoop);
+}
+
+function processHands(results) {
+  const landmarks = results.multiHandLandmarks || [];
+
+  detectedHands = [];
+  activeSources = [];
+
+  for (const hand of landmarks) {
+    const thumb = hand[4];
+    const tip = hand[8];
+
+    const dx = thumb.x - tip.x;
+    const dy = thumb.y - tip.y;
+
+    const pinchDistance = Math.sqrt(dx * dx + dy * dy);
+    const pinching = pinchDistance < 0.055;
+
+    // Mirror the horizontal coordinate to match the mirrored camera view.
+    const x = Math.round((1 - tip.x) * (W - 1));
+    const y = Math.round(tip.y * (H - 1));
+
+    detectedHands.push({
+      x,
+      y,
+      pinching
+    });
+
+    if (pinching) {
+      activeSources.push({ x, y });
+    }
+  }
+
+  handText.textContent = "HANDS: " + landmarks.length;
+  sourceText.textContent = "ACTIVE SOURCES: " + activeSources.length;
+
+  if (landmarks.length > 0) {
+    statusText.textContent =
+      activeSources.length > 0
+        ? "DISTURBANCE ACTIVE"
+        : "HAND DETECTED — PINCH TO DISTURB";
+  } else {
+    statusText.textContent = "SEARCHING FOR HANDS";
+  }
+}
+
+async function activateCamera() {
+  if (cameraStarted) return;
+
+  startButton.disabled = true;
+  statusText.textContent = "LOADING HAND TRACKING MODEL...";
+
+  try {
+    handsModel = new Hands({
+      locateFile: (file) =>
+        "https://cdn.jsdelivr.net/npm/@mediapipe/hands/" + file
+    });
+
+    handsModel.setOptions({
+      maxNumHands: 2,
+      modelComplexity: 1,
+      minDetectionConfidence: 0.65,
+      minTrackingConfidence: 0.6
+    });
+
+    handsModel.onResults(processHands);
+
+    cameraInstance = new Camera(video, {
+      onFrame: async () => {
+        if (handsModel && video.readyState >= 2) {
+          await handsModel.send({ image: video });
+        }
+      },
+      width: 640,
+      height: 480
+    });
+
+    await cameraInstance.start();
+
+    cameraStarted = true;
+    startButton.textContent = "CAMERA ACTIVE";
+    statusText.textContent = "SEARCHING FOR HANDS";
+
+  } catch (error) {
+    console.error(error);
+    statusText.textContent = "CAMERA ERROR — CHECK PERMISSIONS";
+    startButton.disabled = false;
+  }
+}
+
+startButton.addEventListener("click", activateCamera);
+
+pauseButton.addEventListener("click", () => {
+  running = !running;
+  pauseButton.textContent = running
+    ? "PAUSE SIMULATION"
+    : "RESUME SIMULATION";
+});
+
+resetButton.addEventListener("click", resetField);
+
+animationLoop();
+</script>
+
+</body>
+</html>
