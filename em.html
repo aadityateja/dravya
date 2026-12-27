@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVYA — Gesture Lab</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #050b16;
+  color: #e5eaf1;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px 5%;
+  border-bottom: 1px solid #263448;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand {
+  color: #f28c28;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+header a {
+  color: #aebbd0;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+main {
+  width: min(1150px, 92%);
+  margin: 45px auto;
+}
+
+h1 {
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 55px);
+  margin: 0 0 10px;
+}
+
+.subtitle {
+  color: #9aabc2;
+  line-height: 1.7;
+  max-width: 680px;
+  font-size: 14px;
+}
+
+.equation {
+  margin: 30px 0;
+  padding: 18px 0;
+  border-top: 1px solid #263448;
+  border-bottom: 1px solid #263448;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3vw, 28px);
+  color: #f5a34e;
+}
+
+.lab {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #020711;
+  border: 1px solid #263448;
+  overflow: hidden;
+}
+
+#simulation {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#camera {
+  display: none;
+}
+
+.overlay {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  pointer-events: none;
+  color: #aebbd0;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.statusline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #263448;
+  color: #aebbd0;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+button {
+  padding: 13px 18px;
+  background: transparent;
+  border: 1px solid #53647c;
+  color: #e5eaf1;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  color: #f28c28;
+  border-color: #f28c28;
+}
+
+button.primary {
+  color: #f28c28;
+  border-color: #f28c28;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 28px 0;
+}
+
+.metric {
+  padding: 18px 0;
+  border-top: 1px solid #263448;
+}
+
+.metric-label {
+  color: #72839b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.metric-value {
+  margin-top: 10px;
+  font-size: 22px;
+  color: #f28c28;
+}
+
+.instructions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.instructions h3 {
+  color: #f28c28;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.instructions p {
+  color: #9aabc2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.note {
+  margin-top: 40px;
+  border-top: 1px solid #263448;
+  padding-top: 20px;
+  color: #72839b;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+footer {
+  border-top: 1px solid #263448;
+  padding: 25px 5%;
+  color: #72839b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  main {
+    margin-top: 28px;
+  }
+
+  header {
+    padding: 18px 4%;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">DRAVYA LABORATORIES</div>
+  <a href="index.html">← RETURN TO DRAVYA</a>
+</header>
+
+<main>
+
+  <h1>Gesture Lab</h1>
+
+  <p class="subtitle">
+    An experiment in gesture, wave propagation and sound.
+    Introduce disturbances using your fingers.
+    Change the speed of propagation using the distance
+    between your hand and the camera.
+  </p>
+
+  <div class="equation">
+    ∂²ψ / ∂t² = v² ∇²ψ
+  </div>
+
+  <div class="lab">
+    <canvas id="simulation" width="900" height="562"></canvas>
+
+    <div class="overlay" id="fieldLabel">
+      WAVE FIELD — STANDBY
+    </div>
+  </div>
+
+  <div class="statusline">
+    <span id="status">CAMERA NOT ACTIVATED</span>
+    <span id="handCount">HANDS: 0</span>
+    <span id="sourceCount">DISTURBANCES: 0</span>
+  </div>
+
+  <div class="metrics">
+
+    <div class="metric">
+      <div class="metric-label">HAND GESTURE</div>
+      <div class="metric-value" id="gestureValue">NONE</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">PROPAGATION</div>
+      <div class="metric-value" id="speedValue">0.35</div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">SOUND ENGINE</div>
+      <div class="metric-value" id="audioValue">OFF</div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="startButton">
+      ACTIVATE CAMERA + SOUND
+    </button>
+
+    <button id="pauseButton">
+      PAUSE WAVES
+    </button>
+
+    <button id="soundButton">
+      SOUND ON
+    </button>
+
+    <button id="resetButton">
+      RESET FIELD
+    </button>
+  </div>
+
+  <section class="instructions">
+
+    <div>
+      <h3>01 — PINCH</h3>
+      <p>
+        Bring your thumb and index finger together.
+        A disturbance emerges at your fingertip.
+        Release to let the waves propagate freely.
+      </p>
+    </div>
+
+    <div>
+      <h3>02 — PROXIMITY</h3>
+      <p>
+        Bring your palm closer to the camera.
+        Wave propagation slows down.
+        Move your palm away to increase speed.
+      </p>
+    </div>
+
+    <div>
+      <h3>03 — OPEN PALM</h3>
+      <p>
+        Show all five fingers.
+        Listen to an airy musical chord.
+      </p>
+    </div>
+
+    <div>
+      <h3>04 — FIST</h3>
+      <p>
+        Close your hand.
+        A deep bass pulse is generated.
+      </p>
+    </div>
+
+    <div>
+      <h3>05 — TWO FINGERS</h3>
+      <p>
+        Raise your index and middle fingers.
+        Generate a sequence of harmonic tones.
+      </p>
+    </div>
+
+    <div>
+      <h3>06 — INTERFERENCE</h3>
+      <p>
+        Use both hands and pinch at different
+        positions. Observe the overlapping wave fields.
+      </p>
+    </div>
+
+  </section>
+
+  <p class="note">
+    PHYSICAL MODEL — Two-dimensional scalar wave equation
+    solved numerically using a finite-difference method.
+    The hand controls the simulation parameter governing
+    propagation speed. The palm-size estimate is an
+    approximate proximity proxy, not a calibrated distance.
+    The synthesized sound is an artistic mapping of gestures,
+    not a physical recording of the simulated waves.
+  </p>
+
+</main>
+
+<video id="camera" autoplay playsinline></video>
+
+<footer>
+  DRAVYA LABORATORIES · OBSERVE · DISTURB · CREATE
+</footer>
+
+<script>
+
+// ============================================
+// 01 — ELEMENTS
+// ============================================
+
+const canvas = document.getElementById("simulation");
+const ctx = canvas.getContext("2d");
+
+const video = document.getElementById("camera");
+
+const statusText = document.getElementById("status");
+const handText = document.getElementById("handCount");
+const sourceText = document.getElementById("sourceCount");
+
+const gestureValue = document.getElementById("gestureValue");
+const speedValue = document.getElementById("speedValue");
+const audioValue = document.getElementById("audioValue");
+const fieldLabel = document.getElementById("fieldLabel");
+
+const startButton = document.getElementById("startButton");
+const pauseButton = document.getElementById("pauseButton");
+const soundButton = document.getElementById("soundButton");
+const resetButton = document.getElementById("resetButton");
+
+// ============================================
+// 02 — WAVE FIELD
+// ============================================
+
+const W = 180;
+const H = 112;
+const N = W * H;
+
+let current = new Float32Array(N);
+let previous = new Float32Array(N);
+let next = new Float32Array(N);
+
+const damping = 0.997;
+
+// r must remain below 1/sqrt(2) for stability
+// in this two-dimensional explicit scheme.
+
+let waveR = 0.35;
+let targetWaveR = 0.35;
+let r2 = waveR * waveR;
+
+let running = true;
+let waveTime = 0;
+
+let detectedHands = [];
+let activeSources = [];
+
+let disturbanceCount = 0;
+
+function index(x, y) {
+  return y * W + x;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+// ============================================
+// 03 — PROXIMITY CONTROL
+// ============================================
+
+function updateProximity(palmSpan) {
+
+  // Apparent palm width increases as the hand
+  // approaches the camera.
+
+  const proximity = clamp(
+    (palmSpan - 0.075) / (0.23 - 0.075),
+    0,
+    1
+  );
+
+  // Far = faster
+  // Close = slower
+
+  targetWaveR = 0.48 - proximity * 0.27;
+
+  speedValue.textContent = targetWaveR.toFixed(3);
+}
+
+// ============================================
+// 04 — WAVE DISTURBANCE
+// ============================================
+
+function addSource(x, y, strength = 1) {
+
+  const radius = 4;
+
+  for (let dy = -radius; dy <= radius; dy++) {
+
+    for (let dx = -radius; dx <= radius; dx++) {
+
+      const px = x + dx;
+      const py = y + dy;
+
+      if (
+        px < 1 ||
+        px >= W - 1 ||
+        py < 1 ||
+        py >= H - 1
+      ) continue;
+
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      const weight = Math.exp(
+        -(distance * distance) / 4
+      );
+
+      // An instantaneous displacement produces
+      // a propagating wave packet.
+
+      current[index(px, py)] += strength * weight;
+    }
+  }
+
+  disturbanceCount++;
+}
+
+// ============================================
+// 05 — WAVE EQUATION SOLVER
+// ============================================
+
+function updateWave() {
+
+  // Smoothly interpolate propagation speed.
+
+  waveR += (targetWaveR - waveR) * 0.045;
+
+  r2 = waveR * waveR;
+
+  // Two-dimensional finite-difference solver.
+
+  for (let y = 1; y < H - 1; y++) {
+
+    for (let x = 1; x < W - 1; x++) {
+
+      const i = index(x, y);
+
+      const laplacian =
+        current[i - 1] +
+        current[i + 1] +
+        current[i - W] +
+        current[i + W] -
+        4 * current[i];
+
+      next[i] = damping * (
+        2 * current[i] -
+        previous[i] +
+        r2 * laplacian
+      );
+    }
+  }
+
+  // Fixed boundary conditions.
+
+  for (let x = 0; x < W; x++) {
+    next[index(x, 0)] = 0;
+    next[index(x, H - 1)] = 0;
+  }
+
+  for (let y = 0; y < H; y++) {
+    next[index(0, y)] = 0;
+    next[index(W - 1, y)] = 0;
+  }
+
+  previous.set(current);
+
+  const oldCurrent = current;
+
+  current = next;
+  next = oldCurrent;
+
+  waveTime++;
+}
+
+// ============================================
+// 06 — RENDERING
+// ============================================
+
+const image = ctx.createImageData(W, H);
+const pixels = image.data;
+
+const buffer = document.createElement("canvas");
+buffer.width = W;
+buffer.height = H;
+
+const bufferCtx = buffer.getContext("2d", {
+  alpha: false
+});
+
+function render() {
+
+  for (let y = 0; y < H; y++) {
+
+    for (let x = 0; x < W; x++) {
+
+      const i = index(x, y);
+      const p = i * 4;
+
+      const value = clamp(current[i], -1, 1);
+
+      if (value >= 0) {
+
+        const intensity = value * 230;
+
+        pixels[p] = 10 + intensity * 0.42;
+        pixels[p + 1] = 35 + intensity * 0.58;
+        pixels[p + 2] = 75 + intensity;
+
+      } else {
+
+        const intensity = -value * 230;
+
+        pixels[p] = 35 + intensity;
+        pixels[p + 1] = 18 + intensity * 0.45;
+        pixels[p + 2] = 12 + intensity * 0.12;
+
+      }
+
+      pixels[p + 3] = 255;
+    }
+  }
+
+  bufferCtx.putImageData(image, 0, 0);
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.drawImage(
+    buffer,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  // Draw hand positions.
+
+  for (const hand of detectedHands) {
+
+    const px = hand.x / W * canvas.width;
+    const py = hand.y / H * canvas.height;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      px,
+      py,
+      hand.pinching ? 13 : 7,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.strokeStyle = hand.pinching
+      ? "#ff9b35"
+      : "#d4e6ff";
+
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    if (hand.pinching) {
+
+      ctx.beginPath();
+      ctx.arc(px, py, 20, 0, Math.PI * 2);
+
+      ctx.strokeStyle = "rgba(242,140,40,0.35)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+}
+
+// ============================================
+// 07 — AUDIO ENGINE
+// ============================================
+
+let audioContext = null;
+let masterGain = null;
+
+let soundEnabled = true;
+
+function initializeAudio() {
+
+  if (!audioContext) {
+
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    masterGain = audioContext.createGain();
+
+    masterGain.gain.value = 0.22;
+
+    masterGain.connect(audioContext.destination);
+  }
+
+  audioContext.resume();
+
+  audioValue.textContent = soundEnabled ? "ON" : "OFF";
+}
+
+function playTone(
+  frequency,
+  duration,
+  type = "sine",
+  volume = 0.2
+) {
+
+  if (
+    !soundEnabled ||
+    !audioContext ||
+    audioContext.state !== "running"
+  ) return;
+
+  const now = audioContext.currentTime;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = type;
+
+  oscillator.frequency.setValueAtTime(
+    frequency,
+    now
+  );
+
+  gain.gain.setValueAtTime(0.001, now);
+
+  gain.gain.exponentialRampToValueAtTime(
+    volume,
+    now + 0.025
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    now + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(masterGain);
+
+  oscillator.start(now);
+  oscillator.stop(now + duration + 0.05);
+}
+
+function playGestureSound(gesture) {
+
+  if (!soundEnabled) return;
+
+  switch (gesture) {
+
+    case "PINCH":
+
+      playTone(110, 0.7, "triangle", 0.42);
+      playTone(220, 0.45, "sine", 0.15);
+
+      break;
+
+    case "OPEN PALM":
+
+      playTone(261.63, 1.2, "sine", 0.14);
+      playTone(329.63, 1.2, "sine", 0.12);
+      playTone(392.00, 1.2, "sine", 0.12);
+
+      break;
+
+    case "FIST":
+
+      playTone(65.41, 0.8, "triangle", 0.35);
+
+      break;
+
+    case "HARMONICS":
+
+      playTone(523.25, 0.35, "sine", 0.18);
+
+      setTimeout(() => {
+        playTone(659.25, 0.35, "sine", 0.16);
+      }, 120);
+
+      setTimeout(() => {
+        playTone(783.99, 0.5, "sine", 0.14);
+      }, 240);
+
+      break;
+  }
+}
+
+// ============================================
+// 08 — GESTURE CLASSIFICATION
+// ============================================
+
+function isExtended(hand, tip, pip) {
+
+  return hand[tip].y < hand[pip].y - 0.015;
+}
+
+function classifyGesture(hand, previousPinching) {
+
+  const thumb = hand[4];
+  const indexTip = hand[8];
+
+  const pinchDistance = Math.hypot(
+    thumb.x - indexTip.x,
+    thumb.y - indexTip.y
+  );
+
+  // Hysteresis prevents flickering at the pinch boundary.
+
+  const pinching = previousPinching
+    ? pinchDistance < 0.075
+    : pinchDistance < 0.055;
+
+  if (pinching) {
+
+    return {
+      gesture: "PINCH",
+      pinching: true
+    };
+  }
+
+  const index = isExtended(hand, 8, 6);
+  const middle = isExtended(hand, 12, 10);
+  const ring = isExtended(hand, 16, 14);
+  const pinky = isExtended(hand, 20, 18);
+
+  if (index && middle && ring && pinky) {
+
+    return {
+      gesture: "OPEN PALM",
+      pinching: false
+    };
+  }
+
+  if (index && middle && !ring && !pinky) {
+
+    return {
+      gesture: "HARMONICS",
+      pinching: false
+    };
+  }
+
+  if (!index && !middle && !ring && !pinky) {
+
+    return {
+      gesture: "FIST",
+      pinching: false
+    };
+  }
+
+  return {
+    gesture: "NONE",
+    pinching: false
+  };
+}
+
+// ============================================
+// 09 — HAND TRACKING
+// ============================================
+
+let previousGestures = [];
+let previousPinches = [];
+
+function processHands(results) {
+
+  const landmarks = results.multiHandLandmarks || [];
+
+  detectedHands = [];
+  activeSources = [];
+
+  const palmSpans = [];
+
+  let displayedGesture = "NONE";
+
+  for (let h = 0; h < landmarks.length; h++) {
+
+    const hand = landmarks[h];
+
+    const previousPinching = previousPinches[h] || false;
+
+    const result = classifyGesture(
+      hand,
+      previousPinching
+    );
+
+    const gesture = result.gesture;
+    const pinching = result.pinching;
+
+    const palmSpan = Math.hypot(
+      hand[5].x - hand[17].x,
+      hand[5].y - hand[17].y
+    );
+
+    palmSpans.push(palmSpan);
+
+    // Pinch creates one disturbance when it begins.
+    // Holding the pinch does not continuously inject force.
+
+    if (pinching && !previousPinching) {
+
+      const x = Math.round(
+        (1 - hand[8].x) * (W - 1)
+      );
+
+      const y = Math.round(
+        hand[8].y * (H - 1)
+      );
+
+      addSource(x, y, 0.9);
+
+    }
+
+    // Sound is triggered only on gesture transitions.
+
+    if (gesture !== previousGestures[h]) {
+
+      if (gesture !== "NONE") {
+        playGestureSound(gesture);
+      }
+    }
+
+    previousGestures[h] = gesture;
+    previousPinches[h] = pinching;
+
+    const x = Math.round(
+      (1 - hand[8].x) * (W - 1)
+    );
+
+    const y = Math.round(
+      hand[8].y * (H - 1)
+    );
+
+    detectedHands.push({
+      x,
+      y,
+      pinching,
+      gesture,
+      palmSpan
+    });
+
+    if (pinching) {
+      activeSources.push({ x, y });
+    }
+
+    if (h === 0) {
+      displayedGesture = gesture;
+    }
+  }
+
+  // Average both palms if two hands are visible.
+
+  if (palmSpans.length > 0) {
+
+    const averageSpan =
+      palmSpans.reduce((a, b) => a + b, 0) /
+      palmSpans.length;
+
+    updateProximity(averageSpan);
+
+  }
+
+  handText.textContent =
+    "HANDS: " + landmarks.length;
+
+  sourceText.textContent =
+    "DISTURBANCES: " + disturbanceCount;
+
+  gestureValue.textContent = displayedGesture;
+
+  if (landmarks.length > 0) {
+
+    statusText.textContent =
+      displayedGesture === "NONE"
+        ? "HAND DETECTED"
+        : "GESTURE: " + displayedGesture;
+
+    fieldLabel.textContent =
+      "WAVE FIELD — INTERACTIVE";
+
+  } else {
+
+    statusText.textContent = "SEARCHING FOR HANDS";
+
+    gestureValue.textContent = "NONE";
+
+    previousGestures = [];
+    previousPinches = [];
+
+    fieldLabel.textContent = "WAVE FIELD — WAITING FOR HAND";
+  }
+}
+
+// ============================================
+// 10 — CAMERA ACTIVATION
+// ============================================
+
+let cameraStarted = false;
+let handsModel = null;
+let cameraInstance = null;
+
+async function activateCamera() {
+
+  if (cameraStarted) return;
+
+  startButton.disabled = true;
+
+  statusText.textContent = "INITIALIZING CAMERA...";
+
+  try {
+
+    initializeAudio();
+
+    handsModel = new Hands({
+
+      locateFile: (file) => {
+        return "https://cdn.jsdelivr.net/npm/@mediapipe/hands/" + file;
+      }
+
+    });
+
+    handsModel.setOptions({
+
+      maxNumHands: 2,
+      modelComplexity: 1,
+      minDetectionConfidence: 0.7,
+      minTrackingConfidence: 0.65
+
+    });
+
+    handsModel.onResults(processHands);
+
+    cameraInstance = new Camera(video, {
+
+      onFrame: async () => {
+
+        if (
+          handsModel &&
+          video.readyState >= 2
+        ) {
+
+          await handsModel.send({
+            image: video
+          });
+
+        }
+
+      },
+
+      width: 640,
+      height: 480
+
+    });
+
+    await cameraInstance.start();
+
+    cameraStarted = true;
+
+    startButton.textContent = "CAMERA ACTIVE";
+
+    statusText.textContent = "SEARCHING FOR HANDS";
+
+  } catch (error) {
+
+    console.error(error);
+
+    statusText.textContent =
+      "CAMERA ERROR — CHECK PERMISSIONS";
+
+    startButton.disabled = false;
+  }
+}
+
+// ============================================
+// 11 — CONTROLS
+// ============================================
+
+startButton.addEventListener(
+  "click",
+  activateCamera
+);
+
+pauseButton.addEventListener("click", () => {
+
+  running = !running;
+
+  pauseButton.textContent = running
+    ? "PAUSE WAVES"
+    : "RESUME WAVES";
+
+});
+
+soundButton.addEventListener("click", () => {
+
+  soundEnabled = !soundEnabled;
+
+  if (soundEnabled) {
+    initializeAudio();
+  }
+
+  soundButton.textContent = soundEnabled
+    ? "SOUND OFF"
+    : "SOUND ON";
+
+  audioValue.textContent = soundEnabled
+    ? "ON"
+    : "OFF";
+
+});
+
+function resetField() {
+
+  current.fill(0);
+  previous.fill(0);
+  next.fill(0);
+
+  waveTime = 0;
+  disturbanceCount = 0;
+
+  sourceText.textContent = "DISTURBANCES: 0";
+
+  render();
+}
+
+resetButton.addEventListener(
+  "click",
+  resetField
+);
+
+// ============================================
+// 12 — ANIMATION LOOP
+// ============================================
+
+function animationLoop() {
+
+  if (running) {
+
+    // Two simulation steps per rendered frame.
+
+    updateWave();
+    updateWave();
+
+  }
+
+  render();
+
+  requestAnimationFrame(animationLoop);
+}
+
+animationLoop();
+
+</script>
+
+</body>
+</html>
