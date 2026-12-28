@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVYA — Spacetime Curvature Laboratory</title>
+
+<script type="module">
+import {
+  FilesetResolver,
+  HandLandmarker
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+
+window.MP = {FilesetResolver,HandLandmarker};
+window.dispatchEvent(new Event("mp-ready"));
+</script>
+
+<style>
+:root {
+  --bg:#070c12;
+  --panel:#101923;
+  --line:#293a48;
+  --text:#e9f0f5;
+  --muted:#91a1ad;
+  --cyan:#56d9f5;
+  --orange:#ffad68;
+  --green:#a3f5b9;
+  --red:#ff667d;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,"Segoe UI",sans-serif;
+}
+
+header {
+  padding:22px 28px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+
+h1 {
+  font-size:21px;
+  letter-spacing:2px;
+  margin:8px 0 0;
+}
+
+.status {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+main {
+  max-width:1500px;
+  padding:22px;
+  margin:auto;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  gap:17px;
+}
+
+.stage {
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  min-height:400px;
+  background:#05090e;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+
+#scene {
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.camera-label {
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:#07121be0;
+  border:1px solid #34505d;
+  padding:8px 11px;
+  font-size:10px;
+  color:var(--green);
+  letter-spacing:1px;
+  border-radius:4px;
+}
+
+.scene-label {
+  position:absolute;
+  bottom:14px;
+  left:15px;
+  right:15px;
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#a7bbc6;
+  pointer-events:none;
+}
+
+.side {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:16px;
+}
+
+.panel-title {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:16px;
+}
+
+.metric {
+  margin-bottom:15px;
+}
+
+.metric:last-child {margin-bottom:0}
+
+.metric-label {
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:5px;
+}
+
+.value {
+  font-size:24px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+
+.value small {
+  font-size:11px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.orange {color:var(--orange)}
+.cyan {color:var(--cyan)}
+.green {color:var(--green)}
+
+.control {
+  margin:15px 0;
+}
+
+.control label {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:#c5d2da;
+  margin-bottom:9px;
+}
+
+input[type=range] {
+  width:100%;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+button {
+  background:#172733;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:11px 13px;
+  font-size:10px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+
+button:hover {
+  border-color:var(--green);
+}
+
+button.primary {
+  background:#193c32;
+  border-color:#46785e;
+}
+
+.equation {
+  font-family:Georgia,serif;
+  color:var(--green);
+  font-size:19px;
+  text-align:center;
+  padding:10px 0;
+  overflow-wrap:anywhere;
+}
+
+.explain {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.85;
+}
+
+.divider {
+  height:1px;
+  background:var(--line);
+  margin:13px 0;
+}
+
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.dot {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:5px;
+}
+
+footer {
+  padding:20px 0;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  line-height:2;
+}
+
+@media(max-width:900px) {
+  .layout {grid-template-columns:1fr}
+  .stage {min-height:300px}
+  main {padding:12px}
+  header {padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="brand">DRAVYA LABORATORIES</div>
+    <h1>SPACETIME CURVATURE</h1>
+  </div>
+  <div class="status" id="systemStatus">SYSTEM STANDBY</div>
+</header>
+
+<main>
+
+<div class="layout">
+
+<section>
+
+  <div class="stage">
+    <canvas id="scene"></canvas>
+
+    <div class="camera-label" id="cameraStatus">
+      CAMERA OFFLINE
+    </div>
+
+    <div class="scene-label">
+      <span>MASS / RIGHT HAND</span>
+      <span>SPATIAL GEOMETRY / SCHWARZSCHILD</span>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:12px">
+    <div class="panel-title">EXPERIMENT CONTROLS</div>
+
+    <div class="buttons">
+      <button class="primary" id="start">START CAMERA</button>
+      <button id="pause">PAUSE</button>
+      <button id="reset">RESET POSITION</button>
+      <button id="center">CENTER MASS</button>
+    </div>
+
+    <div class="control">
+      <label>
+        <span>BLACK HOLE / CENTRAL MASS</span>
+        <span id="massLabel">10 M☉</span>
+      </label>
+      <input id="mass" type="range"
+        min="1" max="100" step="1" value="10">
+    </div>
+
+    <div class="control">
+      <label>
+        <span>GEOMETRY SCALE</span>
+        <span id="scaleLabel">1.0×</span>
+      </label>
+      <input id="scale" type="range"
+        min="0.6" max="1.6" step="0.05" value="1">
+    </div>
+
+    <div class="control">
+      <label>
+        <span>PROBE DISTANCE</span>
+        <span id="probeLabel">3.0 rs</span>
+      </label>
+      <input id="probe" type="range"
+        min="1.1" max="10" step="0.1" value="3">
+    </div>
+
+    <div class="explain">
+      The probe distance is measured from the centre of the mass
+      in Schwarzschild radial coordinates.
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:12px">
+    <div class="panel-title">HAND TRACKING INSTRUCTIONS</div>
+
+    <div class="explain">
+      <span class="orange">RIGHT HAND — MASS POSITION</span><br>
+      Move your right index fingertip around the camera view.
+      The central mass follows it.
+      <br><br>
+
+      <span class="cyan">LEFT HAND — MASS CONTROL</span><br>
+      Move your left index finger vertically.
+      Moving upwards increases the mass; moving downwards decreases it.
+      <br><br>
+
+      PINCH WITH LEFT HAND — Lock/unlock the mass value.<br>
+      PINCH WITH RIGHT HAND — Freeze/unfreeze the simulation.
+    </div>
+
+    <div class="legend" style="margin-top:13px">
+      <span><i class="dot" style="background:var(--orange)"></i>Mass</span>
+      <span><i class="dot" style="background:var(--cyan)"></i>Hand position</span>
+      <span><i class="dot" style="background:var(--green)"></i>Geometry</span>
+    </div>
+  </div>
+
+</section>
+
+<aside class="side">
+
+  <div class="panel">
+    <div class="panel-title">SCHWARZSCHILD PARAMETERS</div>
+
+    <div class="metric">
+      <div class="metric-label">CENTRAL MASS</div>
+      <div class="value orange">
+        <span id="massValue">10</span>
+        <small>M☉</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">SCHWARZSCHILD RADIUS</div>
+      <div class="value green">
+        <span id="rs">29.53</span>
+        <small>km</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">PHOTON SPHERE</div>
+      <div class="value">
+        <span id="photon">44.30</span>
+        <small>km</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">ISCO RADIUS</div>
+      <div class="value">
+        <span id="isco">88.59</span>
+        <small>km</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">SPATIAL GEOMETRY AT PROBE</div>
+
+    <div class="metric">
+      <div class="metric-label">RADIAL COORDINATE r</div>
+      <div class="value cyan">
+        <span id="rvalue">3.00</span>
+        <small>rs</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">RADIAL METRIC COEFFICIENT</div>
+      <div class="value green">
+        <span id="metricValue">1.225</span>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">PROPER RADIAL DISTANCE</div>
+      <div class="value">
+        <span id="proper">—</span>
+        <small>km from horizon</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">COORDINATE RADIAL DISTANCE</div>
+      <div class="value">
+        <span id="coordinate">—</span>
+        <small>km from horizon</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">GRAVITATIONAL FIELD</div>
+
+    <div class="metric">
+      <div class="metric-label">NEWTONIAN ACCELERATION</div>
+      <div class="value orange">
+        <span id="newton">—</span>
+        <small>m/s²</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">STATIC OBSERVER PROPER ACCELERATION</div>
+      <div class="value green">
+        <span id="properAccel">—</span>
+        <small>m/s²</small>
+      </div>
+    </div>
+
+    <div class="metric">
+      <div class="metric-label">GRAVITATIONAL REDSHIFT FACTOR</div>
+      <div class="value cyan">
+        <span id="redshift">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">THE EQUATIONS</div>
+
+    <div class="equation">
+      r<sub>s</sub> = 2GM/c²
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="equation">
+      dl² = dr²/(1 − r<sub>s</sub>/r) + r²dφ²
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="equation">
+      g<sub>rr</sub> = 1/(1 − r<sub>s</sub>/r)
+    </div>
+
+    <div class="explain">
+      The radial metric coefficient tells us how coordinate
+      radial intervals relate to proper radial distances on
+      this spatial slice.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">PHYSICS DISCOVERY</div>
+    <div class="value green" style="font-size:15px"
+      id="discoveryTitle">Geometry initialized</div>
+    <div class="explain" id="discovery">
+      Change the mass and investigate how the physical
+      Schwarzschild radius changes.
+    </div>
+  </div>
+
+</aside>
+</div>
+
+<footer>
+  DRAVYA LABORATORIES / GENERAL RELATIVITY SERIES<br>
+  SCHWARZSCHILD SPACETIME / EQUATORIAL CONSTANT-TIME SLICE<br>
+  OBSERVE · DISTURB · CREATE
+</footer>
+
+</main>
+
+<video id="video" autoplay muted playsinline
+  style="display:none"></video>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const canvas = $("scene");
+const ctx = canvas.getContext("2d");
+const video = $("video");
+
+const G = 6.67430e-11;
+const C = 299792458;
+const SOLAR_MASS = 1.98847e30;
+
+let W=0,H=0;
+let dpr=1;
+
+let mass = 10;
+let probe = 3;
+let scale = 1;
+
+let center = {x:0.5,y:0.52};
+
+let handMassLocked = false;
+let frozen = false;
+let running = false;
+
+let landmarker = null;
+let stream = null;
+
+let lastDetection = -1;
+let massPinching = false;
+let freezePinching = false;
+
+let RSM = 0;
+let lastMassHand = null;
+let lastProbeHand = null;
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  W=rect.width;
+  H=rect.height;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+
+  canvas.width=W*dpr;
+  canvas.height=H*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+window.addEventListener("resize",resize);
+resize();
+
+function updateMass() {
+  mass = Math.max(1,Math.min(100,mass));
+
+  const M=mass*SOLAR_MASS;
+  RSM=2*G*M/(C*C);
+
+  $("mass").value=mass;
+  $("massLabel").textContent=mass+" M☉";
+  $("massValue").textContent=mass;
+
+  $("rs").textContent=(RSM/1000).toFixed(2);
+  $("photon").textContent=(1.5*RSM/1000).toFixed(2);
+  $("isco").textContent=(3*RSM/1000).toFixed(2);
+
+  updatePhysics();
+}
+
+function updatePhysics() {
+  const R=probe;
+
+  const grr=1/(1-1/R);
+  const radialFactor=Math.sqrt(grr);
+
+  // Proper radial distance from the horizon to R,
+  // on the Schwarzschild constant-time spatial slice.
+  const properOverRs =
+    Math.sqrt(R*(R-1))+
+    Math.acosh(Math.sqrt(R));
+
+  const properKm=properOverRs*RSM/1000;
+  const coordinateKm=(R-1)*RSM/1000;
+
+  const r=R*RSM;
+
+  // Newtonian gravitational acceleration.
+  const newton=G*mass*SOLAR_MASS/(r*r);
+
+  // Proper acceleration needed to remain stationary
+  // at radius r in Schwarzschild spacetime.
+  const properAcceleration =
+    newton/Math.sqrt(1-1/R);
+
+  // Gravitational redshift: frequency at infinity /
+  // locally measured emitted frequency.
+  const redshift=Math.sqrt(1-1/R);
+
+  $("rvalue").textContent=R.toFixed(2);
+  $("metricValue").textContent=radialFactor.toFixed(4);
+  $("proper").textContent=properKm.toFixed(2);
+  $("coordinate").textContent=coordinateKm.toFixed(2);
+
+  $("newton").textContent=newton.toExponential(3);
+  $("properAccel").textContent=
+    properAcceleration.toExponential(3);
+
+  $("redshift").textContent=redshift.toFixed(4);
+
+  if(R<1.5) {
+    $("discoveryTitle").textContent="Inside photon sphere";
+    $("discovery").textContent=
+      "This is inside the circular photon orbit radius. " +
+      "The photon sphere is at 1.5 rs for a Schwarzschild black hole.";
+  } else if(R<3) {
+    $("discoveryTitle").textContent="Unstable photon region";
+    $("discovery").textContent=
+      "The photon sphere is at 1.5 rs. " +
+      "The innermost stable circular timelike orbit is at 3 rs.";
+  } else {
+    $("discoveryTitle").textContent="Outside ISCO";
+    $("discovery").textContent=
+      "The probe is outside the innermost stable circular orbit. " +
+      "The spatial radial metric coefficient is still greater than one.";
+  }
+}
+
+function setProbe(v) {
+  probe=Math.max(1.1,Math.min(10,v));
+  $("probe").value=probe;
+  $("probeLabel").textContent=probe.toFixed(1)+" rs";
+  updatePhysics();
+}
+
+function screenPoint(p) {
+  return {
+    x:p.x*W,
+    y:p.y*H
+  };
+}
+
+// Schwarzschild equatorial spatial embedding:
+//
+// z/rs = 2 sqrt(R(R-1))
+// where R = r/rs.
+//
+// The surface is a Flamm paraboloid.
+// This is an embedding visualization of spatial geometry,
+// not a literal picture of four-dimensional spacetime.
+
+function surfaceZ(R) {
+  return 2*Math.sqrt(Math.max(0,R*(R-1)));
+}
+
+function drawScene() {
+  ctx.clearRect(0,0,W,H);
+
+  ctx.fillStyle="#050a10";
+  ctx.fillRect(0,0,W,H);
+
+  drawBackground();
+  drawGeometry();
+  drawBlackHole();
+  drawMarkers();
+  drawHUD();
+}
+
+function drawBackground() {
+  ctx.strokeStyle="rgba(90,135,160,0.09)";
+  ctx.lineWidth=1;
+
+  for(let x=0;x<W;x+=42) {
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,H);
+    ctx.stroke();
+  }
+
+  for(let y=0;y<H;y+=42) {
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(W,y);
+    ctx.stroke();
+  }
+}
+
+function projection(R,theta) {
+  const centerPx=screenPoint(center);
+
+  const unit=Math.min(W,H)*0.037*scale;
+  const z=surfaceZ(R);
+
+  return {
+    x:centerPx.x+unit*R*Math.cos(theta),
+    y:centerPx.y+unit*R*Math.sin(theta)-unit*0.34*z
+  };
+}
+
+function drawGeometry() {
+  const maxR=8.5;
+
+  // Concentric circles at constant Schwarzschild r.
+  for(let R=1.08;R<=maxR;R+=0.38) {
+    ctx.beginPath();
+
+    for(let i=0;i<=180;i++) {
+      const p=projection(R,i/180*Math.PI*2);
+
+      if(i===0) ctx.moveTo(p.x,p.y);
+      else ctx.lineTo(p.x,p.y);
+    }
+
+    ctx.closePath();
+
+    ctx.strokeStyle=R<1.6
+      ?"rgba(255,173,104,0.45)"
+      :"rgba(99,222,182,0.30)";
+
+    ctx.lineWidth=R<1.6?1.5:1;
+    ctx.stroke();
+  }
+
+  // Radial coordinate lines.
+  for(let a=0;a<24;a++) {
+    const theta=a/24*Math.PI*2;
+
+    ctx.beginPath();
+
+    for(let R=1.05;R<=maxR;R+=0.045) {
+      const p=projection(R,theta);
+
+      if(R===1.05) ctx.moveTo(p.x,p.y);
+      else ctx.lineTo(p.x,p.y);
+    }
+
+    ctx.strokeStyle="rgba(91,211,183,0.27)";
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  // Probe ring.
+  ctx.beginPath();
+
+  for(let i=0;i<=180;i++) {
+    const p=projection(probe,i/180*Math.PI*2);
+
+    if(i===0) ctx.moveTo(p.x,p.y);
+    else ctx.lineTo(p.x,p.y);
+  }
+
+  ctx.closePath();
+  ctx.strokeStyle="#56d9f5";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  // Photon sphere.
+  ctx.beginPath();
+
+  for(let i=0;i<=180;i++) {
+    const p=projection(1.5,i/180*Math.PI*2);
+
+    if(i===0) ctx.moveTo(p.x,p.y);
+    else ctx.lineTo(p.x,p.y);
+  }
+
+  ctx.closePath();
+  ctx.strokeStyle="rgba(255,173,104,0.85)";
+  ctx.setLineDash([4,5]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // ISCO.
+  ctx.beginPath();
+
+  for(let i=0;i<=180;i++) {
+    const p=projection(3,i/180*Math.PI*2);
+
+    if(i===0) ctx.moveTo(p.x,p.y);
+    else ctx.lineTo(p.x,p.y);
+  }
+
+  ctx.closePath();
+  ctx.strokeStyle="rgba(255,255,255,0.55)";
+  ctx.setLineDash([2,5]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawBlackHole() {
+  const p=projection(1.02,0);
+  const c=screenPoint(center);
+  const radius=Math.min(W,H)*0.037*scale;
+
+  ctx.beginPath();
+  ctx.arc(c.x,c.y,Math.max(8,radius*0.36),0,Math.PI*2);
+  ctx.fillStyle="#000";
+  ctx.fill();
+
+  ctx.strokeStyle="#ffad68";
+  ctx.lineWidth=2;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(c.x,c.y,radius*0.46,0,Math.PI*2);
+  ctx.strokeStyle="rgba(255,173,104,0.4)";
+  ctx.lineWidth=1;
+  ctx.stroke();
+
+  ctx.font="10px Segoe UI";
+  ctx.fillStyle="#ffad68";
+  ctx.fillText("CENTRAL MASS",c.x+14,c.y+25);
+}
+
+function drawMarkers() {
+  const photon=projection(1.5,0);
+  const isco=projection(3,0);
+  const pr=projection(probe,0);
+
+  ctx.font="10px Segoe UI";
+
+  ctx.fillStyle="#ffad68";
+  ctx.fillText("PHOTON SPHERE",photon.x+7,photon.y-10);
+
+  ctx.fillStyle="#dce8ed";
+  ctx.fillText("ISCO",isco.x+7,isco.y-10);
+
+  ctx.fillStyle="#56d9f5";
+  ctx.fillText("PROBE",pr.x+7,pr.y-10);
+}
+
+function drawHUD() {
+  ctx.fillStyle="rgba(200,225,235,0.7)";
+  ctx.font="11px Segoe UI";
+
+  ctx.fillText(
+    "SCHWARZSCHILD EQUATORIAL SPATIAL SLICE",
+    16,H-48
+  );
+
+  ctx.fillStyle="#91a1ad";
+  ctx.font="10px Segoe UI";
+
+  ctx.fillText(
+    "EMBEDDING COORDINATES / NORMALIZED BY rs",
+    16,H-31
+  );
+
+  if(frozen) {
+    ctx.fillStyle="rgba(0,0,0,0.55)";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle="#fff";
+    ctx.font="17px Segoe UI";
+    ctx.textAlign="center";
+    ctx.fillText("SIMULATION FROZEN",W/2,H/2);
+    ctx.textAlign="left";
+  }
+}
+
+function animate() {
+  drawScene();
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+
+// Hand tracking.
+
+function mapHandPoint(lm) {
+  return {
+    x:1-lm[8].x,
+    y:lm[8].y
+  };
+}
+
+function isPinching(lm) {
+  const dx=lm[4].x-lm[8].x;
+  const dy=lm[4].y-lm[8].y;
+  return Math.hypot(dx,dy)<0.055;
+}
+
+function processHands(result) {
+  let right=null;
+  let left=null;
+
+  for(let i=0;i<result.landmarks.length;i++) {
+    const lm=result.landmarks[i];
+    const category=result.handednesses[i]?.[0]?.categoryName;
+
+    // MediaPipe handedness assumes mirrored input.
+    // Swap labels because our camera feed is unmirrored.
+    const actual=category==="Left"?"Right":"Left";
+
+    if(actual==="Right") right=lm;
+    if(actual==="Left") left=lm;
+  }
+
+  // Right hand moves the central mass.
+  if(right) {
+    const p=mapHandPoint(right);
+
+    if(!frozen) {
+      center.x += (p.x-center.x)*0.22;
+      center.y += (p.y-center.y)*0.22;
+    }
+
+    freezePinching=isPinching(right);
+  } else {
+    freezePinching=false;
+  }
+
+  // Left hand controls mass using vertical position.
+  if(left) {
+    const p=mapHandPoint(left);
+    const pinch=isPinching(left);
+
+    if(pinch && !massPinching) {
+      handMassLocked=!handMassLocked;
+    }
+
+    massPinching=pinch;
+
+    if(!handMassLocked) {
+      const normalized=Math.max(0,Math.min(1,1-p.y));
+      mass=1+normalized*99;
+      mass=Math.round(mass);
+      updateMass();
+    }
+  } else {
+    massPinching=false;
+  }
+
+  if(freezePinching && !wasFreezePinching) {
+    frozen=!frozen;
+  }
+
+  wasFreezePinching=freezePinching;
+
+  $("cameraStatus").textContent=
+    (right?"RIGHT HAND ACTIVE":"RIGHT HAND NOT FOUND")+
+    " / "+
+    (left?"LEFT HAND ACTIVE":"LEFT HAND NOT FOUND");
+}
+
+let wasFreezePinching=false;
+
+async function detectLoop() {
+  if(!running || !landmarker) return;
+
+  if(video.readyState>=2 &&
+     video.currentTime!==lastDetection) {
+
+    lastDetection=video.currentTime;
+
+    const result=landmarker.detectForVideo(
+      video,performance.now()
+    );
+
+    processHands(result);
+  }
+
+  requestAnimationFrame(detectLoop);
+}
+
+async function startCamera() {
+  try {
+    $("systemStatus").textContent="INITIALIZING";
+    $("cameraStatus").textContent="REQUESTING CAMERA";
+
+    if(!window.MP) {
+      await new Promise(resolve=>
+        window.addEventListener("mp-ready",resolve,{once:true})
+      );
+    }
+
+    const {FilesetResolver,HandLandmarker}=window.MP;
+
+    stream=await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:"user",
+        width:{ideal:1280},
+        height:{ideal:720}
+      },
+      audio:false
+    });
+
+    video.srcObject=stream;
+    await video.play();
+
+    const vision=await FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+
+    landmarker=await HandLandmarker.createFromOptions(
+      vision,
+      {
+        baseOptions:{
+          modelAssetPath:
+          "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+          delegate:"GPU"
+        },
+        runningMode:"VIDEO",
+        numHands:2,
+        minHandDetectionConfidence:0.55,
+        minHandPresenceConfidence:0.55,
+        minTrackingConfidence:0.55
+      }
+    );
+
+    running=true;
+    lastDetection=-1;
+
+    $("systemStatus").textContent="SYSTEM ONLINE";
+    $("cameraStatus").textContent="TRACKING ACTIVE";
+    $("start").textContent="CAMERA ACTIVE";
+
+    detectLoop();
+
+  } catch(error) {
+    console.error(error);
+    $("systemStatus").textContent="CAMERA ERROR";
+    $("cameraStatus").textContent=error.message;
+
+    alert("Camera initialization failed:\n"+error.message+
+      "\n\nAllow camera access and try Chrome or Edge.");
+  }
+}
+
+// UI controls.
+
+$("start").addEventListener("click",startCamera);
+
+$("pause").addEventListener("click",()=>{
+  frozen=!frozen;
+  $("pause").textContent=frozen?"RESUME":"PAUSE";
+});
+
+$("reset").addEventListener("click",()=>{
+  center={x:0.5,y:0.52};
+  frozen=false;
+  handMassLocked=false;
+  mass=10;
+  probe=3;
+  updateMass();
+  setProbe(3);
+  $("mass").value=10;
+  $("scale").value=1;
+  scale=1;
+  $("scaleLabel").textContent="1.0×";
+});
+
+$("center").addEventListener("click",()=>{
+  center={x:0.5,y:0.52};
+});
+
+$("mass").addEventListener("input",e=>{
+  mass=Number(e.target.value);
+  updateMass();
+});
+
+$("scale").addEventListener("input",e=>{
+  scale=Number(e.target.value);
+  $("scaleLabel").textContent=scale.toFixed(2)+"×";
+});
+
+$("probe").addEventListener("input",e=>{
+  setProbe(Number(e.target.value));
+});
+
+window.addEventListener("beforeunload",()=>{
+  if(stream) stream.getTracks().forEach(t=>t.stop());
+});
+
+updateMass();
+setProbe(3);
+</script>
+
+</body>
+</html>
