@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dancing Peacock | DRAVYA</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101923;color:#e9d7ad;
+ font-family:Georgia,serif;
+}
+header{
+ padding:20px 5%;border-bottom:1px solid #594d39;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px
+}
+h1{font-size:clamp(22px,4vw,34px);margin:0;letter-spacing:2px}
+.sub{font-size:11px;letter-spacing:3px;color:#b99862;margin-top:7px}
+main{max-width:1200px;margin:auto;padding:20px}
+.stage{
+ border:1px solid #756044;background:#17232b;
+ border-radius:5px;overflow:hidden;
+}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.controls{
+ display:flex;gap:10px;flex-wrap:wrap;margin-top:16px
+}
+button{
+ background:#b18b53;color:#151a1d;border:0;
+ padding:12px 18px;font-weight:bold;cursor:pointer;
+ font-family:Georgia;border-radius:3px
+}
+button:hover{background:#d7b77f}
+button.secondary{background:#293943;color:#e9d7ad;border:1px solid #756044}
+button:disabled{opacity:.5;cursor:default}
+.metrics{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin-top:16px
+}
+.metric{
+ background:#1b2932;border:1px solid #594d39;
+ padding:13px;border-radius:4px
+}
+.metric small{display:block;color:#b99b6a;font-size:10px;letter-spacing:2px}
+.metric strong{display:block;font-size:21px;margin-top:8px}
+.info{
+ margin-top:20px;padding:16px;
+ border-left:3px solid #b18b53;background:#19252d;
+ line-height:1.6;font-size:14px
+}
+footer{
+ padding:22px 5%;font-size:11px;color:#8e9b9e;
+ letter-spacing:2px;text-align:center
+}
+#camera{
+ position:fixed;width:1px;height:1px;opacity:0;
+ pointer-events:none
+}
+#status{font-size:12px;color:#b9a477;margin-top:12px}
+@media(max-width:600px){
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ main{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <h1>THE DANCING PEACOCK</h1>
+  <div class="sub">DRAVYA · MECHANICAL PUPPET LAB · EXPERIMENT 01</div>
+ </div>
+ <div style="font-size:12px;color:#b99b6a">CLASSICAL MECHANICS</div>
+</header>
+
+<main>
+
+<div class="stage">
+ <canvas id="scene" width="1100" height="650"></canvas>
+</div>
+
+<video id="camera" autoplay playsinline></video>
+
+<div class="controls">
+ <button id="cameraBtn">ENABLE HAND TRACKING</button>
+ <button class="secondary" id="resetBtn">RESET PENDULUM</button>
+ <button class="secondary" id="pauseBtn">PAUSE</button>
+</div>
+
+<div id="status">SYSTEM READY · Drag the pendulum bob with your mouse or touch.</div>
+
+<div class="metrics">
+ <div class="metric">
+  <small>ANGULAR DISPLACEMENT</small>
+  <strong id="angle">0.0°</strong>
+ </div>
+ <div class="metric">
+  <small>ANGULAR VELOCITY</small>
+  <strong id="velocity">0.00</strong>
+ </div>
+ <div class="metric">
+  <small>MECHANICAL STATE</small>
+  <strong id="state">EQUILIBRIUM</strong>
+ </div>
+ <div class="metric">
+  <small>HAND TRACKING</small>
+  <strong id="tracking">OFF</strong>
+ </div>
+</div>
+
+<div class="info">
+ <strong>THE EXPERIMENT</strong><br>
+ Grab the pendulum. Displace it from its equilibrium position.
+ Release it. Observe how its motion is transferred through the
+ connecting rod and lever system to animate the peacock.
+ <br><br>
+ <strong>Try this:</strong> Give the pendulum a small displacement.
+ Then try a much larger one. Observe the difference in the peacock's movement.
+</div>
+
+<div class="info">
+ <strong>THE PHYSICS</strong><br>
+ The pendulum follows the nonlinear equation:
+ <br><br>
+ θ̈ + (b/mL²)θ̇ + (g/L)sin(θ) = 0
+ <br><br>
+ Here, gravity provides the restoring torque, while damping gradually
+ removes mechanical energy.
+</div>
+
+</main>
+
+<footer>
+ OBSERVE · DISTURB · CREATE &nbsp; | &nbsp; DRAVYA LABORATORIES
+</footer>
+
+<script>
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
+const W=1100,H=650;
+
+const video=document.getElementById("camera");
+
+const g=9.81;
+const L=2.3;
+const damping=0.12;
+
+let theta=0;
+let omega=0;
+let paused=false;
+let grabbed=false;
+let handActive=false;
+let handPinching=false;
+let targetTheta=0;
+let lastTime=0;
+
+const pivot={x:285,y:105};
+const scale=135;
+const bobRadius=22;
+
+// Mechanical linkage geometry
+const rocker={x:615,y:465};
+const rockerRadius=85;
+const connectingLength=345;
+
+const neckPivot={x:815,y:355};
+const neckCrankRadius=48;
+const neckRodLength=175;
+
+let rockerAngle=0;
+let neckAngle=-1.15;
+let beakOpen=0;
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+function circleLink(center,radius,other,length,branch=1){
+ const dx=other.x-center.x;
+ const dy=other.y-center.y;
+ const d=Math.hypot(dx,dy);
+ if(d<0.001)return 0;
+
+ const a=(radius*radius+d*d-length*length)/(2*d);
+ const h=Math.sqrt(Math.max(0,radius*radius-a*a));
+ const base=Math.atan2(dy,dx);
+ return base+branch*Math.atan2(h,a);
+}
+
+function bobPosition(){
+ return {
+  x:pivot.x+scale*Math.sin(theta),
+  y:pivot.y+scale*Math.cos(theta)
+ };
+}
+
+function mechanicalState(){
+ const bob=bobPosition();
+
+ // First lever: pendulum bob to rocker arm
+ rockerAngle=circleLink(
+  rocker,rockerRadius,bob,connectingLength,1
+ );
+
+ const rockerEnd={
+  x:rocker.x+rockerRadius*Math.cos(rockerAngle),
+  y:rocker.y+rockerRadius*Math.sin(rockerAngle)
+ };
+
+ // Second linkage: rocker arm to peacock neck crank
+ const crankAngle=circleLink(
+  neckPivot,neckCrankRadius,rockerEnd,neckRodLength,1
+ );
+
+ return {bob,rockerEnd,crankAngle};
+}
+
+function line(a,b,color="#c59b5b",width=7){
+ ctx.beginPath();
+ ctx.moveTo(a.x,a.y);
+ ctx.lineTo(b.x,b.y);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.lineCap="round";
+ ctx.stroke();
+}
+
+function circle(p,r,color,stroke="#5e482f"){
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,r,0,Math.PI*2);
+ ctx.fillStyle=color;
+ ctx.fill();
+ ctx.strokeStyle=stroke;
+ ctx.lineWidth=3;
+ ctx.stroke();
+}
+
+function text(str,x,y,size=15,color="#d9c49c"){
+ ctx.font=size+"px Georgia";
+ ctx.fillStyle=color;
+ ctx.fillText(str,x,y);
+}
+
+function drawBackground(){
+ ctx.fillStyle="#17232b";
+ ctx.fillRect(0,0,W,H);
+
+ // Wooden laboratory floor
+ ctx.fillStyle="#25312f";
+ ctx.fillRect(0,560,W,90);
+
+ ctx.strokeStyle="#35433c";
+ ctx.lineWidth=2;
+ for(let x=0;x<W;x+=75){
+  ctx.beginPath();
+  ctx.moveTo(x,560);
+  ctx.lineTo(x,650);
+  ctx.stroke();
+ }
+
+ // Wooden support frame
+ ctx.fillStyle="#735133";
+ ctx.fillRect(245,75,25,485);
+ ctx.fillRect(245,75,570,24);
+ ctx.fillRect(785,75,25,485);
+
+ ctx.fillStyle="#a77b49";
+ ctx.fillRect(250,80,10,465);
+ ctx.fillRect(255,80,550,8);
+ ctx.fillRect(795,80,10,465);
+
+ // Frame feet
+ ctx.fillStyle="#61442d";
+ ctx.fillRect(205,550,110,18);
+ ctx.fillRect(755,550,110,18);
+
+ text("PENDULUM",210,45,16,"#d4ae71");
+ text("LINKAGE SYSTEM",520,45,16,"#d4ae71");
+ text("MECHANICAL PEACOCK",790,45,16,"#d4ae71");
+
+ // Equilibrium reference
+ ctx.setLineDash([5,8]);
+ ctx.strokeStyle="#60706c";
+ ctx.lineWidth=1;
+ ctx.beginPath();
+ ctx.moveTo(pivot.x,pivot.y);
+ ctx.lineTo(pivot.x,pivot.y+scale+45);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ text("EQUILIBRIUM",300,325,12,"#7f9990");
+}
+
+function drawPendulum(bob){
+ // suspension
+ line(pivot,bob,"#c5a36b",5);
+
+ // Pendulum bob
+ circle(bob,bobRadius,"#bd9256","#59402b");
+ circle({x:bob.x-6,y:bob.y-6},5,"#e3c58d","#e3c58d");
+
+ // Pivot
+ circle(pivot,12,"#d3b77d","#694a2b");
+
+ // Bob handle marker
+ ctx.beginPath();
+ ctx.arc(bob.x,bob.y,bobRadius+9,0,Math.PI*2);
+ ctx.strokeStyle=grabbed?"#e5c77d":"#78654c";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ text("GRAB HERE",bob.x-42,bob.y+42,11,"#d4ae71");
+}
+
+function drawLeverSystem(mech){
+ // Connecting rod from pendulum to rocker
+ line(mech.bob,mech.rockerEnd,"#a9a18a",9);
+ line(mech.bob,mech.rockerEnd,"#d4bd8c",3);
+
+ // Rocker arm
+ const armStart=rocker;
+ const armEnd=mech.rockerEnd;
+ line(armStart,armEnd,"#bb8750",13);
+ circle(rocker,13,"#d7b778");
+ circle(armEnd,9,"#e0c28b");
+
+ // Second connecting rod
+ const neckCrank={
+  x:neckPivot.x+neckCrankRadius*Math.cos(mech.crankAngle),
+  y:neckPivot.y+neckCrankRadius*Math.sin(mech.crankAngle)
+ };
+
+ line(armEnd,neckCrank,"#c0a477",8);
+ line(armEnd,neckCrank,"#e4c99a",2);
+
+ // Neck crank
+ line(neckPivot,neckCrank,"#bc8b53",10);
+ circle(neckPivot,13,"#d6b477");
+ circle(neckCrank,8,"#e5c78d");
+
+ text("PIVOT A",rocker.x-30,rocker.y+35,12);
+ text("PIVOT B",neckPivot.x-35,neckPivot.y+45,12);
+}
+
+function drawPeacock(mech){
+ const c=ctx;
+
+// Body
+ c.save();
+ c.translate(845,445);
+
+ // Tail fan
+ for(let i=0;i<9;i++){
+  const a=(-2.8+i*.35);
+  c.save();
+  c.rotate(a);
+  c.beginPath();
+  c.ellipse(-90,-25,105,22,0,0,Math.PI*2);
+  c.fillStyle=i%2?"#276b63":"#a27a43";
+  c.fill();
+  c.strokeStyle="#d1ae70";
+  c.lineWidth=2;
+  c.stroke();
+
+  c.beginPath();
+  c.arc(-180,-25,8,0,Math.PI*2);
+  c.fillStyle="#d9c18c";
+  c.fill();
+  c.restore();
+ }
+ c.restore();
+
+ // Body
+ ctx.beginPath();
+ ctx.ellipse(845,445,95,57,-.12,0,Math.PI*2);
+ ctx.fillStyle="#27766a";
+ ctx.fill();
+ ctx.strokeStyle="#b98d55";
+ ctx.lineWidth=5;
+ ctx.stroke();
+
+ // Wing
+ ctx.beginPath();
+ ctx.ellipse(840,443,52,29,-.3,0,Math.PI*2);
+ ctx.fillStyle="#17594f";
+ ctx.fill();
+ ctx.strokeStyle="#d2ac6e";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ // Wing decorative feathers
+ for(let i=0;i<5;i++){
+  ctx.beginPath();
+  ctx.ellipse(820+i*12,434+i*3,5,15,.3,0,Math.PI*2);
+  ctx.fillStyle="#d0ad69";
+  ctx.fill();
+ }
+
+ // Legs
+ line({x:825,y:490},{x:825,y:545},"#b68a51",7);
+ line({x:870,y:490},{x:870,y:545},"#b68a51",7);
+ line({x:825,y:545},{x:810,y:550},"#d2a36b",5);
+ line({x:870,y:545},{x:890,y:550},"#d2a36b",5);
+
+ // Neck orientation derived from linkage crank
+ // Base neck posture plus mechanical displacement
+ const base=-Math.PI/2;
+ const variation=mech.crankAngle+1.0;
+ neckAngle=clamp(base+variation*.65,-2.5,-0.55);
+
+ // Neck is articulated at its base
+ const neckLength=120;
+ const neckEnd={
+  x:neckPivot.x+neckLength*Math.cos(neckAngle),
+  y:neckPivot.y+neckLength*Math.sin(neckAngle)
+ };
+
+ // Neck
+ line(neckPivot,neckEnd,"#27766a",29);
+ line(neckPivot,neckEnd,"#c29a60",4);
+
+ // Neck decorative rings
+ for(let i=1;i<5;i++){
+  const t=i/5;
+  const p={
+   x:neckPivot.x+(neckEnd.x-neckPivot.x)*t,
+   y:neckPivot.y+(neckEnd.y-neckPivot.y)*t
+  };
+  circle(p,4,"#d8b875","#d8b875");
+ }
+
+ // Head position
+ const head={
+  x:neckEnd.x+15*Math.cos(neckAngle),
+  y:neckEnd.y+15*Math.sin(neckAngle)
+ };
+
+ circle(head,23,"#26796c","#c9a26c");
+
+ // Crown
+ for(let i=0;i<3;i++){
+  line(
+   {x:head.x+i*7-7,y:head.y-19},
+   {x:head.x+i*7-7,y:head.y-43-i%2*8},
+   "#d8b875",3
+  );
+  circle({x:head.x+i*7-7,y:head.y-43-i%2*8},3,"#d8b875");
+ }
+
+ // Eye
+ circle({x:head.x+8,y:head.y-5},4,"#171c20","#171c20");
+ circle({x:head.x+9,y:head.y-6},1.5,"#fff","#fff");
+
+ // Beak animation
+ beakOpen=clamp(Math.abs(omega)*.09+Math.abs(theta)*.20,0,.55);
+
+ const beak={
+  x:head.x+25*Math.cos(neckAngle),
+  y:head.y+25*Math.sin(neckAngle)
+ };
+
+ line(head,beak,"#d4a34e",6);
+
+ ctx.beginPath();
+ ctx.moveTo(beak.x,beak.y);
+ ctx.lineTo(beak.x+19,beak.y+beakOpen*25+5);
+ ctx.lineTo(beak.x+4,beak.y+beakOpen*30+10);
+ ctx.closePath();
+ ctx.fillStyle="#dca84f";
+ ctx.fill();
+ ctx.strokeStyle="#79512d";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ // Neck joint
+ circle(neckPivot,10,"#e0bc79");
+
+ // Eating target
+ const food={x:980,y:490};
+ circle(food,8,"#b68a4f");
+ text("FOOD",963,520,11,"#bba16d");
+}
+
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ drawBackground();
+
+ const mech=mechanicalState();
+
+ drawPendulum(mech.bob);
+ drawLeverSystem(mech);
+ drawPeacock(mech);
+
+ // Live angular arc
+ ctx.beginPath();
+ ctx.arc(pivot.x,pivot.y,65,Math.PI/2,Math.PI/2+theta,theta<0);
+ ctx.strokeStyle="#d7b778";
+ ctx.lineWidth=3;
+ ctx.stroke();
+
+ // Hand tracking indicator
+ if(handActive){
+  ctx.fillStyle="#75c6a0";
+  ctx.beginPath();
+  ctx.arc(1030,35,6,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // Explanation
+ text("GRAVITY",45,590,13,"#c2a46e");
+ text("RESTORING FORCE",45,610,11,"#8f9d94");
+ text("LEVER AMPLIFICATION",475,590,13,"#c2a46e");
+ text("MOTION TRANSFER",475,610,11,"#8f9d94");
+
+ document.getElementById("angle").textContent=
+  (theta*180/Math.PI).toFixed(1)+"°";
+
+ document.getElementById("velocity").textContent=
+  omega.toFixed(2);
+
+ document.getElementById("state").textContent=
+  Math.abs(theta)<.035?"EQUILIBRIUM":
+  Math.abs(omega)>.7?"MOVING":"DISPLACED";
+
+ document.getElementById("tracking").textContent=
+  handActive?(handPinching?"GRABBING":"ACTIVE"):"OFF";
+}
+
+// Physics simulation
+function update(dt){
+ if(paused)return;
+
+ if(grabbed){
+  // Smoothly follow the hand's target angle
+  const error=targetTheta-theta;
+  theta+=error*Math.min(1,dt*18);
+  omega=0;
+ }else{
+  const acceleration=
+   -(g/L)*Math.sin(theta)-damping*omega;
+
+  omega+=acceleration*dt;
+  theta+=omega*dt;
+ }
+
+ theta=clamp(theta,-1.1,1.1);
+}
+
+// Mouse and touch interaction
+function pointerToAngle(e){
+ const rect=canvas.getBoundingClientRect();
+ const x=(e.clientX-rect.left)/rect.width*W;
+ return clamp(Math.asin(clamp((x-pivot.x)/scale,-.9,.9)),-1.1,1.1);
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ const rect=canvas.getBoundingClientRect();
+ const x=(e.clientX-rect.left)/rect.width*W;
+ const y=(e.clientY-rect.top)/rect.height*H;
+ const bob=bobPosition();
+
+ if(Math.hypot(x-bob.x,y-bob.y)<55){
+  grabbed=true;
+  canvas.setPointerCapture(e.pointerId);
+  targetTheta=pointerToAngle(e);
+ }
+});
+
+canvas.addEventListener("pointermove",e=>{
+ if(grabbed&&!handActive){
+  targetTheta=pointerToAngle(e);
+ }
+});
+
+canvas.addEventListener("pointerup",()=>{
+ grabbed=false;
+});
+
+canvas.addEventListener("pointercancel",()=>{
+ grabbed=false;
+});
+
+// Hand tracking
+let hands=null;
+let camera=null;
+
+async function startTracking(){
+ const status=document.getElementById("status");
+ const button=document.getElementById("cameraBtn");
+
+ button.disabled=true;
+ status.textContent="REQUESTING CAMERA ACCESS...";
+
+ try{
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw new Error("Camera access requires HTTPS or localhost.");
+  }
+
+  hands=new Hands({
+   locateFile:file=>
+    `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+  });
+
+  hands.setOptions({
+   maxNumHands:1,
+   modelComplexity:1,
+   minDetectionConfidence:.65,
+   minTrackingConfidence:.6
+  });
+
+  hands.onResults(results=>{
+   if(!results.multiHandLandmarks||
+      !results.multiHandLandmarks.length){
+    handActive=false;
+    handPinching=false;
+    grabbed=false;
+    return;
+   }
+
+   const lm=results.multiHandLandmarks[0];
+
+   // Thumb tip and index tip
+   const thumb=lm[4];
+   const index=lm[8];
+
+   const pinchDistance=Math.hypot(
+    thumb.x-index.x,
+    thumb.y-index.y
+   );
+
+   const pinching=pinchDistance<.055;
+
+   handActive=true;
+   handPinching=pinching;
+
+   if(pinching){
+    grabbed=true;
+
+    // Palm position, mirrored for intuitive webcam control
+    const palmX=(lm[0].x+lm[9].x)/2;
+    const mirroredX=1-palmX;
+
+    targetTheta=clamp(
+     (mirroredX-.5)*2.2,
+     -1.1,1.1
+    );
+   }else if(grabbed){
+    grabbed=false;
+   }
+  });
+
+  camera=new Camera(video,{
+   onFrame:async()=>{
+    await hands.send({image:video});
+   },
+   width:640,
+   height:480
+  });
+
+  await camera.start();
+
+  status.textContent=
+   "HAND TRACKING ACTIVE · PINCH TO GRAB THE PENDULUM";
+
+  button.textContent="HAND TRACKING ENABLED";
+
+ }catch(err){
+  status.textContent="CAMERA ERROR: "+err.message;
+  button.disabled=false;
+ }
+}
+
+document.getElementById("cameraBtn")
+ .addEventListener("click",startTracking);
+
+document.getElementById("resetBtn")
+ .addEventListener("click",()=>{
+  grabbed=false;
+  theta=0;
+  omega=0;
+  targetTheta=0;
+ });
+
+document.getElementById("pauseBtn")
+ .addEventListener("click",()=>{
+  paused=!paused;
+  document.getElementById("pauseBtn").textContent=
+   paused?"RESUME":"PAUSE";
+ });
+
+function animate(time){
+ const dt=lastTime?
+  Math.min((time-lastTime)/1000,.025):0;
+
+ lastTime=time;
+
+ // Substeps for numerical stability
+ if(!paused){
+  const steps=3;
+  for(let i=0;i<steps;i++)update(dt/steps);
+ }
+
+ draw();
+ requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
