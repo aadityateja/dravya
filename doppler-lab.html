@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAVYA — Doppler Laboratory</title>
+
+<script type="module">
+import {
+  FilesetResolver,
+  HandLandmarker
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+
+window.MediaPipeVision = { FilesetResolver, HandLandmarker };
+window.dispatchEvent(new Event("mediapipe-ready"));
+</script>
+
+<style>
+:root {
+  --bg: #080d13;
+  --panel: #101923;
+  --line: #253543;
+  --text: #e8f0f5;
+  --muted: #8295a4;
+  --cyan: #54d9ff;
+  --orange: #ff9c52;
+  --green: #8cffbb;
+  --red: #ff647b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+header {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+header h1 {
+  font-size: 21px;
+  margin: 7px 0 0;
+  letter-spacing: 2px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1450px;
+  margin: auto;
+  padding: 22px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+}
+
+.stage {
+  position: relative;
+  background: #050a10;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 490px;
+  aspect-ratio: 16 / 9;
+}
+
+#screen {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.camera-status {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  font-size: 11px;
+  color: var(--green);
+  letter-spacing: 1px;
+  background: #081018c9;
+  padding: 8px 11px;
+  border: 1px solid #314351;
+  border-radius: 5px;
+}
+
+.hud {
+  position: absolute;
+  bottom: 14px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 11px;
+  color: #b8cbd6;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 16px;
+}
+
+.panel-title {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.metric {
+  margin-bottom: 15px;
+}
+
+.metric:last-child { margin-bottom: 0; }
+
+.metric-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.metric-value {
+  font-size: 25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-value small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.source-color { color: var(--orange); }
+.observer-color { color: var(--cyan); }
+.result-color { color: var(--green); }
+
+.control {
+  margin: 15px 0;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c0d0db;
+  margin-bottom: 9px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #172632;
+  color: var(--text);
+  border-radius: 5px;
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+button:hover {
+  border-color: var(--cyan);
+  background: #203746;
+}
+
+button.primary {
+  background: #153c4c;
+  border-color: #34758b;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.equation {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  text-align: center;
+  padding: 13px 4px;
+  color: var(--green);
+}
+
+.explanation {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+footer {
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 850px) {
+  .layout { grid-template-columns: 1fr; }
+  .stage { min-height: 300px; }
+  main { padding: 12px; }
+  header { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="brand">DRAVYA LABORATORIES</div>
+    <h1>DOPPLER EFFECT</h1>
+  </div>
+  <div class="status" id="mainStatus">SYSTEM STANDBY</div>
+</header>
+
+<main>
+
+<div class="layout">
+
+  <section>
+    <div class="stage">
+      <canvas id="screen"></canvas>
+
+      <div class="camera-status" id="cameraStatus">
+        CAMERA OFFLINE
+      </div>
+
+      <div class="hud">
+        <span>RIGHT HAND / SOURCE</span>
+        <span>LEFT HAND / OBSERVER</span>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:13px">
+      <div class="panel-title">EXPERIMENT CONTROLS</div>
+
+      <div class="buttons">
+        <button class="primary" id="startBtn">START CAMERA</button>
+        <button id="pauseBtn">PAUSE WAVES</button>
+        <button id="resetBtn">RESET</button>
+        <button id="clearBtn">CLEAR WAVEFRONTS</button>
+      </div>
+
+      <div class="control">
+        <label>
+          <span>EMITTED FREQUENCY</span>
+          <span id="freqLabel">2.5 Hz</span>
+        </label>
+        <input id="frequency" type="range"
+          min="0.5" max="5" step="0.1" value="2.5">
+      </div>
+
+      <div class="control">
+        <label>
+          <span>WAVE PROPAGATION SPEED</span>
+          <span id="speedLabel">10 m/s</span>
+        </label>
+        <input id="waveSpeed" type="range"
+          min="3" max="20" step="0.5" value="10">
+      </div>
+
+      <div class="control">
+        <label>
+          <span>HAND MOTION SENSITIVITY</span>
+          <span id="sensitivityLabel">1.0×</span>
+        </label>
+        <input id="sensitivity" type="range"
+          min="0.5" max="3" step="0.1" value="1">
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:13px">
+      <div class="panel-title">HOW TO PERFORM THE EXPERIMENT</div>
+      <div class="explanation">
+        01 — Show both hands to the camera.<br>
+        02 — Move your RIGHT index finger to move the source.<br>
+        03 — Keep your LEFT index finger visible as the observer.<br>
+        04 — Move your right hand towards the left hand.<br>
+        05 — Observe the compressed wavefronts and changing frequency.<br>
+        06 — Pinch with your right hand to stop emitting new waves.
+      </div>
+      <div class="legend" style="margin-top:13px">
+        <span><i class="dot" style="background:var(--orange)"></i>Source</span>
+        <span><i class="dot" style="background:var(--cyan)"></i>Observer</span>
+        <span><i class="dot" style="background:var(--green)"></i>Wavefront</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+
+    <div class="panel">
+      <div class="panel-title">LIVE MEASUREMENTS</div>
+
+      <div class="metric">
+        <div class="metric-label">SOURCE FREQUENCY</div>
+        <div class="metric-value source-color">
+          <span id="sourceFrequency">2.50</span>
+          <small>Hz</small>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">OBSERVED FREQUENCY</div>
+        <div class="metric-value result-color">
+          <span id="observedFrequency">2.50</span>
+          <small>Hz</small>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">SOURCE VELOCITY TOWARDS OBSERVER</div>
+        <div class="metric-value source-color">
+          <span id="sourceVelocity">0.00</span>
+          <small>m/s</small>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">OBSERVER VELOCITY</div>
+        <div class="metric-value observer-color">
+          <span id="observerVelocity">0.00</span>
+          <small>m/s</small>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">WAVELENGTH IN MEDIUM</div>
+        <div class="metric-value">
+          <span id="wavelength">4.00</span>
+          <small>m</small>
+        </div>
+      </div>
+
+      <div class="metric">
+        <div class="metric-label">MACH NUMBER</div>
+        <div class="metric-value">
+          <span id="mach">0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">DOPPLER EQUATION</div>
+
+      <div class="equation">
+        f′ = f × (c − v<sub>o</sub>) /
+        (c − v<sub>s</sub>)
+      </div>
+
+      <div class="explanation">
+        f′ = observed frequency<br>
+        f = emitted frequency<br>
+        c = wave speed<br>
+        v<sub>o</sub> = observer velocity along source-to-observer direction<br>
+        v<sub>s</sub> = source velocity towards observer
+        <br><br>
+        Positive velocity means movement along the source-to-observer direction.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">EXPERIMENT STATE</div>
+      <div class="metric-value" id="experimentState"
+        style="font-size:15px">WAITING</div>
+      <div class="explanation" id="stateDescription">
+        Start the camera and position both hands in view.
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<footer>
+  OBSERVE · DISTURB · CREATE &nbsp; / &nbsp;
+  DRAVYA PHYSICS INTERACTIVE SERIES &nbsp; / &nbsp; 001
+</footer>
+
+</main>
+
+<video id="video" autoplay playsinline
+  muted style="display:none"></video>
+
+<script>
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d");
+const video = document.getElementById("video");
+
+const $ = id => document.getElementById(id);
+
+let landmarker = null;
+let cameraStream = null;
+let running = false;
+let paused = false;
+let emitting = true;
+let lastDetectionTime = -1;
+let lastFrameTime = performance.now();
+let simTime = 0;
+let lastEmission = 0;
+let waves = [];
+
+let source = null;
+let observer = null;
+
+let sourceVelocity = {x:0,y:0};
+let observerVelocity = {x:0,y:0};
+
+let sourceHistory = null;
+let observerHistory = null;
+
+let sourcePinching = false;
+let lastHandsSeen = false;
+
+let frequency = 2.5;
+let waveSpeed = 10;
+let sensitivity = 1;
+
+let W = 0, H = 0;
+let worldWidth = 12;
+let worldHeight = 7;
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  W = rect.width;
+  H = rect.height;
+
+  canvas.width = Math.round(W*dpr);
+  canvas.height = Math.round(H*dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  worldWidth = 12;
+  worldHeight = worldWidth * H/W;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function toWorld(point) {
+  return {
+    x: point.x * worldWidth,
+    y: point.y * worldHeight
+  };
+}
+
+function distance(a,b) {
+  return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
+function velocityFromHistory(point, history, now) {
+  if(!history) {
+    return {velocity:{x:0,y:0},history:{...point,t:now}};
+  }
+
+  const dt = (now-history.t)/1000;
+
+  if(dt < 0.025 || dt > 0.5) {
+    return {
+      velocity:{x:0,y:0},
+      history:{...point,t:now}
+    };
+  }
+
+  let vx = (point.x-history.x)/dt*sensitivity;
+  let vy = (point.y-history.y)/dt*sensitivity;
+
+  // Limit extreme tracking jumps.
+  const magnitude = Math.hypot(vx,vy);
+  if(magnitude > waveSpeed*0.95) {
+    vx *= waveSpeed*0.95/magnitude;
+    vy *= waveSpeed*0.95/magnitude;
+  }
+
+  return {
+    velocity: {
+      x: history.vx*0.55 + vx*0.45,
+      y: history.vy*0.55 + vy*0.45
+    },
+    history: {...point,t:now,vx:history.vx*0.55+vx*0.45,
+      vy:history.vy*0.55+vy*0.45}
+  };
+}
+
+function processHands(result,now) {
+  let right = null;
+  let left = null;
+
+  for(let i=0;i<result.landmarks.length;i++) {
+    const landmarks = result.landmarks[i];
+    const category = result.handednesses[i]?.[0]?.categoryName;
+
+    // MediaPipe handedness assumes mirrored input.
+    // The camera input here is unmirrored, so swap labels.
+    const actualHand = category === "Left" ? "Right" : "Left";
+
+    const tip = landmarks[8];
+    const thumb = landmarks[4];
+
+    const p = {
+      x:1-tip.x,
+      y:tip.y
+    };
+
+    const pinchDistance = Math.hypot(
+      tip.x-thumb.x,
+      tip.y-thumb.y
+    );
+
+    const hand = {
+      ...p,
+      pinching:pinchDistance < 0.055,
+      landmarks:landmarks.map(l=>({x:1-l.x,y:l.y}))
+    };
+
+    if(actualHand === "Right") right = hand;
+    if(actualHand === "Left") left = hand;
+  }
+
+  if(right) {
+    const p = toWorld(right);
+    const resultV = velocityFromHistory(p,sourceHistory,now);
+
+    source = p;
+    sourceVelocity = resultV.velocity;
+    sourceHistory = resultV.history;
+
+    sourcePinching = right.pinching;
+  } else {
+    sourceVelocity = {x:0,y:0};
+    sourceHistory = null;
+    sourcePinching = false;
+  }
+
+  if(left) {
+    const p = toWorld(left);
+    const resultV = velocityFromHistory(p,observerHistory,now);
+
+    observer = p;
+    observerVelocity = resultV.velocity;
+    observerHistory = resultV.history;
+  } else {
+    observerVelocity = {x:0,y:0};
+    observerHistory = null;
+  }
+
+  lastHandsSeen = !!(right && left);
+}
+
+// Wavefront emission uses the source's position at the time
+// each wavefront was emitted. This produces real Doppler geometry.
+
+function emitWave() {
+  if(!source || !emitting || sourcePinching) return;
+
+  waves.push({
+    x:source.x,
+    y:source.y,
+    birth:simTime
+  });
+}
+
+function calculatePhysics() {
+  if(!source || !observer) {
+    updateMeasurements(null);
+    return;
+  }
+
+  const dx = observer.x-source.x;
+  const dy = observer.y-source.y;
+  const d = Math.hypot(dx,dy);
+
+  if(d < 0.001) {
+    updateMeasurements(null);
+    return;
+  }
+
+  const nx = dx/d;
+  const ny = dy/d;
+
+  // Source velocity component towards observer.
+  const vs = sourceVelocity.x*nx +
+             sourceVelocity.y*ny;
+
+  // Observer velocity component away from source.
+  const vo = observerVelocity.x*nx +
+             observerVelocity.y*ny;
+
+  const denominator = waveSpeed-vs;
+  let observed = null;
+
+  if(denominator > 0.05) {
+    observed = frequency*(waveSpeed-vo)/denominator;
+  }
+
+  const mach = Math.hypot(
+    sourceVelocity.x,
+    sourceVelocity.y
+  )/waveSpeed;
+
+  updateMeasurements({
+    vs,vo,observed,mach,
+    wavelength:waveSpeed/frequency
+  });
+}
+
+function updateMeasurements(data) {
+  const set = (id,value) => {
+    $(id).textContent = value;
+  };
+
+  set("sourceFrequency",frequency.toFixed(2));
+  set("wavelength",(waveSpeed/frequency).toFixed(2));
+
+  if(!data) {
+    set("observedFrequency","—");
+    set("sourceVelocity","—");
+    set("observerVelocity","—");
+    set("mach","—");
+    return;
+  }
+
+  set("observedFrequency",
+    data.observed === null ? "∞" : data.observed.toFixed(2));
+
+  set("sourceVelocity",data.vs.toFixed(2));
+  set("observerVelocity",data.vo.toFixed(2));
+  set("mach",data.mach.toFixed(2));
+
+  if(data.mach >= 1) {
+    set("experimentState","SUPERSONIC");
+    set("stateDescription","The source is travelling at or above wave speed. A Mach cone can form.");
+  } else if(data.vs > 0.2) {
+    set("experimentState","APPROACHING");
+    set("stateDescription","Source moves towards observer. Frequency increases.");
+  } else if(data.vs < -0.2) {
+    set("experimentState","RECEDING");
+    set("stateDescription","Source moves away from observer. Frequency decreases.");
+  } else {
+    set("experimentState","NEAR STATIONARY");
+    set("stateDescription","The radial source velocity is small. Observe the wavefronts.");
+  }
+}
+
+function drawGrid() {
+  ctx.strokeStyle = "rgba(80,130,155,0.10)";
+  ctx.lineWidth = 1;
+
+  const step = 42;
+
+  for(let x=0;x<W;x+=step) {
+    ctx.beginPath();
+    ctx.moveTo(x,0);
+    ctx.lineTo(x,H);
+    ctx.stroke();
+  }
+
+  for(let y=0;y<H;y+=step) {
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.lineTo(W,y);
+    ctx.stroke();
+  }
+}
+
+function drawWaves() {
+  const scale = W/worldWidth;
+
+  for(const wave of waves) {
+    const age = simTime-wave.birth;
+    if(age < 0) continue;
+
+    const radius = waveSpeed*age*scale;
+
+    if(radius > Math.max(W,H)*1.5) continue;
+
+    ctx.beginPath();
+    ctx.arc(
+      wave.x/worldWidth*W,
+      wave.y/worldHeight*H,
+      radius,
+      0,Math.PI*2
+    );
+
+    ctx.strokeStyle = `rgba(90,225,255,${Math.max(0.08,0.75-age*0.08)})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  waves = waves.filter(w=>
+    waveSpeed*(simTime-w.birth) < Math.max(W,H)*1.5/scale
+  );
+}
+
+function drawHand(p,color,label) {
+  if(!p) return;
+
+  const x = p.x/worldWidth*W;
+  const y = p.y/worldHeight*H;
+
+  ctx.beginPath();
+  ctx.arc(x,y,17,0,Math.PI*2);
+  ctx.fillStyle = color+"20";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(x,y,6,0,Math.PI*2);
+  ctx.fillStyle = color;
+  ctx.fill();
+
+  ctx.font = "11px Segoe UI";
+  ctx.fillStyle = color;
+  ctx.fillText(label,x+13,y-15);
+}
+
+function drawScene() {
+  ctx.clearRect(0,0,W,H);
+
+  ctx.fillStyle = "#050a10";
+  ctx.fillRect(0,0,W,H);
+
+  // Mirror the webcam preview for natural interaction.
+  if(video.readyState >= 2 && running) {
+    ctx.save();
+    ctx.globalAlpha = 0.24;
+    ctx.translate(W,0);
+    ctx.scale(-1,1);
+    ctx.drawImage(video,0,0,W,H);
+    ctx.restore();
+  }
+
+  drawGrid();
+  drawWaves();
+
+  if(source && observer) {
+    const sx = source.x/worldWidth*W;
+    const sy = source.y/worldHeight*H;
+    const ox = observer.x/worldWidth*W;
+    const oy = observer.y/worldHeight*H;
+
+    // Line connecting source and observer.
+    ctx.beginPath();
+    ctx.moveTo(sx,sy);
+    ctx.lineTo(ox,oy);
+    ctx.setLineDash([5,6]);
+    ctx.strokeStyle = "rgba(180,205,220,0.4)";
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  drawHand(source,"#ff9c52","SOURCE");
+  drawHand(observer,"#54d9ff","OBSERVER");
+
+  if(source) {
+    const sx = source.x/worldWidth*W;
+    const sy = source.y/worldHeight*H;
+
+    const speed = Math.hypot(
+      sourceVelocity.x,sourceVelocity.y
+    );
+
+    if(speed > 0.1) {
+      const scale = 12;
+
+      ctx.beginPath();
+      ctx.moveTo(sx,sy);
+      ctx.lineTo(
+        sx+sourceVelocity.x*scale,
+        sy+sourceVelocity.y*scale
+      );
+
+      ctx.strokeStyle = "#ff9c52";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+  }
+
+  if(!lastHandsSeen) {
+    ctx.fillStyle = "rgba(220,235,245,0.7)";
+    ctx.font = "13px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText(
+      "SHOW BOTH HANDS TO BEGIN",
+      W/2,H/2
+    );
+    ctx.textAlign = "left";
+  }
+
+  if(sourcePinching) {
+    ctx.fillStyle = "#ffca8a";
+    ctx.font = "11px Segoe UI";
+    ctx.fillText("EMISSION PAUSED — PINCH",15,H-25);
+  }
+
+  if(paused) {
+    ctx.fillStyle = "rgba(0,0,0,0.55)";
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = "#fff";
+    ctx.font = "20px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("SIMULATION PAUSED",W/2,H/2);
+    ctx.textAlign = "left";
+  }
+}
+
+function animate(now) {
+  const dt = Math.min((now-lastFrameTime)/1000,0.05);
+  lastFrameTime = now;
+
+  if(!paused) {
+    simTime += dt;
+
+    if(simTime-lastEmission >= 1/frequency) {
+      lastEmission = simTime;
+      emitWave();
+    }
+  }
+
+  drawScene();
+  calculatePhysics();
+
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+
+// Camera and MediaPipe setup.
+
+async function startCamera() {
+  try {
+    $("mainStatus").textContent = "INITIALIZING";
+    $("cameraStatus").textContent = "REQUESTING CAMERA";
+
+    if(!window.MediaPipeVision) {
+      await new Promise(resolve =>
+        window.addEventListener("mediapipe-ready",resolve,{once:true})
+      );
+    }
+
+    const {FilesetResolver,HandLandmarker} =
+      window.MediaPipeVision;
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:"user",
+        width:{ideal:1280},
+        height:{ideal:720}
+      },
+      audio:false
+    });
+
+    video.srcObject = cameraStream;
+    await video.play();
+
+    const vision = await FilesetResolver.forVisionTasks(
+      "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+    );
+
+    landmarker = await HandLandmarker.createFromOptions(
+      vision,
+      {
+        baseOptions:{
+          modelAssetPath:
+          "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+          delegate:"GPU"
+        },
+        runningMode:"VIDEO",
+        numHands:2,
+        minHandDetectionConfidence:0.55,
+        minHandPresenceConfidence:0.55,
+        minTrackingConfidence:0.55
+      }
+    );
+
+    running = true;
+    lastDetectionTime = -1;
+
+    $("mainStatus").textContent = "SYSTEM ONLINE";
+    $("cameraStatus").textContent = "CAMERA ACTIVE";
+    $("startBtn").textContent = "CAMERA ACTIVE";
+
+    detectLoop();
+
+  } catch(error) {
+    console.error(error);
+
+    $("mainStatus").textContent = "SYSTEM ERROR";
+    $("cameraStatus").textContent = error.message;
+
+    alert("Unable to start the camera or hand tracking.\n\n"+
+      error.message+
+      "\n\nTry Chrome or Edge and allow camera access.");
+  }
+}
+
+function detectLoop() {
+  if(!running || !landmarker) return;
+
+  if(video.readyState >= 2 &&
+     video.currentTime !== lastDetectionTime) {
+
+    lastDetectionTime = video.currentTime;
+
+    const now = performance.now();
+    const result = landmarker.detectForVideo(video,now);
+
+    processHands(result,now);
+  }
+
+  requestAnimationFrame(detectLoop);
+}
+
+// Controls.
+
+$("startBtn").addEventListener("click",startCamera);
+
+$("pauseBtn").addEventListener("click",()=>{
+  paused = !paused;
+  $("pauseBtn").textContent =
+    paused ? "RESUME WAVES" : "PAUSE WAVES";
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  waves = [];
+  simTime = 0;
+  lastEmission = 0;
+  sourceVelocity = {x:0,y:0};
+  observerVelocity = {x:0,y:0};
+  sourceHistory = null;
+  observerHistory = null;
+});
+
+$("clearBtn").addEventListener("click",()=>{
+  waves = [];
+});
+
+$("frequency").addEventListener("input",e=>{
+  frequency = Number(e.target.value);
+  $("freqLabel").textContent = frequency.toFixed(1)+" Hz";
+  lastEmission = simTime;
+});
+
+$("waveSpeed").addEventListener("input",e=>{
+  waveSpeed = Number(e.target.value);
+  $("speedLabel").textContent = waveSpeed+" m/s";
+});
+
+$("sensitivity").addEventListener("input",e=>{
+  sensitivity = Number(e.target.value);
+  $("sensitivityLabel").textContent = sensitivity.toFixed(1)+"×";
+});
+
+window.addEventListener("beforeunload",()=>{
+  if(cameraStream) {
+    cameraStream.getTracks().forEach(t=>t.stop());
+  }
+});
+</script>
+
+</body>
+</html>
