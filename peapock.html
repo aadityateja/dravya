@@ -3,846 +3,678 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Mechanical Peacock — Puppet Lab</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Invisible Machine</title>
 <style>
 :root {
-  --ink: #38291d;
-  --wood: #bd8245;
-  --wood-light: #e5b879;
-  --paper: #f4e8cf;
-  --green: #315d43;
-  --gold: #d6a64e;
-  --red: #a34d32;
+  --paper:#f3efe5;
+  --white:#fffdf7;
+  --ink:#202b30;
+  --muted:#718087;
+  --blue:#245b78;
+  --orange:#d66b35;
+  --green:#47745f;
+  --gold:#bd963d;
+  --line:#ded7c9;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #e9dcc0;
-  color: var(--ink);
-  font-family: Georgia, serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
 }
-
-header {
-  padding: 22px 24px 12px;
-  text-align: center;
+header{
+  padding:30px 5vw 23px;background:#fbf8f0;
+  border-bottom:1px solid var(--line);
 }
-
-h1 {
-  margin: 0;
-  font-size: clamp(25px, 4vw, 42px);
-  letter-spacing: 1px;
+.kicker{
+  color:var(--blue);font-size:11px;font-weight:bold;
+  letter-spacing:3px;text-transform:uppercase;
 }
-
-header p {
-  margin: 8px 0 0;
-  font-size: 14px;
-  opacity: .8;
+h1{
+  font:normal clamp(36px,6vw,65px)/1 Georgia,serif;
+  letter-spacing:-2px;margin:14px 0 9px;
 }
-
-main {
-  max-width: 1180px;
-  margin: auto;
-  padding: 12px;
+.subtitle{
+  font:italic 17px Georgia,serif;color:#657078;
+  max-width:800px;line-height:1.5;
 }
-
-.lab {
-  background: var(--paper);
-  border: 2px solid #9d784b;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 28px #51391d25;
+.motto{
+  margin-top:18px;color:var(--orange);
+  font-size:11px;font-weight:bold;letter-spacing:2px;
 }
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 13px;
-  background: #dfc69e;
-  border-bottom: 1px solid #a9875b;
+main{max-width:1450px;margin:auto;padding:24px 4vw}
+.layout{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,.8fr);
+  gap:18px;align-items:start;
 }
-
-button {
-  border: 1px solid #765333;
-  background: #f5e6c7;
-  color: var(--ink);
-  border-radius: 6px;
-  padding: 9px 13px;
-  font: bold 13px Georgia, serif;
-  cursor: pointer;
+.panel{
+  background:var(--white);border:1px solid var(--line);
+  border-radius:13px;overflow:hidden;
 }
-
-button:hover { background: #fff2d9; }
-button.active { background: #315d43; color: white; }
-
-.stage {
-  position: relative;
-  background: #f7edda;
+.panelhead{
+  padding:15px 18px;border-bottom:1px solid var(--line);
 }
-
-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  touch-action: none;
-  user-select: none;
+.eyebrow{
+  color:var(--muted);font-size:10px;
+  letter-spacing:2px;font-weight:bold;
 }
-
-.readouts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: #a9875b;
-  border-top: 1px solid #a9875b;
+h2{font:normal 21px Georgia,serif;margin:6px 0 0}
+canvas{width:100%;height:auto;display:block;background:#faf7ef}
+.legend{
+  padding:12px 16px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:13px;font-size:11px;color:var(--muted);
 }
-
-.readout {
-  background: #efe0c1;
-  padding: 13px;
-  text-align: center;
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.controls{padding:17px 19px}
+.buttons{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+button{
+  border:1px solid var(--line);border-radius:7px;
+  background:white;padding:10px 14px;font-weight:bold;cursor:pointer;
+  color:var(--ink);
 }
-
-.readout small {
-  display: block;
-  text-transform: uppercase;
-  font-size: 10px;
-  letter-spacing: 1px;
-  opacity: .7;
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.control{margin-bottom:20px}
+.controlhead{
+  display:flex;justify-content:space-between;gap:8px;
+  font-size:13px;font-weight:bold;margin-bottom:8px;
 }
-
-.readout strong {
-  display: block;
-  font-size: 20px;
-  margin-top: 5px;
+.value{color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.hint{font-size:11px;line-height:1.5;color:var(--muted);margin-top:6px}
+.toggle{
+  padding:11px 0;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;font-size:13px;font-weight:bold;
 }
-
-.explanation {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  padding: 18px 4px;
+input[type=checkbox]{accent-color:var(--orange);width:17px;height:17px}
+.energy{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:15px;
 }
-
-.explanation article {
-  background: #f4e8cf;
-  border: 1px solid #c7ad80;
-  padding: 14px;
-  border-radius: 8px;
+.energycard{background:var(--paper);padding:11px;border-radius:8px}
+.energycard span{
+  font-size:10px;color:var(--muted);font-weight:bold;
+  letter-spacing:1px;text-transform:uppercase;
 }
-
-.explanation h3 {
-  margin: 0 0 7px;
-  font-size: 16px;
+.energycard strong{display:block;font-size:21px;margin-top:5px}
+.bar{height:5px;background:#ded7c9;border-radius:5px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);width:0}
+.observation{
+  border-top:1px solid var(--line);padding:15px;
+  font-size:12px;line-height:1.6;color:#657078;
 }
-
-.explanation p {
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0;
+.observation strong{color:var(--ink)}
+.bottom{
+  display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;
 }
-
-#cameraPanel {
-  display: none;
-  text-align: center;
-  padding: 12px;
-  background: #dfc69e;
+.explanation{padding:19px}
+.explanation h3{font:normal 19px Georgia,serif;margin:0 0 10px}
+.explanation p,.explanation li{
+  font-size:13px;line-height:1.7;color:#657078;
 }
-
-#cameraPanel video {
-  width: min(360px, 100%);
-  border-radius: 8px;
-  transform: scaleX(-1);
-}
-
-.note {
-  font-size: 12px;
-  text-align: center;
-  padding: 0 12px 14px;
-  opacity: .75;
-}
-
-@media(max-width:650px) {
-  .explanation { grid-template-columns: 1fr; }
-  .readout strong { font-size: 16px; }
+.explanation ul{padding-left:20px}
+footer{padding:22px 2px;font-size:11px;line-height:1.6;color:var(--muted)}
+@media(max-width:850px){
+  .layout,.bottom{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <h1>The Mechanical Peacock</h1>
-  <p>A hands-on exploration of pendulums, pulleys, tension and mechanical puppetry</p>
+  <div class="kicker">An interactive mechanical laboratory</div>
+  <h1>THE INVISIBLE MACHINE</h1>
+  <div class="subtitle">Mechanics &amp; Conservation of Energy</div>
+  <div class="subtitle">
+    An exploration of forces that act without contact, mechanisms
+    that transform motion, and energy that changes form but never disappears.
+  </div>
+  <div class="motto">
+    OBSERVE THE MOTION. DISCOVER THE FORCE. FOLLOW THE ENERGY.
+  </div>
 </header>
 
 <main>
-<section class="lab">
+<div class="layout">
 
-  <div class="toolbar">
-    <button id="pauseBtn">Pause</button>
-    <button id="resetBtn">Reset</button>
-    <button id="cameraBtn">Enable hand control</button>
-    <button id="stringBtn">Hide cable</button>
+<section class="panel">
+  <div class="panelhead">
+    <div class="eyebrow">01 / THE MACHINE</div>
+    <h2>Observe the mechanism</h2>
   </div>
-
-  <div id="cameraPanel">
-    <video id="cameraVideo" autoplay playsinline muted></video>
-    <p id="cameraStatus">Pinch your thumb and index finger to control the pendulum.</p>
-  </div>
-
-  <div class="stage">
-  <svg id="scene" viewBox="0 0 1000 690"
-       xmlns="http://www.w3.org/2000/svg">
-
-    <defs>
-      <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#e7bd7e"/>
-        <stop offset="1" stop-color="#a86c37"/>
-      </linearGradient>
-
-      <linearGradient id="feather" x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0" stop-color="#43845f"/>
-        <stop offset=".55" stop-color="#28614c"/>
-        <stop offset="1" stop-color="#174237"/>
-      </linearGradient>
-
-      <radialGradient id="eye">
-        <stop offset="0" stop-color="#e8c35e"/>
-        <stop offset=".38" stop-color="#258b83"/>
-        <stop offset=".7" stop-color="#234d83"/>
-        <stop offset="1" stop-color="#163d37"/>
-      </radialGradient>
-
-      <filter id="shadow">
-        <feGaussianBlur stdDeviation="4"/>
-      </filter>
-    </defs>
-
-    <!-- Background -->
-    <rect width="1000" height="690" fill="#f7edda"/>
-
-    <text x="35" y="38" font-size="15" fill="#795b39"
-          font-weight="bold" letter-spacing="2">THE PUPPET STAGE</text>
-
-    <text x="35" y="62" font-size="12" fill="#927653">
-      SIDE VIEW · MECHANICAL DEMONSTRATOR
-    </text>
-
-    <!-- Ground -->
-    <path d="M40 626 H960" stroke="#c5ad83" stroke-width="2"/>
-    <path d="M40 630 H960" stroke="#e0cba7" stroke-width="8"/>
-
-    <!-- Platform support legs -->
-    <path d="M145 320 V610 M855 320 V610"
-          stroke="#9b683b" stroke-width="20"/>
-    <path d="M135 610 H165 M845 610 H875"
-          stroke="#76502e" stroke-width="8"/>
-
-    <!-- Platform -->
-    <rect x="95" y="300" width="810" height="24"
-          rx="5" fill="url(#wood)" stroke="#76502e" stroke-width="3"/>
-    <path d="M105 307 H895" stroke="#f4d49e" stroke-width="3"/>
-    <path d="M105 319 H895" stroke="#8e5e35" stroke-width="2"/>
-
-    <!-- Guide holes -->
-    <ellipse cx="350" cy="312" rx="13" ry="7" fill="#4b3524"/>
-    <ellipse cx="650" cy="312" rx="13" ry="7" fill="#4b3524"/>
-    <ellipse cx="350" cy="310" rx="7" ry="3" fill="#1e1b17"/>
-    <ellipse cx="650" cy="310" rx="7" ry="3" fill="#1e1b17"/>
-
-    <text x="350" y="285" text-anchor="middle"
-          font-size="12" fill="#785632">GUIDE HOLE 1</text>
-    <text x="650" y="285" text-anchor="middle"
-          font-size="12" fill="#785632">GUIDE HOLE 2</text>
-
-    <!-- PEACOCK: tail, body, head all above platform -->
-
-    <!-- Tail fan, dynamically adjusted -->
-    <g id="tailFan" transform="translate(380 245)">
-      <g id="feathers"></g>
-      <circle cx="0" cy="0" r="13" fill="#9d6637"
-              stroke="#573c26" stroke-width="3"/>
-    </g>
-
-    <!-- Peacock body -->
-    <ellipse cx="490" cy="247" rx="100" ry="37"
-             fill="url(#feather)" stroke="#173e34" stroke-width="4"/>
-
-    <path d="M425 247 Q485 215 548 247 Q490 278 425 247"
-          fill="#4b8961" opacity=".7"/>
-
-    <!-- Body decorative wing -->
-    <path d="M445 244 Q480 218 530 242 Q495 269 445 244"
-          fill="#9ebc72" stroke="#244d3a" stroke-width="2"/>
-
-    <path d="M463 244 Q488 231 513 244"
-          fill="none" stroke="#e0c16e" stroke-width="3"/>
-
-    <!-- Head and neck, pivoting -->
-    <g id="neckAssembly">
-      <path d="M0 0 C10 -24 30 -48 49 -56"
-            fill="none" stroke="#27664d" stroke-width="22"
-            stroke-linecap="round"/>
-
-      <path d="M9 -12 C19 -33 34 -48 50 -54"
-            fill="none" stroke="#8eae66" stroke-width="5"
-            stroke-linecap="round"/>
-
-      <ellipse cx="53" cy="-58" rx="25" ry="19"
-               fill="#277253" stroke="#174735" stroke-width="3"/>
-
-      <circle cx="61" cy="-63" r="4" fill="#f7e8b6"/>
-      <circle cx="62" cy="-63" r="2" fill="#241c14"/>
-
-      <path d="M75 -58 L100 -51 L76 -46 Z"
-            fill="#d6a64e" stroke="#78502c" stroke-width="2"/>
-
-      <path d="M42 -76 Q34 -93 29 -80
-               M53 -77 Q51 -97 48 -82
-               M63 -75 Q69 -93 69 -79"
-            fill="none" stroke="#27664d" stroke-width="4"
-            stroke-linecap="round"/>
-    </g>
-
-    <circle cx="560" cy="247" r="8" fill="#d6a64e"
-            stroke="#62452c" stroke-width="3"/>
-
-    <!-- Tail output crank -->
-    <g id="tailCrank">
-      <path d="M0 0 L-20 -35" stroke="#9d6135" stroke-width="8"
-            stroke-linecap="round"/>
-      <circle cx="0" cy="0" r="8" fill="#d6a64e"
-              stroke="#684627" stroke-width="2"/>
-    </g>
-
-    <!-- Head output crank -->
-    <g id="headCrank">
-      <path d="M0 0 L25 -30" stroke="#9d6135" stroke-width="8"
-            stroke-linecap="round"/>
-      <circle cx="0" cy="0" r="8" fill="#d6a64e"
-              stroke="#684627" stroke-width="2"/>
-    </g>
-
-    <!-- Cable route -->
-    <path id="cable" d=""
-          fill="none" stroke="#7b3f26"
-          stroke-width="5" stroke-linecap="round"
-          stroke-linejoin="round"/>
-
-    <!-- Cable highlights -->
-    <path id="cableHighlight" d=""
-          fill="none" stroke="#e3b77a"
-          stroke-width="1.5" stroke-linecap="round"
-          opacity=".9"/>
-
-    <!-- Small guide pulley details -->
-    <g>
-      <circle cx="350" cy="332" r="13" fill="#d6a64e"
-              stroke="#76502e" stroke-width="3"/>
-      <circle cx="350" cy="332" r="4" fill="#654326"/>
-      <circle cx="650" cy="332" r="13" fill="#d6a64e"
-              stroke="#76502e" stroke-width="3"/>
-      <circle cx="650" cy="332" r="4" fill="#654326"/>
-    </g>
-
-    <!-- Pendulum support bracket under platform -->
-    <path d="M460 325 V354 H540 V325"
-          fill="none" stroke="#79502e" stroke-width="10"
-          stroke-linejoin="round"/>
-    <path d="M500 354 V367" stroke="#63452d" stroke-width="9"/>
-
-    <!-- Pendulum -->
-    <g id="pendulum">
-      <path id="pendulumRod" d=""
-            stroke="#72502f" stroke-width="9"
-            stroke-linecap="round"/>
-
-      <path id="pendulumRodHighlight" d=""
-            stroke="#d9ad70" stroke-width="3"
-            stroke-linecap="round"/>
-
-      <!-- Moving pulley attached to pendulum -->
-      <g id="movingPulley">
-        <circle cx="0" cy="0" r="22" fill="#b97d3d"
-                stroke="#674323" stroke-width="4"/>
-        <circle cx="0" cy="0" r="15" fill="#e2b66e"
-                stroke="#7d542f" stroke-width="2"/>
-        <circle cx="0" cy="0" r="5" fill="#654326"/>
-        <path d="M-13 -13 L13 13 M13 -13 L-13 13"
-              stroke="#a36c39" stroke-width="2"/>
-      </g>
-
-      <!-- Pendulum bob -->
-      <g id="bob">
-        <circle cx="0" cy="0" r="35" fill="url(#wood)"
-                stroke="#684526" stroke-width="4"/>
-        <path d="M-20 -5 Q0 -27 20 -5"
-              fill="none" stroke="#f0d09c" stroke-width="4"/>
-        <circle cx="-10" cy="10" r="4" fill="#8d5c31"/>
-        <circle cx="10" cy="10" r="4" fill="#8d5c31"/>
-      </g>
-    </g>
-
-    <!-- Labels and direction -->
-    <text x="500" y="390" text-anchor="middle"
-          font-size="12" fill="#785632">PENDULUM PIVOT</text>
-
-    <text x="500" y="645" text-anchor="middle"
-          font-size="14" fill="#785632" font-weight="bold">
-      PENDULUM · BELOW THE PLATFORM
-    </text>
-
-    <text x="200" y="130" font-size="13" fill="#315d43"
-          font-weight="bold">TAIL OUTPUT</text>
-    <path d="M250 135 L340 205" stroke="#315d43"
-          stroke-width="1.5" stroke-dasharray="4 4"/>
-
-    <text x="700" y="130" font-size="13" fill="#315d43"
-          font-weight="bold">HEAD OUTPUT</text>
-    <path d="M700 140 L600 200" stroke="#315d43"
-          stroke-width="1.5" stroke-dasharray="4 4"/>
-
-    <text x="500" y="675" text-anchor="middle"
-          font-size="11" fill="#927653">
-      DRAG THE PENDULUM BOB TO SET IT IN MOTION
-    </text>
-  </svg>
-  </div>
-
-  <div class="readouts">
-    <div class="readout">
-      <small>Pendulum angle</small>
-      <strong id="angleValue">0.0°</strong>
-    </div>
-    <div class="readout">
-      <small>Head movement</small>
-      <strong id="headValue">Rest</strong>
-    </div>
-    <div class="readout">
-      <small>Tail movement</small>
-      <strong id="tailValue">Rest</strong>
-    </div>
+  <canvas id="scene" width="1000" height="650"></canvas>
+  <div class="legend">
+    <span><i class="dot" style="background:#245b78"></i>Pendulum magnet</span>
+    <span><i class="dot" style="background:#d66b35"></i>Attraction</span>
+    <span><i class="dot" style="background:#47745f"></i>Repulsion</span>
+    <span><i class="dot" style="background:#bd963d"></i>Connecting rods</span>
   </div>
 </section>
 
-<section class="explanation">
-  <article>
-    <h3>1. The pendulum</h3>
-    <p>When displaced, gravity pulls the bob back toward its equilibrium position. Its motion provides the input to our mechanism.</p>
-  </article>
+<aside class="panel">
+  <div class="panelhead">
+    <div class="eyebrow">02 / EXPERIMENT CONTROLS</div>
+    <h2>Change the conditions</h2>
+  </div>
 
-  <article>
-    <h3>2. The pulley and cord</h3>
-    <p>The moving pulley travels with the pendulum. As it moves sideways, the lengths of the two cord sections change. The cord transmits tension through the guide pulleys.</p>
-  </article>
+  <div class="controls">
+    <div class="buttons">
+      <button class="primary" id="release">Release pendulum</button>
+      <button id="reset">Reset</button>
+      <button id="pause">Pause</button>
+    </div>
 
-  <article>
-    <h3>3. The puppet</h3>
-    <p>The cord pulls two spring-return output arms. One operates the neck and the other the tail. Their movements are coordinated by the same cord.</p>
-  </article>
-</section>
+    <div class="control">
+      <div class="controlhead">
+        <label for="angle">Initial displacement</label>
+        <span class="value" id="angleValue">25°</span>
+      </div>
+      <input id="angle" type="range" min="5" max="45" value="25">
+      <div class="hint">The initial angle determines how far the pendulum is pulled before release.</div>
+    </div>
 
-<p class="note">
-  Educational kinematic model: the cable and output movements are visualised
-  using a simplified displacement relationship. Real mechanisms require
-  carefully designed pulley geometry, cord tension and return springs.
-</p>
+    <div class="control">
+      <div class="controlhead">
+        <label for="length">Pendulum length</label>
+        <span class="value" id="lengthValue">190 cm</span>
+      </div>
+      <input id="length" type="range" min="130" max="260" value="190">
+    </div>
+
+    <div class="control">
+      <div class="controlhead">
+        <label for="gap">Magnet separation</label>
+        <span class="value" id="gapValue">40 mm</span>
+      </div>
+      <input id="gap" type="range" min="15" max="100" value="40">
+    </div>
+
+    <div class="control">
+      <div class="controlhead">
+        <label for="spring">Spring stiffness</label>
+        <span class="value" id="springValue">55%</span>
+      </div>
+      <input id="spring" type="range" min="10" max="100" value="55">
+    </div>
+
+    <div class="control">
+      <div class="controlhead">
+        <label for="load">Puppet resistance</label>
+        <span class="value" id="loadValue">20%</span>
+      </div>
+      <input id="load" type="range" min="0" max="80" value="20">
+    </div>
+
+    <div class="toggle">
+      Attraction follower
+      <input id="attract" type="checkbox" checked>
+    </div>
+    <div class="toggle">
+      Repulsion follower
+      <input id="repel" type="checkbox" checked>
+    </div>
+    <div class="toggle">
+      Force indicators
+      <input id="forces" type="checkbox" checked>
+    </div>
+  </div>
+
+  <div class="panelhead">
+    <div class="eyebrow">03 / FOLLOW THE ENERGY</div>
+    <h2>Energy indicators</h2>
+  </div>
+
+  <div class="energy">
+    <div class="energycard">
+      <span>Gravitational</span>
+      <strong id="gNum">0.00</strong>
+      <div class="bar"><i id="gBar"></i></div>
+    </div>
+    <div class="energycard">
+      <span>Kinetic</span>
+      <strong id="kNum">0.00</strong>
+      <div class="bar"><i id="kBar"></i></div>
+    </div>
+    <div class="energycard">
+      <span>Spring</span>
+      <strong id="sNum">0.00</strong>
+      <div class="bar"><i id="sBar"></i></div>
+    </div>
+    <div class="energycard">
+      <span>Dissipated</span>
+      <strong id="dNum">0.00</strong>
+      <div class="bar"><i id="dBar"></i></div>
+    </div>
+  </div>
+
+  <div class="observation" id="observation">
+    <strong>Start here:</strong>
+    Release the pendulum and observe how its motion drives the two followers.
+    Then change the magnet separation.
+  </div>
+</aside>
+</div>
+
+<div class="bottom">
+  <section class="panel explanation">
+    <h3>How does the machine work?</h3>
+    <p>
+      A pendulum carries a permanent magnet. As it swings, its magnetic
+      field interacts with two follower magnets across an air gap.
+      One follower uses attraction and the other uses repulsion.
+    </p>
+    <p>
+      Each follower is mounted on a pivoted lever. Connecting rods
+      transmit the lever motion to the peacock's head and tail.
+      Return springs bring the mechanisms towards their resting positions.
+    </p>
+  </section>
+
+  <section class="panel explanation">
+    <h3>Investigate the physics</h3>
+    <ul>
+      <li>Can you move the peacock without touching its head or tail?</li>
+      <li>What happens when the magnet separation increases?</li>
+      <li>What changes when one follower is switched off?</li>
+      <li>Why does the pendulum eventually stop?</li>
+      <li>Where does the energy come from?</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <strong>Scientific note:</strong>
+  This is a conceptual educational simulation, not a validated engineering
+  model. Magnetic interaction is represented by a simplified force law.
+  Magnets do not create energy. The initial energy comes from displacing
+  the pendulum. Friction, air resistance and mechanical losses transfer
+  energy to the surroundings. The physical exhibit will require prototyping
+  and calibration.
+</footer>
 </main>
 
 <script>
-const svg = document.getElementById("scene");
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
 
-const pivot = { x: 500, y: 367 };
-const pendulumLength = 190;
-const pulleyFraction = 0.72;
+const $=id=>document.getElementById(id);
 
-let theta = 0;
-let omega = 0;
-let paused = false;
-let dragging = false;
-let cableVisible = true;
-let lastTime = performance.now();
+const S={
+  theta:0,omega:0,
+  head:0,headV:0,
+  tail:0,tailV:0,
+  running:false,paused:false,
+  loss:0,last:0
+};
 
-const gravity = 9.81;
-const damping = 0.22;
+const config=()=>({
+  angle:+$("angle").value*Math.PI/180,
+  length:+$("length").value/100,
+  gap:+$("gap").value,
+  spring:+$("spring").value/100,
+  load:+$("load").value/100,
+  attraction:$("attract").checked,
+  repulsion:$("repel").checked
+});
 
-// Convert the pendulum angle into a visual position.
-function pendulumPosition(fraction = 1) {
-  const L = pendulumLength * fraction;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 
-  return {
-    x: pivot.x + L * Math.sin(theta),
-    y: pivot.y + L * Math.cos(theta)
-  };
+function line(x1,y1,x2,y2,color,width=4){
+  ctx.beginPath();
+  ctx.moveTo(x1,y1);
+  ctx.lineTo(x2,y2);
+  ctx.strokeStyle=color;
+  ctx.lineWidth=width;
+  ctx.lineCap="round";
+  ctx.stroke();
 }
 
-// Map a point from browser coordinates to SVG coordinates.
-function pointerToSVG(event) {
-  const p = svg.createSVGPoint();
-  p.x = event.clientX;
-  p.y = event.clientY;
-
-  return p.matrixTransform(svg.getScreenCTM().inverse());
+function circle(x,y,r,color){
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle=color;
+  ctx.fill();
+  ctx.strokeStyle="#28383c";
+  ctx.lineWidth=2;
+  ctx.stroke();
 }
 
-// A simplified cord route through the guide holes and moving pulley.
-function cablePath(leftEnd, rightEnd, pulley) {
-  const leftHole = { x: 350, y: 312 };
-  const rightHole = { x: 650, y: 312 };
-
-  const radius = 18;
-
-  const p1 = { x: pulley.x - radius, y: pulley.y };
-  const p2 = { x: pulley.x + radius, y: pulley.y };
-
-  return [
-    `M ${leftEnd.x} ${leftEnd.y}`,
-    `L ${leftHole.x} ${leftHole.y}`,
-    `L ${leftHole.x} ${leftHole.y + 20}`,
-    `L ${p1.x} ${p1.y}`,
-    `Q ${pulley.x} ${pulley.y + 38} ${p2.x} ${p2.y}`,
-    `L ${rightHole.x} ${rightHole.y + 20}`,
-    `L ${rightHole.x} ${rightHole.y}`,
-    `L ${rightEnd.x} ${rightEnd.y}`
-  ].join(" ");
+function text(t,x,y,color="#53616a",size=13,align="left"){
+  ctx.fillStyle=color;
+  ctx.font=`bold ${size}px Arial`;
+  ctx.textAlign=align;
+  ctx.fillText(t,x,y);
 }
 
-// Draw the peacock feathers.
-function drawFeathers(spread) {
-  const group = document.getElementById("feathers");
-  group.innerHTML = "";
+function magnet(x,y,color,rotation=0){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rotation);
+  ctx.fillStyle=color;
+  ctx.fillRect(-24,-9,48,18);
+  ctx.strokeStyle="#28383c";
+  ctx.lineWidth=2;
+  ctx.strokeRect(-24,-9,48,18);
+  ctx.fillStyle="white";
+  ctx.font="bold 11px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("N", -12,4);
+  ctx.fillText("S", 12,4);
+  ctx.restore();
+}
 
-  const count = 9;
-  const minAngle = -55;
-  const maxAngle = 55;
-  const fanAngle = 15 + spread * 42;
+function arrow(x1,y1,x2,y2,color){
+  line(x1,y1,x2,y2,color,3);
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-11*Math.cos(a-.5),y2-11*Math.sin(a-.5));
+  ctx.lineTo(x2-11*Math.cos(a+.5),y2-11*Math.sin(a+.5));
+  ctx.closePath();
+  ctx.fillStyle=color;
+  ctx.fill();
+}
 
-  for (let i = 0; i < count; i++) {
-    const t = i / (count - 1);
-    const angle = -fanAngle + 2 * fanAngle * t - 90;
-    const rad = angle * Math.PI / 180;
+function peacock(head,tail){
+  ctx.save();
+  ctx.translate(500,300);
 
-    const x = Math.cos(rad);
-    const y = Math.sin(rad);
+  // Body
+  ctx.beginPath();
+  ctx.ellipse(0,0,78,32,0,0,Math.PI*2);
+  ctx.fillStyle="#287e76";
+  ctx.fill();
+  ctx.strokeStyle="#174b4a";
+  ctx.lineWidth=4;
+  ctx.stroke();
 
-    const endX = x * 115;
-    const endY = y * 115;
+  // Neck and head
+  ctx.save();
+  ctx.translate(-43,-10);
+  ctx.rotate(-.55+head);
 
-    const feather = document.createElementNS(
-      "http://www.w3.org/2000/svg", "g"
-    );
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(-35,-40,-43,-100);
+  ctx.strokeStyle="#287e76";
+  ctx.lineWidth=22;
+  ctx.stroke();
 
-    feather.setAttribute(
-      "transform",
-      `rotate(${angle + 90})`
-    );
+  circle(-43,-105,17,"#287e76");
 
-    feather.innerHTML = `
-      <path d="M0 0 Q-13 -48 -5 -112 Q0 -123 5 -112
-               Q13 -48 0 0"
-            fill="url(#feather)" stroke="#174735" stroke-width="2"/>
-      <ellipse cx="0" cy="-91" rx="6" ry="11"
-               fill="url(#eye)" stroke="#d6a64e" stroke-width="1.5"/>
-      <path d="M0 -12 L0 -110"
-            stroke="#b6a45e" stroke-width="1.5"/>
-    `;
+  ctx.beginPath();
+  ctx.moveTo(-57,-109);
+  ctx.lineTo(-82,-102);
+  ctx.lineTo(-57,-97);
+  ctx.closePath();
+  ctx.fillStyle="#d58b37";
+  ctx.fill();
 
-    group.appendChild(feather);
+  ctx.restore();
+
+  // Tail
+  ctx.save();
+  ctx.translate(65,-5);
+  ctx.rotate(tail);
+
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.quadraticCurveTo(75,-65,145,-110);
+  ctx.quadraticCurveTo(125,-20,0,20);
+  ctx.closePath();
+  ctx.fillStyle="#347d6c";
+  ctx.fill();
+  ctx.strokeStyle="#174b4a";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  for(let i=0;i<5;i++){
+    ctx.beginPath();
+    ctx.ellipse(112-i*9,-95+i*19,12,7,-.4,0,Math.PI*2);
+    ctx.fillStyle=i%2?"#d5ae53":"#27617a";
+    ctx.fill();
+    ctx.strokeStyle="#e7d8a4";
+    ctx.stroke();
   }
+  ctx.restore();
+
+  ctx.restore();
 }
 
-// Main visual update.
-function render() {
-  const bob = pendulumPosition(1);
-  const pulley = pendulumPosition(pulleyFraction);
+function draw(){
+  const c=config();
+  ctx.clearRect(0,0,1000,650);
+  ctx.fillStyle="#faf7ef";
+  ctx.fillRect(0,0,1000,650);
 
-  // Pendulum rod
-  const rod = `M ${pivot.x} ${pivot.y} L ${bob.x} ${bob.y}`;
-  document.getElementById("pendulumRod").setAttribute("d", rod);
-  document.getElementById("pendulumRodHighlight")
-    .setAttribute("d", rod);
+  // Construction support
+  ctx.fillStyle="#9b7852";
+  ctx.fillRect(465,48,70,15);
+  line(500,63,500,95,"#80664b",9);
+  circle(500,95,8,"#d5b46c");
 
-  // Moving pulley
-  document.getElementById("movingPulley")
-    .setAttribute("transform", `translate(${pulley.x} ${pulley.y})`);
+  // Platform
+  ctx.fillStyle="#a27c55";
+  ctx.fillRect(80,325,840,24);
+  line(110,349,110,385,"#80664b",8);
+  line(890,349,890,385,"#80664b",8);
 
-  // Bob
-  document.getElementById("bob")
-    .setAttribute("transform", `translate(${bob.x} ${bob.y})`);
+  // Pendulum
+  const L=c.length*210;
+  const bx=500+Math.sin(S.theta)*L;
+  const by=95+Math.cos(S.theta)*L;
 
-  // Normalised horizontal displacement.
-  const displacement = Math.sin(theta) / Math.sin(0.55);
-  const drive = Math.max(-1, Math.min(1, displacement));
+  line(500,95,bx,by,"#53636b",5);
+  circle(bx,by,12,"#d5b46c");
+  magnet(bx,by+22,"#245b78");
 
-  // Output response.
-  // Left displacement: head lowers, tail spreads.
-  // Right displacement: head rises, tail contracts.
-  const tailSpread = Math.max(0, Math.min(1, 0.5 - drive * 0.5));
-  const headAngle = drive * 20;
+  text("PENDULUM",520,135,"#245b78",12);
 
-  // Neck pivot
-  document.getElementById("neckAssembly")
-    .setAttribute("transform", `translate(560 247) rotate(${headAngle})`);
+  // Peacock body and outputs
+  peacock(S.head,S.tail);
 
-  // Tail fan
-  drawFeathers(tailSpread);
+  // Follower levers
+  const left={x:335,y:280};
+  const right={x:665,y:280};
 
-  // Output crank arms
-  const tailAngle = -20 - tailSpread * 32;
-  document.getElementById("tailCrank")
-    .setAttribute("transform", `translate(380 245) rotate(${tailAngle})`);
+  const lx=left.x-43*Math.cos(S.head);
+  const ly=left.y-43*Math.sin(S.head);
 
-  document.getElementById("headCrank")
-    .setAttribute("transform", `translate(560 247) rotate(${-headAngle})`);
+  const rx=right.x+43*Math.cos(S.tail);
+  const ry=right.y-43*Math.sin(S.tail);
 
-  // Cord endpoints attached to the output cranks.
-  const tailEnd = {
-    x: 380 - 20 * Math.sin(tailAngle * Math.PI / 180),
-    y: 245 + 35 * Math.cos(tailAngle * Math.PI / 180)
-  };
+  line(left.x,left.y,lx,ly,"#d66b35",8);
+  line(right.x,right.y,rx,ry,"#47745f",8);
 
-  const headEnd = {
-    x: 560 + 25 * Math.sin(-headAngle * Math.PI / 180),
-    y: 247 + 30 * Math.cos(-headAngle * Math.PI / 180)
-  };
+  circle(left.x,left.y,8,"#d66b35");
+  circle(right.x,right.y,8,"#47745f");
 
-  const path = cablePath(tailEnd, headEnd, pulley);
+  magnet(lx,ly,"#d66b35",-S.head);
+  magnet(rx,ry,"#47745f",S.tail);
 
-  document.getElementById("cable").setAttribute("d", path);
-  document.getElementById("cableHighlight").setAttribute("d", path);
+  // Connecting rods
+  line(lx,ly,450,300-S.head*30,"#bd963d",5);
+  line(rx,ry,555,300-S.tail*30,"#bd963d",5);
 
-  document.getElementById("cable").style.display =
-    cableVisible ? "block" : "none";
-  document.getElementById("cableHighlight").style.display =
-    cableVisible ? "block" : "none";
+  text("ATTRACTION",335,205,"#d66b35",13,"center");
+  text("REPULSION",665,205,"#47745f",13,"center");
+  text("HEAD LINK",430,275,"#9a772f",10,"center");
+  text("TAIL LINK",570,275,"#9a772f",10,"center");
 
-  // Readouts
-  document.getElementById("angleValue").textContent =
-    (theta * 180 / Math.PI).toFixed(1) + "°";
-
-  document.getElementById("headValue").textContent =
-    Math.abs(drive) < 0.08 ? "Rest" :
-    drive < 0 ? "Lowering" : "Rising";
-
-  document.getElementById("tailValue").textContent =
-    Math.abs(drive) < 0.08 ? "Rest" :
-    drive < 0 ? "Spreading" : "Contracting";
-}
-
-// Physics simulation: damped simple pendulum.
-function physicsStep(dt) {
-  if (dragging) return;
-
-  const acceleration =
-    -(gravity / (pendulumLength / 100)) * Math.sin(theta)
-    - damping * omega;
-
-  omega += acceleration * dt;
-  theta += omega * dt;
-
-  // Keep the simulation within a safe visual range.
-  theta = Math.max(-0.7, Math.min(0.7, theta));
-}
-
-function animate(now) {
-  const dt = Math.min((now - lastTime) / 1000, 0.03);
-  lastTime = now;
-
-  if (!paused) {
-    physicsStep(dt);
+  // Force indicators
+  if($("forces").checked){
+    if(c.attraction)
+      arrow(375,240,400,255,"#d66b35");
+    if(c.repulsion)
+      arrow(625,240,600,255,"#47745f");
   }
 
-  render();
-  requestAnimationFrame(animate);
+  // Information panel inside scene
+  ctx.fillStyle="#f0ebdf";
+  ctx.fillRect(90,460,820,130);
+  text("MAGNETIC COUPLING ACROSS AN AIR GAP",115,490,"#245b78",13);
+  text("Pendulum motion → magnetic interaction → follower lever",115,520,"#26343a",14);
+  text("→ connecting rod → peacock movement",115,544,"#26343a",14);
+  text("The pendulum magnet does not physically touch either follower.",115,570,"#657078",12);
 }
 
-// Mouse and touch interaction.
-function pointerDown(event) {
-  const p = pointerToSVG(event);
+function update(dt){
+  if(!S.running || S.paused)return;
 
-  const bob = pendulumPosition(1);
-  const distance = Math.hypot(p.x - bob.x, p.y - bob.y);
+  const c=config();
+  const g=9.81;
+  const L=c.length;
 
-  if (distance < 65) {
-    dragging = true;
-    omega = 0;
-    svg.setPointerCapture(event.pointerId);
-  }
+  // Pendulum equation with damping
+  const damping=.10+c.load*.18;
+  const acceleration=-(g/L)*Math.sin(S.theta)-damping*S.omega;
+
+  S.omega+=acceleration*dt;
+  S.theta+=S.omega*dt;
+
+  // Simplified distance-dependent magnetic response
+  const bx=Math.sin(S.theta)*L*2.1;
+  const by=Math.cos(S.theta)*L*2.1;
+
+  const distanceA=Math.hypot(bx+1.1,by+0.4);
+  const distanceR=Math.hypot(bx-1.1,by+0.4);
+
+  const gap=c.gap/1000;
+
+  const forceA=c.attraction
+    ? 0.025/Math.pow(distanceA+gap+.25,3):0;
+
+  const forceR=c.repulsion
+    ? 0.025/Math.pow(distanceR+gap+.25,3):0;
+
+  const targetA=clamp(forceA*1.5,0,.48);
+  const targetR=clamp(forceR*1.5,0,.48);
+
+  // Return spring and mechanical damping
+  const stiffness=2+c.spring*5;
+  const resistance=1.2+c.load*3;
+
+  const ah=stiffness*(targetA-S.head)-resistance*S.headV;
+  const at=stiffness*(targetR-S.tail)-resistance*S.tailV;
+
+  S.headV+=ah*dt;
+  S.head+=S.headV*dt;
+
+  S.tailV+=at*dt;
+  S.tail+=S.tailV*dt;
+
+  S.head=clamp(S.head,-.5,.5);
+  S.tail=clamp(S.tail,-.5,.5);
+
+  S.loss+=dt*(.001+Math.abs(S.omega)*.0015+c.load*.001);
 }
 
-function pointerMove(event) {
-  if (!dragging) return;
+function energy(){
+  const c=config();
+  const L=c.length;
+  const g=9.81;
 
-  const p = pointerToSVG(event);
+  const gravitational=g*L*(1-Math.cos(S.theta));
+  const kinetic=.5*L*L*S.omega*S.omega;
+  const elastic=.5*c.spring*3*(S.head*S.head+S.tail*S.tail);
+  const dissipated=S.loss;
 
-  theta = Math.atan2(
-    p.x - pivot.x,
-    p.y - pivot.y
+  const values=[
+    ["g",gravitational],
+    ["k",kinetic],
+    ["s",elastic],
+    ["d",dissipated]
+  ];
+
+  const max=Math.max(
+    gravitational+kinetic+elastic+dissipated,.001
   );
 
-  theta = Math.max(-0.7, Math.min(0.7, theta));
-  omega = 0;
-  render();
-}
-
-function pointerUp() {
-  dragging = false;
-}
-
-svg.addEventListener("pointerdown", pointerDown);
-svg.addEventListener("pointermove", pointerMove);
-svg.addEventListener("pointerup", pointerUp);
-svg.addEventListener("pointercancel", pointerUp);
-
-// Buttons.
-document.getElementById("pauseBtn").addEventListener("click", () => {
-  paused = !paused;
-  document.getElementById("pauseBtn").textContent =
-    paused ? "Resume" : "Pause";
-});
-
-document.getElementById("resetBtn").addEventListener("click", () => {
-  theta = 0;
-  omega = 0;
-  dragging = false;
-  paused = false;
-  document.getElementById("pauseBtn").textContent = "Pause";
-  render();
-});
-
-document.getElementById("stringBtn").addEventListener("click", () => {
-  cableVisible = !cableVisible;
-  document.getElementById("stringBtn").textContent =
-    cableVisible ? "Hide cable" : "Show cable";
-  render();
-});
-
-// Optional MediaPipe hand tracking.
-let cameraStream = null;
-let handCameraActive = false;
-let hands = null;
-let camera = null;
-
-async function enableHandControl() {
-  const status = document.getElementById("cameraStatus");
-  const panel = document.getElementById("cameraPanel");
-  const video = document.getElementById("cameraVideo");
-
-  if (handCameraActive) {
-    handCameraActive = false;
-
-    if (cameraStream) {
-      cameraStream.getTracks().forEach(track => track.stop());
-      cameraStream = null;
-    }
-
-    panel.style.display = "none";
-    document.getElementById("cameraBtn").textContent =
-      "Enable hand control";
-    return;
-  }
-
-  panel.style.display = "block";
-  status.textContent = "Requesting camera access…";
-
-  try {
-    const script = document.createElement("script");
-    script.src =
-      "https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js";
-    document.head.appendChild(script);
-
-    await new Promise((resolve, reject) => {
-      script.onload = resolve;
-      script.onerror = reject;
-    });
-
-    cameraStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: false
-    });
-
-    video.srcObject = cameraStream;
-    await video.play();
-
-    hands = new Hands({
-      locateFile: file =>
-        `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
-    });
-
-    hands.setOptions({
-      maxNumHands: 1,
-      modelComplexity: 0,
-      minDetectionConfidence: 0.6,
-      minTrackingConfidence: 0.6
-    });
-
-    hands.onResults(results => {
-      if (!handCameraActive) return;
-
-      const landmarks = results.multiHandLandmarks?.[0];
-      if (!landmarks) {
-        status.textContent = "Show one hand to the camera.";
-        return;
-      }
-
-      const thumb = landmarks[4];
-      const index = landmarks[8];
-
-      const pinchDistance = Math.hypot(
-        thumb.x - index.x,
-        thumb.y - index.y
-      );
-
-      if (pinchDistance < 0.075) {
-        const target = (0.5 - index.x) * 1.1;
-
-        theta = Math.max(-0.55, Math.min(0.55, target));
-        omega = 0;
-        dragging = true;
-
-        status.textContent = "Pinch detected — move your hand left or right.";
-      } else {
-        dragging = false;
-        status.textContent = "Pinch thumb and index finger to control.";
-      }
-    });
-
-    handCameraActive = true;
-    document.getElementById("cameraBtn").textContent =
-      "Disable hand control";
-
-    status.textContent = "Camera ready. Pinch thumb and index finger.";
-
-    async function detectFrame() {
-      if (!handCameraActive) return;
-
-      if (video.readyState >= 2) {
-        await hands.send({ image: video });
-      }
-
-      requestAnimationFrame(detectFrame);
-    }
-
-    detectFrame();
-
-  } catch (error) {
-    status.textContent =
-      "Camera unavailable. Try localhost or HTTPS, and allow camera access.";
-    console.error(error);
+  for(const [id,v] of values){
+    $(id+"Num").textContent=v.toFixed(2);
+    $(id+"Bar").style.width=clamp(v/max*100,0,100)+"%";
   }
 }
 
-document.getElementById("cameraBtn")
-  .addEventListener("click", enableHandControl);
+function loop(time){
+  if(!S.last)S.last=time;
+  const dt=Math.min((time-S.last)/1000,.025);
+  S.last=time;
 
-drawFeathers(0.5);
-render();
-requestAnimationFrame(animate);
+  update(dt);
+  draw();
+  energy();
+
+  requestAnimationFrame(loop);
+}
+
+function release(){
+  const c=config();
+
+  S.theta=c.angle;
+  S.omega=0;
+  S.head=0;
+  S.headV=0;
+  S.tail=0;
+  S.tailV=0;
+  S.loss=0;
+  S.running=true;
+  S.paused=false;
+
+  $("pause").textContent="Pause";
+
+  $("observation").innerHTML=
+    "<strong>Observe:</strong> The pendulum starts with gravitational potential energy. As it swings, magnetic interactions influence the follower mechanisms.";
+}
+
+function reset(){
+  Object.assign(S,{
+    theta:0,omega:0,head:0,headV:0,
+    tail:0,tailV:0,loss:0,
+    running:false,paused:false
+  });
+
+  $("pause").textContent="Pause";
+
+  $("observation").innerHTML=
+    "<strong>Try this:</strong> Release the pendulum and change the magnet separation.";
+}
+
+$("release").onclick=release;
+$("reset").onclick=reset;
+
+$("pause").onclick=()=>{
+  if(!S.running)return;
+  S.paused=!S.paused;
+  $("pause").textContent=S.paused?"Resume":"Pause";
+};
+
+const sliders={
+  angle:"°",length:" cm",gap:" mm",
+  spring:"%",load:"%"
+};
+
+for(const [id,suffix] of Object.entries(sliders)){
+  $(id).oninput=()=>{
+    $(id+"Value").textContent=$(id).value+suffix;
+  };
+}
+
+$("gap").oninput=()=>{
+  $("gapValue").textContent=$("gap").value+" mm";
+  $("observation").innerHTML=
+    "<strong>Experiment:</strong> Change the distance between the magnets. Compare the follower movement at different separations.";
+};
+
+$("attract").onchange=()=>{
+  $("observation").innerHTML=
+    "<strong>Experiment:</strong> Switch the attraction follower on and off. Observe the head linkage.";
+};
+
+$("repel").onchange=()=>{
+  $("observation").innerHTML=
+    "<strong>Experiment:</strong> Switch the repulsion follower on and off. Observe the tail linkage.";
+};
+
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
