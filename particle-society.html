@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a12">
+<title>DRAVYA — Particle Society</title>
+<style>
+:root{
+--bg:#050a12;--panel:#0c1726;--line:#20364e;
+--text:#edf4ff;--muted:#91a6bd;--blue:#55b9ff;
+--orange:#ff8b43;--green:#78e0b0;--red:#ff727c;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:
+radial-gradient(ellipse at 50% -10%,#173956 0,transparent 48%),
+#050a12;color:var(--text);
+font-family:Segoe UI,Arial,sans-serif;
+}
+button{font:inherit;cursor:pointer}
+#app{max-width:1400px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand{font-weight:900;letter-spacing:4px;font-size:14px}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:6px;letter-spacing:2px}
+.pill{border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:11px;color:var(--muted)}
+.pill b{color:white}
+.hero{margin:30px 0 22px}
+.eyebrow{color:var(--orange);font-size:10px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(36px,6vw,65px);margin:9px 0;letter-spacing:-3px}
+h1 span{color:var(--blue)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6;max-width:650px}
+button{border:1px solid var(--line);background:#14253a;color:white;padding:11px 15px;border-radius:5px;font-size:11px;font-weight:bold;letter-spacing:1px}
+button:hover{border-color:var(--blue)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.primary{background:var(--orange);border-color:var(--orange);color:#170c06}
+.layout{display:grid;grid-template-columns:1.65fr .8fr;gap:16px}
+.arena,.side,.collection{background:linear-gradient(145deg,#101e30,#080f19);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.arenahead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.label{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:bold}
+.round{font-size:11px;color:var(--orange);letter-spacing:2px}
+.field{padding:18px}
+.challenge{padding:19px;border:1px solid #315879;border-radius:7px;background:linear-gradient(110deg,#14304a,#0b1828)}
+.challenge .label{color:var(--blue)}
+.challenge h2{font-size:25px;margin:10px 0}
+.challenge p{font-size:12px;line-height:1.6;color:#b8c9dc}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:9px;padding:5px 8px;border:1px solid #35516e;color:#c6d8ea;border-radius:3px}
+.duel{display:grid;grid-template-columns:1fr 45px 1fr;gap:10px;align-items:center;margin:18px 0}
+.player{padding:13px;background:#080f19;border:1px solid var(--line);border-radius:6px;min-height:100px}
+.player.you{border-color:#9a5737}
+.player.ai{border-color:#315879}
+.playername{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.score{font-size:27px;font-weight:900;margin-top:9px}
+.score small{font-size:10px;color:var(--muted)}
+.played{font-size:10px;color:var(--muted);margin-top:5px}
+.vs{text-align:center;color:var(--orange);font-size:12px;font-weight:bold}
+.result{text-align:center;min-height:28px;font-size:11px;color:var(--muted);margin:8px}
+.handhead{display:flex;justify-content:space-between;margin:18px 0 10px}
+.hand{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.card{padding:0;text-align:left;min-width:0;background:linear-gradient(155deg,#172b43,#09111e);border:1px solid #2b4560;border-radius:7px;overflow:hidden;transition:.15s}
+.card:hover{transform:translateY(-4px)}
+.card.selected{border:2px solid var(--orange);transform:translateY(-4px)}
+.cardband{height:5px;background:var(--c)}
+.cardbody{padding:10px}
+.type{font-size:8px;letter-spacing:2px;color:var(--c);font-weight:bold}
+.symbol{height:52px;display:grid;place-items:center;font-size:36px;color:var(--c);font-weight:300;text-shadow:0 0 20px var(--c)}
+.name{font-size:12px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{font-size:9px;color:var(--muted);height:25px;margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.stats span{font-size:8px;color:var(--muted)}
+.stats b{display:block;color:white;font-size:9px;margin-top:3px}
+.selecthint{font-size:10px;color:var(--muted);line-height:1.6;margin:12px 0}
+.actionrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.side{padding:17px}
+.log{display:flex;flex-direction:column;gap:10px;max-height:270px;overflow:auto}
+.logitem{font-size:11px;color:#b8c9dc;line-height:1.5;border-left:2px solid #315879;padding-left:10px}
+.logitem.good{border-color:var(--green)}
+.logitem.bad{border-color:var(--red)}
+.logitem.event{border-color:var(--orange)}
+.divider{height:1px;background:var(--line);margin:18px 0}
+.note{font-size:12px;line-height:1.65;color:#b8c9dc}
+.note b{color:#ffd27a}
+.progress{height:6px;background:#1a2a3c;border-radius:20px;margin:12px 0;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange))}
+.progressmeta{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}
+.collection{padding:17px;margin-top:16px}
+.collectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.archive{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.mini{background:#091321;border:1px solid var(--line);border-radius:5px;text-align:center;padding:8px 3px;min-width:0}
+.mini .symbol{height:32px;font-size:22px}
+.mini b{font-size:8px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini small{font-size:8px;color:var(--muted)}
+.mini.locked{opacity:.3}
+footer{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:9px;color:#6c829a;letter-spacing:2px}
+.modalback{position:fixed;inset:0;background:#02060be8;display:none;place-items:center;padding:15px;z-index:5}
+.modalback.show{display:grid}
+.modal{width:min(540px,100%);padding:24px;background:#101d2e;border:1px solid #34516d;border-radius:9px}
+.modal h2{font-size:28px;margin:10px 0}
+.modal p{font-size:13px;line-height:1.7;color:#b8c9dc}
+.modalstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modalstats div{padding:12px;background:#17273a}
+.modalstats b{display:block;font-size:20px}
+.modalstats small{font-size:9px;color:var(--muted)}
+.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.archive{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:550px){
+#app{padding:12px}.hand{grid-template-columns:repeat(2,1fr)}
+.archive{grid-template-columns:repeat(4,1fr)}
+.duel{grid-template-columns:1fr 30px 1fr}
+.field{padding:12px}.challenge{padding:14px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="brand">DRAVYA LABORATORIES<small>OBSERVE · DISTURB · CREATE</small></div>
+ <div class="pill">RESEARCH POINTS <b id="rp">0</b></div>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">PARTICLE SOCIETY / GENESIS PROTOCOL</div>
+ <h1>FIELD <span>STATE</span></h1>
+ <div class="subtitle">A particle strategy game. Read the field, select a physically compatible particle, and resolve the interaction. The arena rewards physics, not just bigger numbers.</div>
+ <div style="display:flex;gap:8px;margin-top:15px;flex-wrap:wrap">
+  <button id="rulesBtn">HOW TO PLAY</button>
+  <button class="primary" id="newBtn">NEW MATCH ↗</button>
+ </div>
+</section>
+
+<main class="layout">
+<section class="arena">
+ <div class="arenahead">
+  <span class="label">INTERACTION ARENA / SECTOR 01</span>
+  <span class="round" id="round">ROUND 01 / 05</span>
+ </div>
+ <div class="field">
+  <div class="challenge">
+   <div class="label" id="kind">INTERACTION CHANNEL</div>
+   <h2 id="title">Electromagnetic coupling</h2>
+   <p id="description"></p>
+   <div class="tags" id="tags"></div>
+  </div>
+
+  <div class="duel">
+   <div class="player you">
+    <div class="playername">YOU / FIELD OPERATOR</div>
+    <div class="score" id="ys">0 <small>POINTS</small></div>
+    <div class="played" id="yp">Awaiting selection</div>
+   </div>
+   <div class="vs">VS</div>
+   <div class="player ai">
+    <div class="playername">OPPOSITION / AI</div>
+    <div class="score" id="as">0 <small>POINTS</small></div>
+    <div class="played" id="ap">Signal concealed</div>
+   </div>
+  </div>
+
+  <div class="result" id="result">Choose a particle card to resolve the field condition.</div>
+
+  <div class="handhead">
+   <span class="label">YOUR AVAILABLE PARTICLES</span>
+   <span class="label" id="handcount">4 CARDS</span>
+  </div>
+  <div class="hand" id="hand"></div>
+  <div class="selecthint" id="hint">Select a particle and inspect its physical properties.</div>
+  <div class="actionrow">
+   <span class="label" id="status">FIVE FIELD CONDITIONS / ONE MATCH</span>
+   <button class="primary" id="play" disabled>COMMIT PARTICLE</button>
+  </div>
+ </div>
+</section>
+
+<aside class="side">
+ <div class="label" style="margin-bottom:14px">FIELD TELEMETRY / MATCH LOG</div>
+ <div class="log" id="log"></div>
+ <div class="divider"></div>
+ <div class="label">RESEARCH OBJECTIVE</div>
+ <p class="note" id="objective">Win the match by responding correctly to the interaction conditions.</p>
+ <div class="progress"><i id="bar"></i></div>
+ <div class="progressmeta"><span>MATCH PROGRESS</span><span id="progressText">0 / 5</span></div>
+ <div class="divider"></div>
+ <div class="label">SCIENTIFIC NOTE</div>
+ <p class="note" id="science">The game uses simplified interaction compatibility rules based on Standard Model particle properties.</p>
+</aside>
+</main>
+
+<section class="collection">
+ <div class="collectionhead">
+  <div><div class="label">YOUR PARTICLE ARCHIVE</div><div class="note" style="font-size:10px">Win matches to expand your collection.</div></div>
+  <div class="pill">UNLOCKED <b id="owned">4/16</b></div>
+ </div>
+ <div class="archive" id="archive"></div>
+</section>
+
+<footer>
+ <span>DRAVYA / PARTICLE SOCIETY</span>
+ <span>FIELD STATE · V1.0</span>
+ <span>PHYSICS IS THE PLAYING FIELD</span>
+</footer>
+</div>
+
+<div class="modalback" id="modal">
+ <div class="modal">
+  <div class="eyebrow" id="modalEyebrow">FIELD REPORT</div>
+  <h2 id="modalTitle">Match complete</h2>
+  <p id="modalBody"></p>
+  <div class="modalstats" id="modalStats"></div>
+  <div class="modalactions">
+   <button id="closeModal">CLOSE</button>
+   <button class="primary" id="modalNew">NEXT MATCH ↗</button>
+  </div>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const particles=[
+{id:"electron",name:"Electron",symbol:"e⁻",type:"Lepton",mass:"0.511 MeV",spin:"½",charge:-1,em:true,weak:true,strong:false,colour:false,mediator:false,stable:true,color:"#55b9ff",unlock:0,note:"A stable charged lepton. It couples to electromagnetism and participates in weak interactions."},
+{id:"photon",name:"Photon",symbol:"γ",type:"Gauge boson",mass:"0",spin:"1",charge:0,em:false,weak:false,strong:false,colour:false,mediator:true,emMediator:true,stable:true,color:"#ffd27a",unlock:0,note:"The massless gauge boson of electromagnetism."},
+{id:"up",name:"Up quark",symbol:"u",type:"Quark",mass:"≈2.2 MeV",spin:"½",charge:2/3,em:true,weak:true,strong:true,colour:true,mediator:false,stable:false,color:"#ff8b43",unlock:0,note:"An up-type quark with charge +2/3 e. Quarks carry colour charge."},
+{id:"down",name:"Down quark",symbol:"d",type:"Quark",mass:"≈4.7 MeV",spin:"½",charge:-1/3,em:true,weak:true,strong:true,colour:true,mediator:false,stable:false,color:"#b88aff",unlock:0,note:"A down-type quark with charge −1/3 e. It participates in all three gauge interactions."},
+{id:"gluon",name:"Gluon",symbol:"g",type:"Gauge boson",mass:"0",spin:"1",charge:0,em:false,weak:false,strong:true,colour:true,mediator:true,stable:true,color:"#78e0b0",unlock:1,note:"The gauge boson of quantum chromodynamics. Gluons carry colour charge."},
+{id:"muon",name:"Muon",symbol:"μ⁻",type:"Lepton",mass:"105.66 MeV",spin:"½",charge:-1,em:true,weak:true,strong:false,colour:false,mediator:false,stable:false,color:"#68cfff",unlock:1,note:"A heavier charged lepton. It decays through the weak interaction."},
+{id:"neutrino",name:"Electron neutrino",symbol:"νₑ",type:"Lepton",mass:"<1 eV",spin:"½",charge:0,em:false,weak:true,strong:false,colour:false,mediator:false,stable:true,color:"#b2e7a1",unlock:1,note:"Electrically neutral and colourless. It participates in weak interactions."},
+{id:"wplus",name:"W⁺ boson",symbol:"W⁺",type:"Gauge boson",mass:"80.38 GeV",spin:"1",charge:1,em:true,weak:true,strong:false,colour:false,mediator:true,stable:false,color:"#ff9a69",unlock:2,note:"A charged weak gauge boson mediating charged-current weak processes."},
+{id:"zboson",name:"Z boson",symbol:"Z⁰",type:"Gauge boson",mass:"91.19 GeV",spin:"1",charge:0,em:false,weak:true,strong:false,colour:false,mediator:true,stable:false,color:"#d2a4ff",unlock:2,note:"The neutral weak gauge boson, mediating neutral-current processes."},
+{id:"higgs",name:"Higgs boson",symbol:"H⁰",type:"Scalar boson",mass:"125.25 GeV",spin:"0",charge:0,em:false,weak:true,strong:false,colour:false,mediator:false,stable:false,color:"#ffd27a",unlock:3,note:"The scalar excitation of the Higgs field. It has spin zero."},
+{id:"tau",name:"Tau",symbol:"τ⁻",type:"Lepton",mass:"1776.86 MeV",spin:"½",charge:-1,em:true,weak:true,strong:false,colour:false,mediator:false,stable:false,color:"#ff78a8",unlock:3,note:"The heaviest charged lepton. It decays through the weak interaction."},
+{id:"strange",name:"Strange quark",symbol:"s",type:"Quark",mass:"≈93 MeV",spin:"½",charge:-1/3,em:true,weak:true,strong:true,colour:true,mediator:false,stable:false,color:"#c18aff",unlock:4,note:"A down-type quark carrying colour charge."},
+{id:"charm",name:"Charm quark",symbol:"c",type:"Quark",mass:"≈1.27 GeV",spin:"½",charge:2/3,em:true,weak:true,strong:true,colour:true,mediator:false,stable:false,color:"#ffad62",unlock:4,note:"An up-type quark participating in strong, electromagnetic and weak interactions."},
+{id:"proton",name:"Proton",symbol:"p",type:"Baryon",mass:"938.27 MeV",spin:"½",charge:1,em:true,weak:true,strong:true,colour:false,mediator:false,stable:true,color:"#ff9868",unlock:5,note:"A colour-neutral baryon composed of uud quarks."},
+{id:"neutron",name:"Neutron",symbol:"n",type:"Baryon",mass:"939.57 MeV",spin:"½",charge:0,em:false,weak:true,strong:true,colour:false,mediator:false,stable:false,color:"#91aaff",unlock:5,note:"A colour-neutral baryon composed of udd quarks. A free neutron beta-decays."}
+];
+
+const challenges=[
+{id:"em",kind:"INTERACTION CHANNEL",title:"Electromagnetic coupling",description:"Select a particle that couples directly to the electromagnetic field, or the photon that mediates it.",tags:["Electric charge","Photon mediation"],note:"Charged particles couple to photons. The photon is the gauge boson of electromagnetism.",},
+{id:"strong",kind:"INTERACTION CHANNEL",title:"Strong interaction / QCD",description:"Select a fundamental colour-charged quark or gluon. This challenge focuses on QCD colour carriers.",tags:["Colour charge","Quark / gluon"],note:"Quarks and gluons carry colour charge. Colour-neutral hadrons can still experience residual strong interactions."},
+{id:"weak",kind:"INTERACTION CHANNEL",title:"Weak interaction",description:"Select a particle that participates in weak processes, or a W/Z weak gauge boson.",tags:["Weak process","W / Z mediation"],note:"Quarks and leptons participate in weak interactions. W and Z bosons mediate charged- and neutral-current processes."},
+{id:"fermion",kind:"QUANTUM CLASS",title:"Fermion sector",description:"Select a matter fermion with half-integer spin.",tags:["Half-integer spin","Matter field"],note:"Fermions have half-integer spin and obey Fermi–Dirac statistics."},
+{id:"boson",kind:"QUANTUM CLASS",title:"Boson sector",description:"Select an integer-spin boson. Gauge bosons have spin 1; the Higgs has spin 0.",tags:["Integer spin","Bosonic field"],note:"Bosons have integer spin. Photon and gluon have spin 1; Higgs has spin 0."},
+{id:"neutral",kind:"QUANTUM NUMBER",title:"Electrically neutral",description:"Select a particle with zero electric charge. Neutral does not mean interaction-free.",tags:["Q = 0","Check other forces"],note:"Electric neutrality only means zero electric charge. Neutrinos, gluons and neutrons can still interact."},
+{id:"charged",kind:"QUANTUM NUMBER",title:"Non-zero electric charge",description:"Select a particle with non-zero electric charge.",tags:["Q ≠ 0","Electromagnetic coupling"],note:"Quarks have fractional electric charges. W⁺ has charge +1e."},
+{id:"mediator",kind:"ROLE IDENTIFICATION",title:"Gauge boson",description:"Select a gauge boson that mediates a Standard Model gauge interaction.",tags:["Gauge boson","Interaction carrier"],note:"Photon, gluons, W and Z are gauge bosons. The Higgs is a scalar boson, not a gauge boson."}
+];
+
+const starter=["electron","photon","up","down"];
+const state={
+owned:new Set(starter),rp:0,wins:0,round:0,you:0,ai:0,
+hand:[],selected:null,challenge:null,played:false,done:false,log:[]
+};
+const $=id=>document.getElementById(id);
+const get=id=>particles.find(p=>p.id===id);
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+const owned=()=>particles.filter(p=>state.owned.has(p.id));
+
+function charge(q){
+ if(q===0)return "0";
+ if(q===1)return "+1e";
+ if(q===-1)return "−1e";
+ return (q>0?"+":"−")+Math.abs(q*3)+"/3 e";
+}
+
+function score(p,c){
+ switch(c.id){
+ case "em":return p.em?2:p.emMediator?3:0;
+ case "strong":return p.colour?3:0;
+ case "weak":return p.weak?2:0;
+ case "fermion":return p.spin==="½"?3:0;
+ case "boson":return p.spin==="0"||p.spin==="1"?3:0;
+ case "neutral":return p.charge===0?2:0;
+ case "charged":return p.charge!==0?2:0;
+ case "mediator":return p.mediator?3:0;
+ }
+ return 0;
+}
+
+function explanation(p,c){
+ switch(c.id){
+ case "em":return p.emMediator?"Photon mediates electromagnetic interactions.":p.em?"This particle has electromagnetic coupling.":"No direct electromagnetic coupling in this challenge.";
+ case "strong":return p.colour?(p.id==="gluon"?"Gluons carry colour charge and mediate QCD.":"Quarks carry colour charge and participate in QCD."):"This particle does not carry fundamental colour charge.";
+ case "weak":return p.weak?"This particle participates in weak processes.":"Not a weak-interaction participant in this model.";
+ case "fermion":return p.spin==="½"?"Half-integer spin: fermion.":"Integer spin: not a fermion.";
+ case "boson":return p.spin!=="½"?"Integer spin: boson.":"Half-integer spin: fermion.";
+ case "neutral":return p.charge===0?"Electric charge is zero.":"Electric charge is non-zero.";
+ case "charged":return p.charge!==0?"Electric charge is non-zero.":"Electric charge is zero.";
+ case "mediator":return p.mediator?"This is a gauge boson.":"This is not a gauge boson.";
+ }
+}
+
+function log(html,cls=""){
+ state.log.unshift({html,cls});
+ state.log=state.log.slice(0,12);
+ $("log").innerHTML=state.log.map(x=>`<div class="logitem ${x.cls}">${x.html}</div>`).join("");
+}
+
+function renderHand(){
+ $("hand").innerHTML=state.hand.map(id=>{
+ const p=get(id);
+ return `<button class="card ${state.selected===id?"selected":""}" data-id="${id}" style="--c:${p.color}" ${state.played||state.done?"disabled":""}>
+ <div class="cardband"></div><div class="cardbody">
+ <div class="type">${p.type}</div>
+ <div class="symbol">${p.symbol}</div>
+ <div class="name">${p.name}</div>
+ <div class="desc">${p.type==="Quark"?"Fundamental matter particle":p.type}</div>
+ <div class="stats">
+ <span>MASS<b>${p.mass}</b></span><span>SPIN<b>${p.spin}</b></span>
+ <span>CHARGE<b>${charge(p.charge)}</b></span><span>STATUS<b>${p.stable?"Stable":"Unstable"}</b></span>
+ </div></div></button>`;
+ }).join("");
+ document.querySelectorAll(".card").forEach(b=>b.onclick=()=>select(b.dataset.id));
+ $("handcount").textContent=state.hand.length+" CARDS / SELECT ONE";
+}
+
+function renderArchive(){
+ $("owned").textContent=state.owned.size+"/"+particles.length;
+ $("archive").innerHTML=particles.map(p=>state.owned.has(p.id)?
+ `<div class="mini" style="border-color:${p.color}66"><div class="symbol" style="--c:${p.color}">${p.symbol}</div><b>${p.name}</b><small>${p.type}</small></div>`:
+ `<div class="mini locked"><div class="symbol">?</div><b>Unknown</b><small>Locked</small></div>`).join("");
+}
+
+function progress(){
+ const n=state.round+(state.played?1:0);
+ $("bar").style.width=Math.min(100,n*20)+"%";
+ $("progressText").textContent=Math.min(5,n)+" / 5";
+}
+
+function chooseChallenge(){
+ state.challenge=shuffle(challenges)[0];
+ const c=state.challenge;
+ $("kind").textContent=c.kind;
+ $("title").textContent=c.title;
+ $("description").textContent=c.description;
+ $("tags").innerHTML=c.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+ $("science").textContent=c.note;
+ $("round").textContent="ROUND "+String(state.round+1).padStart(2,"0")+" / 05";
+ state.selected=null;
+ state.played=false;
+ $("play").disabled=true;
+ $("play").textContent="COMMIT PARTICLE";
+ $("yp").textContent="Awaiting selection";
+ $("ap").textContent="Signal concealed";
+ $("result").textContent="Choose one particle card to resolve the field condition.";
+ $("hint").textContent="Select a card, inspect its physical properties, then commit your choice.";
+ renderHand();
+}
+
+function drawHand(){
+ const pool=shuffle(owned());
+ state.hand=pool.slice(0,Math.min(4,pool.length)).map(p=>p.id);
+}
+
+function select(id){
+ if(state.played||state.done)return;
+ state.selected=id;
+ const p=get(id);
+ $("hint").innerHTML=`<b style="color:${p.color}">${p.name}</b> — ${p.note}`;
+ $("play").disabled=false;
+ renderHand();
+}
+
+function aiChoice(c){
+ const pool=owned().map(p=>({p,s:score(p,c),r:Math.random()}));
+ pool.sort((a,b)=>b.s-a.s);
+ const top=pool.slice(0,Math.min(3,pool.length));
+ return (Math.random()<.78?top[0]:top[Math.floor(Math.random()*top.length)]).p;
+}
+
+function start(){
+ state.round=0;state.you=0;state.ai=0;
+ state.selected=null;state.played=false;state.done=false;state.log=[];
+ $("ys").innerHTML='0 <small>POINTS</small>';
+ $("as").innerHTML='0 <small>POINTS</small>';
+ $("objective").textContent="Win the match by responding to the interaction conditions.";
+ $("status").textContent="FIVE FIELD CONDITIONS / ONE MATCH";
+ drawHand();chooseChallenge();
+ log("<b>System online.</b><br>New five-round match initialized.","event");
+ progress();renderArchive();
+}
+
+function play(){
+ if(!state.selected||state.played||state.done)return;
+ state.played=true;
+ const you=get(state.selected);
+ const ai=aiChoice(state.challenge);
+ const c=state.challenge;
+ const ys=score(you,c),as=score(ai,c);
+ let outcome="draw";
+ if(ys>as){state.you++;outcome="win";}
+ if(as>ys){state.ai++;outcome="loss";}
+ $("ys").innerHTML=state.you+' <small>POINTS</small>';
+ $("as").innerHTML=state.ai+' <small>POINTS</small>';
+ $("yp").textContent=you.symbol+" "+you.name+" · score "+ys;
+ $("ap").textContent=ai.symbol+" "+ai.name+" · score "+as;
+ $("result").innerHTML=outcome==="win"?"<b style='color:var(--green)'>FIELD ADVANTAGE — YOU</b>":outcome==="loss"?"<b style='color:var(--red)'>FIELD ADVANTAGE — AI</b>":"EQUAL COUPLING — DRAW";
+ log(`<b>${c.title}</b><br>You: ${you.name} (${ys}) · AI: ${ai.name} (${as})`,outcome==="win"?"good":outcome==="loss"?"bad":"event");
+ log(`<b>Physics:</b> ${explanation(you,c)}`);
+ $("hint").textContent="Your particle: "+explanation(you,c)+" Opponent: "+explanation(ai,c);
+ $("play").textContent=state.round===4?"RESOLVE MATCH":"NEXT FIELD →";
+ $("play").disabled=false;
+ progress();
+}
+
+function advance(){
+ if(!state.played)return;
+ if(state.round<4){
+ state.round++;
+ drawHand();
+ chooseChallenge();
+ progress();
+ }else finish();
+}
+
+function finish(){
+ state.done=true;
+ const won=state.you>state.ai;
+ const reward=won?30:state.you===state.ai?15:8;
+ state.rp+=reward;
+ if(won)state.wins++;
+ let unlocked=null;
+ if(won){
+ const candidates=particles.filter(p=>!state.owned.has(p.id)&&p.unlock<=state.wins);
+ if(candidates.length){
+ unlocked=candidates.sort((a,b)=>a.unlock-b.unlock)[0];
+ state.owned.add(unlocked.id);
+ }
+ }
+ $("rp").textContent=state.rp;
+ $("objective").innerHTML=won?"<b>Victory recorded.</b> You earned "+reward+" research points.":"Match complete. You earned "+reward+" research points.";
+ $("modalEyebrow").textContent=won?"FIELD REPORT / VICTORY":"FIELD REPORT / MATCH COMPLETE";
+ $("modalTitle").textContent=won?"You controlled the field.":state.you===state.ai?"A balanced interaction.":"The field favoured the opposition.";
+ $("modalBody").innerHTML=`Final score: <b>${state.you} — ${state.ai}</b>.<br>${won?"You demonstrated stronger compatibility with the five interaction conditions.":"Review the scientific notes and adapt your particle choices."}${unlocked?`<br><br><b style="color:${unlocked.color}">NEW PARTICLE UNLOCKED: ${unlocked.name} (${unlocked.symbol})</b><br>Added to your archive!`:""}<br><br>Research points are a game progression system, not a physical quantity.`;
+ $("modalStats").innerHTML=`<div><b>${state.you}</b><small>YOUR ROUNDS</small></div><div><b>${state.ai}</b><small>AI ROUNDS</small></div><div><b>+${reward}</b><small>RESEARCH POINTS</small></div>`;
+ $("modal").classList.add("show");
+ $("rp").textContent=state.rp;
+ $("play").textContent="MATCH COMPLETE";
+ $("play").disabled=true;
+ $("status").textContent=won?"VICTORY RECORDED":"MATCH RECORDED";
+ log(`<b>Match complete.</b> ${won?"Victory.":"No victory this time."} +${reward} research points.`,won?"good":"event");
+ renderArchive();progress();
+}
+
+function rules(){
+ $("modalEyebrow").textContent="FIELD MANUAL / RULES";
+ $("modalTitle").textContent="How to play FIELD STATE";
+ $("modalBody").innerHTML=`
+ <b>1. Read the field condition.</b> Each round asks for a particle compatible with an interaction, quantum class or quantum number.<br><br>
+ <b>2. Select one card.</b> Inspect its mass, spin, charge and classification.<br><br>
+ <b>3. Commit.</b> The AI reveals its particle. Both receive a compatibility score. The higher score wins the round; ties are draws.<br><br>
+ <b>4. Win matches.</b> Victories earn research points and unlock particles.<br><br>
+ <b>Scientific note:</b> Compatibility scores are game rules, not measured particle strengths. The strong-interaction challenge tests fundamental colour-charged QCD carriers. Colour-neutral hadrons can still experience residual strong interactions.`;
+ $("modalStats").innerHTML=`<div><b>5</b><small>ROUNDS</small></div><div><b>1</b><small>CARD / TURN</small></div><div><b>16</b><small>PARTICLES</small></div>`;
+ $("modal").classList.add("show");
+ $("modalNew").textContent="START MATCH ↗";
+}
+
+$("play").onclick=()=>state.played?advance():play();
+$("newBtn").onclick=()=>{if(!state.done&&state.round>0&&!confirm("Start a new match? Current match progress will be lost."))return;start();};
+$("rulesBtn").onclick=rules;
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("modalNew").onclick=()=>{$("modal").classList.remove("show");start();};
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show");};
+
+start();
+</script>
+</body>
+</html>
