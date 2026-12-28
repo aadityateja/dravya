@@ -4,183 +4,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARCHER LAB — DRAVYA</title>
+<title>ARCHER LAB | Depth Archery</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#07101b;color:#edf4ff;
- font-family:Arial,sans-serif;
+html,body{
+ margin:0;width:100%;height:100%;overflow:hidden;
+ background:#07101b;color:white;
+ font-family:Arial,sans-serif
 }
-header{
- padding:18px 5%;border-bottom:1px solid #34485d;
+#game{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block
+}
+#camera{
+ position:absolute;width:1px;height:1px;
+ opacity:0;pointer-events:none
+}
+.hud{
+ position:absolute;inset:0;pointer-events:none
+}
+.top{
+ position:absolute;top:20px;left:24px;right:24px;
  display:flex;justify-content:space-between;align-items:center
 }
-.logo{font-size:21px;letter-spacing:5px;font-weight:bold}
-.logo span{color:#f2a64b}
-.status{font-size:11px;color:#91a9c1;letter-spacing:2px}
-main{max-width:1500px;margin:auto;padding:24px}
-h1{font-size:clamp(27px,4vw,43px);margin:0 0 8px}
-.intro p{color:#91a9c1;line-height:1.6}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}
-.stage{
- position:relative;aspect-ratio:16/10;
- background:#101e30;border:1px solid #34485d;
- border-radius:12px;overflow:hidden
+.logo{
+ font-size:18px;letter-spacing:5px;font-weight:bold;
+ text-shadow:0 2px 8px #000
 }
-#video,#game{
- position:absolute;inset:0;width:100%;height:100%;
- object-fit:cover
+.logo span{color:#f3ac55}
+.top-right{display:flex;gap:10px;align-items:center}
+.pill{
+ background:#081523c9;border:1px solid #647d9480;
+ padding:10px 14px;border-radius:5px;
+ font-size:11px;letter-spacing:1px
 }
-#video{transform:scaleX(-1)}
-#game{pointer-events:none}
-.tag{
- position:absolute;top:14px;left:14px;
- background:#07101bdd;padding:9px 12px;
- font-size:11px;letter-spacing:2px;border-radius:4px
-}
-#status{
- position:absolute;bottom:14px;left:14px;
- background:#07101ddd;padding:9px;font-size:11px
+.bottom{
+ position:absolute;bottom:22px;left:24px;right:24px;
+ display:flex;justify-content:space-between;align-items:end;
+ gap:20px
 }
 .panel{
- background:#101e30;border:1px solid #34485d;
- border-radius:10px;padding:18px
+ background:#081523d9;border:1px solid #6a81975c;
+ padding:13px 17px;border-radius:7px;
+ backdrop-filter:blur(5px)
 }
-.panel h3{color:#f2a64b;font-size:12px;letter-spacing:2px}
-.metric{padding:13px 0;border-bottom:1px solid #2b4055}
-.metric:last-child{border:0}
-.name{font-size:10px;color:#91a9c1;letter-spacing:1.5px;margin-bottom:7px}
-.value{font-size:27px;font-weight:bold}
-.unit{font-size:11px;color:#91a9c1}
-.meter{height:7px;background:#293c50;border-radius:10px;margin-top:9px;overflow:hidden}
-.fill{height:100%;width:0%;background:#f2a64b}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.label{
+ font-size:9px;color:#9db4c8;letter-spacing:2px;
+ margin-bottom:7px
+}
+.value{font-size:23px;font-weight:bold}
+.small{font-size:11px;color:#a8bdd0}
+.energybar{
+ width:190px;height:7px;background:#34475a;
+ margin-top:10px;border-radius:10px;overflow:hidden
+}
+.energyfill{
+ width:0;height:100%;background:#f1a64b;
+ transition:width .08s
+}
+.controls{
+ position:absolute;top:72px;right:24px;
+ display:flex;gap:8px;pointer-events:auto
+}
 button{
- background:#f2a64b;color:#111d29;border:0;
- padding:13px 18px;font-weight:bold;letter-spacing:1px;
- border-radius:4px;cursor:pointer
+ border:1px solid #e6ad65;
+ background:#081523d9;color:#f3bd7c;
+ padding:10px 14px;border-radius:4px;
+ cursor:pointer;font-size:10px;letter-spacing:1px
 }
-button.secondary{background:transparent;color:#f2a64b;border:1px solid #f2a64b}
-button:disabled{opacity:.4;cursor:not-allowed}
-.instructions{
- background:#101e30;border:1px solid #34485d;
- border-radius:10px;padding:18px;margin-top:20px;
- color:#9bb1c9;font-size:13px;line-height:1.8
+button:hover{background:#d99442;color:#07101b}
+#message{
+ position:absolute;top:48%;left:50%;
+ transform:translate(-50%,-50%);
+ text-align:center;font-size:clamp(17px,3vw,27px);
+ letter-spacing:3px;font-weight:bold;
+ text-shadow:0 2px 15px #000;
+ white-space:nowrap
 }
-.instructions strong{color:#f2a64b}
-footer{text-align:center;padding:28px;color:#71869c;font-size:11px;letter-spacing:3px}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .panel h3{grid-column:1/-1}
+#message small{
+ display:block;font-size:11px;
+ margin-top:12px;color:#c4d3e0;
+ letter-spacing:2px;font-weight:normal
 }
-@media(max-width:500px){
- main{padding:12px}
- .stage{aspect-ratio:4/5}
- .panel{grid-template-columns:1fr}
+#startScreen{
+ position:absolute;inset:0;background:#07101beF;
+ display:flex;align-items:center;justify-content:center;
+ z-index:5;pointer-events:auto;padding:20px
+}
+.startbox{
+ width:min(500px,100%);padding:35px;
+ border:1px solid #526b81;background:#0c1a29;
+ text-align:center;border-radius:10px
+}
+.startbox h1{
+ font-size:32px;letter-spacing:5px;margin:0 0 10px
+}
+.startbox h1 span{color:#efa74c}
+.startbox p{
+ color:#9db3c9;font-size:13px;line-height:1.8
+}
+#startBtn{
+ background:#efa74c;color:#101b29;
+ padding:15px 25px;font-weight:bold;
+ border:0;margin-top:12px
+}
+.hidden{display:none!important}
+#toast{
+ position:absolute;top:25%;left:50%;
+ transform:translateX(-50%);
+ background:#07101ddd;padding:12px 22px;
+ border:1px solid #efa74c;
+ color:#efa74c;font-size:13px;letter-spacing:2px;
+ opacity:0;transition:opacity .2s;
+ pointer-events:none
+}
+@media(max-width:600px){
+ .top{top:12px;left:12px;right:12px}
+ .logo{font-size:13px}
+ .bottom{left:12px;right:12px;bottom:12px}
+ .panel{padding:9px}
+ .value{font-size:17px}
+ .energybar{width:110px}
+ .pill{padding:8px;font-size:9px}
+ .controls{top:55px;right:12px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">ARCHER <span>LAB</span></div>
- <div class="status">DRAVYA LABORATORIES · V3.0</div>
-</header>
+<video id="camera" autoplay playsinline muted></video>
+<canvas id="game"></canvas>
 
-<main>
+<div class="hud">
 
-<section class="intro">
- <h1>DRAW. AIM. RELEASE.</h1>
- <p>
- A computer-vision archery experiment.
- Control a virtual bow using two hands and explore projectile motion.
- </p>
-</section>
-
-<div class="layout">
-
-<section>
- <div class="stage">
-  <video id="video" autoplay playsinline muted></video>
-  <canvas id="game"></canvas>
-  <div class="tag">ARCHER LAB / LIVE</div>
-  <div id="status">CAMERA OFFLINE</div>
+ <div class="top">
+  <div class="logo">ARCHER <span>LAB</span></div>
+  <div class="top-right">
+   <div class="pill" id="tracking">TRACKING OFF</div>
+   <div class="pill">DEPTH ARCHERY / V4</div>
+  </div>
  </div>
 
  <div class="controls">
-  <button id="start">START CAMERA</button>
-  <button class="secondary" id="calibrate" disabled>CALIBRATE</button>
-  <button class="secondary" id="newRound" disabled>NEW ROUND</button>
+  <button id="calibrate" disabled>CALIBRATE DEPTH</button>
+  <button id="fullscreen">FULLSCREEN</button>
  </div>
-</section>
 
-<aside class="panel">
+ <div id="message">
+  <small>LEFT HAND TO AIM · RIGHT HAND TO DRAW</small>
+ </div>
 
-<h3>LIVE TELEMETRY</h3>
+ <div id="toast"></div>
 
-<div class="metric">
- <div class="name">DRAW STRENGTH</div>
- <div class="value"><span id="strength">0</span><span class="unit">%</span></div>
- <div class="meter"><div class="fill" id="bar"></div></div>
+ <div class="bottom">
+  <div class="panel">
+   <div class="label">DRAW POTENTIAL ENERGY</div>
+   <div class="value"><span id="energy">0</span><span class="small"> %</span></div>
+   <div class="energybar"><div class="energyfill" id="energybar"></div></div>
+  </div>
+
+  <div class="panel">
+   <div class="label">DEPTH DRAW</div>
+   <div class="value" id="depth">0.00</div>
+   <div class="small">NORMALIZED UNITS</div>
+  </div>
+
+  <div class="panel">
+   <div class="label">AIM / ARROWS</div>
+   <div class="value" id="angle">--°</div>
+   <div class="small">SHOTS: <span id="shots">0</span> · SCORE: <span id="score">0</span></div>
+  </div>
+ </div>
+
 </div>
 
-<div class="metric">
- <div class="name">AIM ANGLE</div>
- <div class="value"><span id="angle">--</span><span class="unit">°</span></div>
+<div id="startScreen">
+ <div class="startbox">
+  <h1>ARCHER <span>LAB</span></h1>
+  <p>DEPTH-CONTROLLED ARCHERY EXPERIMENT</p>
+  <p>
+   Hold your left hand close to the camera.<br>
+   Aim using your left index finger.<br>
+   Pinch with your right hand and pull it farther away.<br>
+   Release the pinch to fire.
+  </p>
+  <button id="startBtn">INITIALIZE ARCHER LAB</button>
+  <p id="error" style="color:#efa74c"></p>
+ </div>
 </div>
-
-<div class="metric">
- <div class="name">HAND DISTANCE</div>
- <div class="value" id="distance">--</div>
-</div>
-
-<div class="metric">
- <div class="name">STRING GRIP</div>
- <div class="value" style="font-size:17px" id="grip">WAITING</div>
-</div>
-
-<div class="metric">
- <div class="name">SCORE</div>
- <div class="value" id="score">0</div>
-</div>
-
-<div class="metric">
- <div class="name">ARROWS REMAINING</div>
- <div class="value" id="remaining">5</div>
-</div>
-
-<div class="metric">
- <div class="name">LAST SHOT</div>
- <div class="value" style="font-size:17px" id="lastShot">NONE</div>
-</div>
-
-<div class="metric">
- <div class="name">TRACKED HANDS</div>
- <div class="value" id="hands">0 / 2</div>
-</div>
-
-</aside>
-</div>
-
-<section class="instructions">
- <strong>HOW TO PLAY</strong><br>
- 1. Start your camera.<br>
- 2. Show both hands.<br>
- 3. Calibrate your resting hand position.<br>
- 4. Spread your hands apart to draw the bow.<br>
- 5. Pinch your right thumb and index finger to grip the string.<br>
- 6. Aim by adjusting the height of your right hand.<br>
- 7. Open your fingers to release the arrow.<br>
- 8. Hit the target and accumulate points!<br><br>
- <strong>SCORING:</strong> Bullseye 100 · Inner 75 · Middle 50 · Outer 25.
-</section>
-
-</main>
-
-<footer>OBSERVE · DISTURB · CREATE</footer>
 
 <script type="module">
 
@@ -189,49 +202,72 @@ import {
  FilesetResolver
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 
-const video=document.getElementById("video");
+const video=document.getElementById("camera");
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const $=id=>document.getElementById(id);
 
-let tracker=null;
-let stream=null;
-let running=false;
-let lastVideoTime=-1;
+let tracker=null,stream=null,running=false;
+let lastVideo=-1,lastTime=performance.now();
 
-let handsData=null;
-let baseline=null;
-let strength=0;
-let currentAngle=0;
-let currentDistance=null;
-
-let pinched=false;
-let previousPinch=false;
-
-let score=0;
-let shots=0;
-const maxShots=5;
-
+let leftHand=null,rightHand=null;
+let baselinePalm=null;
+let draw=0,smoothedDraw=0;
+let pinched=false,wasPinched=false;
+let aim={x:.58,y:.40};
 let arrow=null;
-let impacts=[];
-let gameOver=false;
-let lastFrame=0;
-let lastShotTime=0;
+let targets=[];
+let score=0,shots=0;
+let toastTimer=null;
+let calibrationReady=false;
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
+function W(){return innerWidth}
+function H(){return innerHeight}
+
 function resize(){
- const rect=canvas.getBoundingClientRect();
  const d=Math.min(devicePixelRatio||1,2);
- canvas.width=rect.width*d;
- canvas.height=rect.height*d;
+ canvas.width=Math.round(W()*d);
+ canvas.height=Math.round(H()*d);
  ctx.setTransform(d,0,0,d,0,0);
 }
-window.addEventListener("resize",resize);
+addEventListener("resize",resize);
 resize();
 
-const W=()=>canvas.clientWidth;
-const H=()=>canvas.clientHeight;
+function showToast(text){
+ $("toast").textContent=text;
+ $("toast").style.opacity=1;
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  $("toast").style.opacity=0;
+ },1600);
+}
+
+function point(p){
+ return {
+  x:(1-p.x)*W(),
+  y:p.y*H()
+ };
+}
+
+function dist(a,b){
+ return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
+// Apparent palm width is our monocular depth proxy.
+function palmScale(hand){
+ const a=point(hand[5]);
+ const b=point(hand[17]);
+ return dist(a,b);
+}
+
+function pinchRatio(hand){
+ const thumb=point(hand[4]);
+ const index=point(hand[8]);
+ const palm=palmScale(hand);
+ return dist(thumb,index)/Math.max(palm,1);
+}
 
 async function initialize(){
 
@@ -249,9 +285,9 @@ async function initialize(){
    baseOptions:{...base,delegate:"GPU"},
    runningMode:"VIDEO",
    numHands:2,
-   minHandDetectionConfidence:.55,
-   minHandPresenceConfidence:.55,
-   minTrackingConfidence:.55
+   minHandDetectionConfidence:.6,
+   minHandPresenceConfidence:.6,
+   minTrackingConfidence:.6
   });
  }catch(e){
   tracker=await HandLandmarker.createFromOptions(vision,{
@@ -262,13 +298,13 @@ async function initialize(){
  }
 }
 
-$("start").onclick=async()=>{
+$("startBtn").onclick=async()=>{
 
- $("start").disabled=true;
- $("status").textContent="INITIALIZING...";
+ $("startBtn").disabled=true;
+ $("error").textContent="INITIALIZING CAMERA AND TRACKER...";
 
  try{
-  if(!tracker)await initialize();
+  await initialize();
 
   stream=await navigator.mediaDevices.getUserMedia({
    video:{
@@ -283,503 +319,433 @@ $("start").onclick=async()=>{
   await video.play();
 
   running=true;
+  $("startScreen").classList.add("hidden");
   $("calibrate").disabled=false;
-  $("newRound").disabled=false;
-  $("start").textContent="CAMERA ACTIVE";
 
-  lastFrame=performance.now();
+  targets=[createTarget()];
   requestAnimationFrame(loop);
 
  }catch(e){
   console.error(e);
-  $("status").textContent="ERROR: "+e.message;
-  $("start").disabled=false;
-  $("start").textContent="RETRY";
+  $("error").textContent=e.message;
+  $("startBtn").disabled=false;
  }
 };
 
-function pos(p){
+// Full-window target creation.
+function createTarget(){
+ const r=Math.min(W(),H())*.065;
  return {
-  x:(1-p.x)*W(),
-  y:p.y*H()
+  x:W()*.76,
+  y:H()*.37,
+  r,
+  active:true
  };
 }
 
-function distance(a,b){
- return Math.hypot(a.x-b.x,a.y-b.y);
-}
+// Draw a target with scoring rings.
+function drawTarget(t){
 
-function drawLine(a,b,color,width=2){
- ctx.beginPath();
- ctx.moveTo(a.x,a.y);
- ctx.lineTo(b.x,b.y);
- ctx.strokeStyle=color;
- ctx.lineWidth=width;
- ctx.stroke();
-}
+ if(!t||!t.active)return;
 
-function drawCircle(p,r,color){
- ctx.beginPath();
- ctx.arc(p.x,p.y,r,0,Math.PI*2);
- ctx.fillStyle=color;
- ctx.fill();
-}
+ ctx.save();
 
-function drawHands(){
- if(!handsData)return;
+ ctx.shadowColor="#80cfff";
+ ctx.shadowBlur=20;
 
- const links=[
- [0,1],[1,2],[2,3],[3,4],
- [0,5],[5,6],[6,7],[7,8],
- [5,9],[9,10],[10,11],[11,12],
- [9,13],[13,14],[14,15],[15,16],
- [13,17],[17,18],[18,19],[19,20],
- [0,17]
+ const rings=[
+  [1,"#e8edf3"],
+  [.80,"#c94c42"],
+  [.60,"#e6e1d0"],
+  [.40,"#3982b9"],
+  [.20,"#f2a84c"]
  ];
 
- handsData.forEach(hand=>{
-  links.forEach(([a,b])=>{
-   drawLine(pos(hand[a]),pos(hand[b]),"#50d7ee",2);
-  });
-
-  hand.forEach((p,i)=>{
-   drawCircle(pos(p),i===0?5:3,
-    i===0?"white":"#efa74c");
-  });
+ rings.forEach(([scale,color])=>{
+  ctx.beginPath();
+  ctx.arc(t.x,t.y,t.r*scale,0,Math.PI*2);
+  ctx.fillStyle=color;
+  ctx.fill();
+  ctx.strokeStyle="#18283b";
+  ctx.lineWidth=1;
+  ctx.stroke();
  });
+
+ ctx.shadowBlur=0;
+ ctx.beginPath();
+ ctx.arc(t.x,t.y,t.r*.055,0,Math.PI*2);
+ ctx.fillStyle="#fff";
+ ctx.fill();
+
+ ctx.restore();
 }
 
-// Draw a stylized virtual bow at the left wrist.
-function drawBow(left,right,pull){
+// Full-screen environment.
+function background(){
 
- const dx=right.x-left.x;
- const dy=right.y-left.y;
- const length=Math.hypot(dx,dy);
+ const g=ctx.createLinearGradient(0,0,0,H());
+ g.addColorStop(0,"#102d43");
+ g.addColorStop(.5,"#173b4b");
+ g.addColorStop(1,"#07131d");
 
- if(length<30)return;
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W(),H());
 
- const ux=dx/length;
- const uy=dy/length;
+ // Atmospheric distant landscape.
+ ctx.fillStyle="#193b46";
+ ctx.beginPath();
+ ctx.moveTo(0,H()*.69);
+ ctx.lineTo(W()*.18,H()*.52);
+ ctx.lineTo(W()*.35,H()*.68);
+ ctx.lineTo(W()*.54,H()*.49);
+ ctx.lineTo(W()*.72,H()*.67);
+ ctx.lineTo(W(),H()*.51);
+ ctx.lineTo(W(),H());
+ ctx.lineTo(0,H());
+ ctx.fill();
 
- // Perpendicular to the arrow direction.
- const px=-uy;
- const py=ux;
+ ctx.fillStyle="#102c31";
+ ctx.fillRect(0,H()*.80,W(),H()*.2);
 
- const limb=65+pull*12;
+ // Subtle stars/atmosphere.
+ for(let i=0;i<35;i++){
+  const x=(i*137)%W();
+  const y=(i*71)%(H()*.45);
+  ctx.fillStyle="#ffffff35";
+  ctx.fillRect(x,y,2,2);
+ }
+}
 
- const top={
-  x:left.x+px*limb,
-  y:left.y+py*limb
- };
+// First-person bow in foreground.
+function drawBow(){
 
- const bottom={
-  x:left.x-px*limb,
-  y:left.y-py*limb
- };
+ const x=W()*.17;
+ const y=H()*.83;
+ const size=Math.min(W(),H())*.30;
 
- // Curved bow body.
- const control={
-  x:left.x-ux*45,
-  y:left.y-uy*45
- };
+ const top={x:x-size*.13,y:y-size*.5};
+ const bottom={x:x-size*.13,y:y+size*.5};
+ const grip={x:x,y:y};
 
+ // Bow limbs.
  ctx.beginPath();
  ctx.moveTo(top.x,top.y);
- ctx.quadraticCurveTo(control.x,control.y,bottom.x,bottom.y);
- ctx.strokeStyle="#efa74c";
- ctx.lineWidth=9;
+ ctx.quadraticCurveTo(x+size*.27,y,x,y);
+ ctx.quadraticCurveTo(x+size*.27,y,bottom.x,bottom.y);
+ ctx.strokeStyle="#bd8042";
+ ctx.lineWidth=13;
  ctx.lineCap="round";
  ctx.shadowColor="#efa74c";
- ctx.shadowBlur=12;
+ ctx.shadowBlur=15;
  ctx.stroke();
  ctx.shadowBlur=0;
 
- // Bowstring follows the drawing hand.
- drawLine(top,right,"#ffffff",2);
- drawLine(right,bottom,"#ffffff",2);
-
- // Nocked arrow.
- drawLine(left,right,"#e5e9ef",3);
-
- // Arrowhead.
- const angle=Math.atan2(dy,dx);
- ctx.save();
- ctx.translate(right.x,right.y);
- ctx.rotate(angle);
+ // String.
  ctx.beginPath();
- ctx.moveTo(10,0);
- ctx.lineTo(-7,-6);
- ctx.lineTo(-7,6);
- ctx.closePath();
+ ctx.moveTo(top.x,top.y);
+ ctx.lineTo(x+size*.08,y);
+ ctx.lineTo(bottom.x,bottom.y);
+ ctx.strokeStyle="#e8edf4";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ // Grip.
+ ctx.beginPath();
+ ctx.moveTo(x-size*.03,y-size*.13);
+ ctx.lineTo(x-size*.03,y+size*.13);
+ ctx.strokeStyle="#f0c28b";
+ ctx.lineWidth=17;
+ ctx.stroke();
+}
+
+// Aim reticle controlled by left index finger.
+function drawReticle(){
+
+ const x=aim.x*W();
+ const y=aim.y*H();
+
+ ctx.save();
+ ctx.strokeStyle="#fff";
+ ctx.lineWidth=1.5;
+
+ ctx.beginPath();
+ ctx.arc(x,y,15,0,Math.PI*2);
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.moveTo(x-24,y);
+ ctx.lineTo(x-7,y);
+ ctx.moveTo(x+7,y);
+ ctx.lineTo(x+24,y);
+ ctx.moveTo(x,y-24);
+ ctx.lineTo(x,y-7);
+ ctx.moveTo(x,y+7);
+ ctx.lineTo(x,y+24);
+ ctx.stroke();
+
+ ctx.beginPath();
+ ctx.arc(x,y,3,0,Math.PI*2);
  ctx.fillStyle="#efa74c";
  ctx.fill();
+
  ctx.restore();
-
- drawCircle(left,6,"#50d7ee");
- drawCircle(right,7,pinched?"#efa74c":"#ffffff");
 }
 
-// Target position and scoring.
-function target(){
- const x=W()*.84;
- const y=H()*.46;
- const radius=Math.min(W(),H())*.105;
+// Predict a ballistic path to the selected aim point.
+function getLaunch(){
 
- const rings=[
-  {r:radius,c:"#d8e1eb"},
-  {r:radius*.78,c:"#db5d48"},
-  {r:radius*.57,c:"#e8d6a4"},
-  {r:radius*.36,c:"#3983bd"},
-  {r:radius*.17,c:"#efaa48"}
- ];
+ const origin={x:W()*.23,y:H()*.80};
+ const destination={x:aim.x*W(),y:aim.y*H()};
 
- rings.forEach(r=>{
-  drawCircle({x,y},r.r,r.c);
- });
+ const gravity=H()*1.15;
 
- // Target centre.
- drawCircle({x,y},radius*.055,"#fff");
+ // Higher draw strength shortens flight time.
+ const flightTime=1.35-smoothedDraw*.65;
 
- ctx.fillStyle="#ffffff";
- ctx.font="12px Arial";
- ctx.fillText("TARGET",x-23,y+radius+22);
+ const vx=(destination.x-origin.x)/flightTime;
+ const vy=(destination.y-origin.y-.5*gravity*flightTime**2)/flightTime;
 
- return {x,y,radius};
+ return {
+  x:origin.x,
+  y:origin.y,
+  vx,vy,
+  gravity,
+  time:0,
+  duration:flightTime
+ };
 }
 
-function drawArrow(x,y,angle,color="#ffffff"){
+function drawTrajectory(){
+
+ if(smoothedDraw<.08||!pinched)return;
+
+ const a=getLaunch();
+ let x=a.x,y=a.y;
+ let vx=a.vx,vy=a.vy;
+ const dt=.025;
+
+ ctx.beginPath();
+ ctx.moveTo(x,y);
+
+ for(let i=0;i<45;i++){
+  x+=vx*dt;
+  y+=vy*dt;
+  vy+=a.gravity*dt;
+  ctx.lineTo(x,y);
+ }
+
+ ctx.strokeStyle="#f4c17c99";
+ ctx.lineWidth=2;
+ ctx.setLineDash([5,8]);
+ ctx.stroke();
+ ctx.setLineDash([]);
+}
+
+// Arrow visual.
+function drawArrow(x,y,angle){
+
  ctx.save();
  ctx.translate(x,y);
  ctx.rotate(angle);
 
  ctx.beginPath();
- ctx.moveTo(-28,0);
- ctx.lineTo(20,0);
- ctx.strokeStyle=color;
- ctx.lineWidth=3;
+ ctx.moveTo(-36,0);
+ ctx.lineTo(24,0);
+ ctx.strokeStyle="#e9d3a5";
+ ctx.lineWidth=4;
  ctx.stroke();
 
  ctx.beginPath();
- ctx.moveTo(28,0);
- ctx.lineTo(16,-7);
- ctx.lineTo(16,7);
+ ctx.moveTo(35,0);
+ ctx.lineTo(21,-8);
+ ctx.lineTo(21,8);
  ctx.closePath();
  ctx.fillStyle="#efa74c";
- ctx.fill();
-
- ctx.beginPath();
- ctx.moveTo(-22,0);
- ctx.lineTo(-31,-7);
- ctx.lineTo(-27,0);
- ctx.lineTo(-31,7);
- ctx.closePath();
- ctx.fillStyle="#50d7ee";
  ctx.fill();
 
  ctx.restore();
 }
 
-// Preview the trajectory before firing.
-function trajectory(start,vx,vy){
+// Shoot on pinch release.
+function fire(){
 
- let x=start.x;
- let y=start.y;
- let velocityY=vy;
- const gravity=H()*1.35;
-
- ctx.beginPath();
- ctx.moveTo(x,y);
-
- for(let i=0;i<65;i++){
-  const dt=.035;
-  x+=vx*dt;
-  y+=velocityY*dt;
-  velocityY+=gravity*dt;
-
-  if(x>W()||y>H()||y<0)break;
-  ctx.lineTo(x,y);
- }
-
- ctx.setLineDash([4,7]);
- ctx.strokeStyle="#efa74c99";
- ctx.lineWidth=2;
- ctx.stroke();
- ctx.setLineDash([]);
-}
-
-// Fire an arrow.
-function fireArrow(left,right){
-
- if(!left||!right||arrow||gameOver)return;
- if(performance.now()-lastShotTime<600)return;
- if(strength<.18){
-  $("status").textContent="DRAW THE BOW BEFORE FIRING";
+ if(smoothedDraw<.15){
+  showToast("PULL THE STRING FARTHER");
   return;
  }
 
- const dx=right.x-left.x;
- const dy=left.y-right.y;
+ if(arrow)return;
 
- // Positive angle means upwards.
- const handAngle=Math.atan2(dy,dx);
- const angle=clamp(handAngle+18*Math.PI/180,
-                  -5*Math.PI/180,
-                  65*Math.PI/180);
-
- const speed=H()*(1.05+strength*.95);
-
- const vx=speed*Math.cos(angle);
- const vy=-speed*Math.sin(angle);
-
- arrow={
-  x:left.x,
-  y:left.y,
-  vx,
-  vy,
-  angle,
-  age:0,
-  scored:false
- };
-
+ arrow=getLaunch();
  shots++;
- lastShotTime=performance.now();
-
- $("remaining").textContent=maxShots-shots;
- $("lastShot").textContent="IN FLIGHT";
- $("status").textContent="ARROW RELEASED!";
- $("grip").textContent="RELEASED";
-
- pinched=false;
- previousPinch=false;
+ $("shots").textContent=shots;
+ showToast("ARROW RELEASED!");
 }
 
-// Calculate scoring based on target distance.
-function registerImpact(x,y){
-
- const t=target();
- const d=Math.hypot(x-t.x,y-t.y);
- const r=t.radius;
-
- let points=0;
- let label="MISS";
-
- if(d<r*.17){points=100;label="BULLSEYE";}
- else if(d<r*.36){points=75;label="INNER";}
- else if(d<r*.57){points=50;label="MIDDLE";}
- else if(d<r){points=25;label="OUTER";}
-
- score+=points;
-
- impacts.push({
-  x,y,
-  points,
-  label,
-  life:2.5
- });
-
- $("score").textContent=score;
- $("lastShot").textContent=label+" +"+points;
-
- $("status").textContent=
-  points>0?label+"! +"+points:"MISSED TARGET";
-
- finishShot();
-}
-
-function finishShot(){
- arrow=null;
- if(shots>=maxShots){
-  gameOver=true;
-  $("status").textContent="ROUND COMPLETE · SCORE "+score;
- }
-}
-
-// Update projectile simulation.
+// Physics update and collision.
 function updateArrow(dt){
 
  if(!arrow)return;
 
- const gravity=H()*1.35;
-
+ arrow.time+=dt;
  arrow.x+=arrow.vx*dt;
- arrow.y+=arrow.vy*dt;
- arrow.vy+=gravity*dt;
- arrow.age+=dt;
+ arrow.y+=arrow.vy*dt+.5*arrow.gravity*dt*dt;
+ arrow.vy+=arrow.gravity*dt;
 
- const t=target();
- const d=Math.hypot(arrow.x-t.x,arrow.y-t.y);
+ const target=targets[0];
 
- if(d<t.radius*.12){
-  registerImpact(arrow.x,arrow.y);
-  return;
+ if(target&&target.active){
+
+  const d=Math.hypot(
+   arrow.x-target.x,
+   arrow.y-target.y
+  );
+
+  if(d<target.r){
+
+   let points=0;
+
+   if(d<target.r*.20)points=100;
+   else if(d<target.r*.40)points=75;
+   else if(d<target.r*.60)points=50;
+   else points=25;
+
+   score+=points;
+   $("score").textContent=score;
+
+   target.active=false;
+   showToast(points===100?"BULLSEYE! +100":"HIT! +"+points);
+
+   arrow=null;
+
+   setTimeout(()=>{
+    targets=[createTarget()];
+   },900);
+
+   return;
+  }
  }
 
- if(arrow.x>W()||arrow.y>H()+30||
-    arrow.y< -30||arrow.age>2.5){
-  $("lastShot").textContent="MISS";
-  $("status").textContent="ARROW MISSED";
-  finishShot();
+ if(arrow.time>arrow.duration+.2||
+    arrow.x>W()+60||
+    arrow.y>H()+60||
+    arrow.y< -60){
+
+  arrow=null;
+  showToast("MISSED TARGET");
  }
 }
 
-// Draw persistent impacts.
-function drawImpacts(dt){
- impacts.forEach(impact=>{
-  impact.life-=dt;
-  drawCircle({x:impact.x,y:impact.y},5,"#ffffff");
- });
-
- impacts=impacts.filter(i=>i.life>0);
-}
-
-function updateTracking(){
+// Read both hands.
+function updateHands(){
 
  if(video.readyState<2)return;
 
  const results=tracker.detectForVideo(video,performance.now());
  const hands=results.landmarks||[];
 
- $("hands").textContent=hands.length+" / 2";
-
- if(hands.length!==2){
-  handsData=null;
-  strength*=.85;
+ if(hands.length<2){
+  leftHand=null;
+  rightHand=null;
+  draw*=.85;
+  smoothedDraw*=.85;
   pinched=false;
-  previousPinch=false;
+  wasPinched=false;
 
-  $("strength").textContent=Math.round(strength*100);
-  $("bar").style.width=(strength*100)+"%";
-  $("distance").textContent="--";
-  $("grip").textContent="WAITING";
-  $("status").textContent="SHOW BOTH HANDS";
+  $("tracking").textContent="NEED TWO HANDS";
   return;
  }
 
- handsData=hands;
-
- const ordered=hands.map(lm=>({
-  lm,
-  wrist:pos(lm[0])
+ // Mirrored screen ordering.
+ const ordered=hands.map(hand=>({
+  hand,
+  wrist:point(hand[0])
  })).sort((a,b)=>a.wrist.x-b.wrist.x);
 
- const left=ordered[0];
- const right=ordered[1];
+ leftHand=ordered[0].hand;
+ rightHand=ordered[1].hand;
 
- const dx=right.wrist.x-left.wrist.x;
- const dy=left.wrist.y-right.wrist.y;
- const d=Math.hypot(dx,dy);
- const norm=d/Math.hypot(W(),H());
+ $("tracking").textContent="TWO HANDS ACTIVE";
 
- currentDistance=norm;
- currentAngle=Math.atan2(dy,dx)*180/Math.PI;
+ // LEFT INDEX FINGER = AIM.
+ const index=point(leftHand[8]);
 
- if(baseline!==null){
-  const raw=clamp((norm-baseline)/.22,0,1);
-  strength=strength*.78+raw*.22;
+ aim.x=clamp(index.x/W(),.03,.97);
+ aim.y=clamp(index.y/H(),.03,.90);
+
+ // RIGHT HAND = DEPTH CONTROL.
+ const scale=palmScale(rightHand);
+
+ if(baselinePalm===null){
+  draw=0;
  }else{
-  strength=0;
+  const difference=baselinePalm-scale;
+
+  // Smaller apparent palm means farther from camera.
+  draw=clamp(difference/(baselinePalm*.48),0,1);
  }
 
- // Pinch detection with hysteresis.
- const thumb=pos(right.lm[4]);
- const index=pos(right.lm[8]);
+ smoothedDraw=smoothedDraw*.72+draw*.28;
 
- const palm=distance(pos(right.lm[5]),pos(right.lm[17]));
- const ratio=distance(thumb,index)/Math.max(palm,1);
+ // Right-hand pinch.
+ const ratio=pinchRatio(rightHand);
 
- if(!pinched && ratio<.34)pinched=true;
- else if(pinched && ratio>.48)pinched=false;
+ if(!pinched&&ratio<.34)pinched=true;
+ if(pinched&&ratio>.49)pinched=false;
 
- $("distance").textContent=norm.toFixed(3);
- $("strength").textContent=Math.round(strength*100);
- $("bar").style.width=(strength*100)+"%";
- $("angle").textContent=currentAngle.toFixed(1);
- $("grip").textContent=pinched?"STRING HELD":"OPEN";
-
- $("status").textContent=
-  strength>.15?"BOW DRAWN · AIM":"BOW READY";
-
- // Detect release: pinched -> open.
- if(previousPinch && !pinched){
-  fireArrow(left.wrist,right.wrist);
+ // Release event.
+ if(wasPinched&&!pinched){
+  fire();
  }
 
- previousPinch=pinched;
+ wasPinched=pinched;
+
+ $("depth").textContent=draw.toFixed(2);
+
+ // Energy is proportional to displacement squared.
+ const energy=draw*draw*100;
+
+ $("energy").textContent=Math.round(energy);
+ $("energybar").style.width=energy+"%";
+
+ const angle=Math.atan2(
+  H()*.80-aim.y*H(),
+  aim.x*W()-W()*.23
+ )*180/Math.PI;
+
+ $("angle").textContent=angle.toFixed(1)+"°";
 }
 
 function render(dt){
 
- const w=W(),h=H();
- ctx.clearRect(0,0,w,h);
+ ctx.clearRect(0,0,W(),H());
 
- // Aim target.
- target();
+ background();
 
- // Tracking skeleton.
- if(handsData){
-  const links=[
-   [0,1],[1,2],[2,3],[3,4],
-   [0,5],[5,6],[6,7],[7,8],
-   [5,9],[9,10],[10,11],[11,12],
-   [9,13],[13,14],[14,15],[15,16],
-   [13,17],[17,18],[18,19],[19,20],
-   [0,17]
-  ];
+ targets.forEach(drawTarget);
 
-  handsData.forEach(hand=>{
-   links.forEach(([a,b])=>{
-    drawLine(pos(hand[a]),pos(hand[b]),"#50d7eeaa",1.5);
-   });
-   hand.forEach(p=>drawCircle(pos(p),2.5,"#50d7ee"));
-  });
- }
+ drawBow();
 
- if(handsData&&handsData.length===2&&!arrow){
-  const ordered=handsData.map(lm=>({
-   lm,wrist:pos(lm[0])
-  })).sort((a,b)=>a.wrist.x-b.wrist.x);
-
-  drawBow(ordered[0].wrist,ordered[1].wrist,strength);
-
-  // Trajectory prediction.
-  if(strength>.15){
-   const dx=ordered[1].wrist.x-ordered[0].wrist.x;
-   const dy=ordered[0].wrist.y-ordered[1].wrist.y;
-   const angle=clamp(
-    Math.atan2(dy,dx)+18*Math.PI/180,
-    -5*Math.PI/180,65*Math.PI/180
-   );
-
-   const speed=h*(1.05+strength*.95);
-
-   trajectory(
-    ordered[0].wrist,
-    speed*Math.cos(angle),
-    -speed*Math.sin(angle)
-   );
-  }
- }
+ drawTrajectory();
 
  if(arrow){
-  arrow.angle=Math.atan2(arrow.vy,arrow.vx);
-  drawArrow(arrow.x,arrow.y,arrow.angle);
+  const angle=Math.atan2(arrow.vy,arrow.vx);
+  drawArrow(arrow.x,arrow.y,angle);
  }
 
- drawImpacts(dt);
+ if(leftHand){
+  drawReticle();
+ }
 
- if(gameOver){
-  ctx.fillStyle="#07101bdc";
-  ctx.fillRect(0,0,w,h);
-  ctx.textAlign="center";
-  ctx.fillStyle="#efa74c";
-  ctx.font="bold 30px Arial";
-  ctx.fillText("ROUND COMPLETE",w/2,h/2-20);
-  ctx.fillStyle="white";
-  ctx.font="20px Arial";
-  ctx.fillText("SCORE: "+score,w/2,h/2+20);
-  ctx.font="13px Arial";
-  ctx.fillText("PRESS NEW ROUND",w/2,h/2+55);
-  ctx.textAlign="left";
+ if(pinched){
+  $("message").innerHTML=
+   "STRING HELD<small>MOVE RIGHT HAND FARTHER FROM CAMERA</small>";
+ }else if(leftHand&&rightHand){
+  $("message").innerHTML=
+   "AIM AT YOUR TARGET<small>PINCH · PULL BACK · RELEASE</small>";
+ }else{
+  $("message").innerHTML=
+   "SHOW BOTH HANDS<small>LEFT HAND: BOW · RIGHT HAND: STRING</small>";
  }
 }
 
@@ -787,12 +753,12 @@ function loop(now){
 
  if(!running)return;
 
- const dt=Math.min((now-lastFrame)/1000,.04);
- lastFrame=now;
+ const dt=Math.min((now-lastTime)/1000,.04);
+ lastTime=now;
 
- if(video.currentTime!==lastVideoTime){
-  lastVideoTime=video.currentTime;
-  updateTracking();
+ if(video.currentTime!==lastVideo){
+  lastVideo=video.currentTime;
+  updateHands();
  }
 
  updateArrow(dt);
@@ -801,40 +767,35 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 
+// Depth calibration.
 $("calibrate").onclick=()=>{
- if(currentDistance===null){
-  $("status").textContent="SHOW BOTH HANDS FIRST";
+
+ if(!rightHand){
+  showToast("SHOW BOTH HANDS FIRST");
   return;
  }
 
- baseline=currentDistance;
- strength=0;
- $("status").textContent="REST POSITION CALIBRATED";
+ baselinePalm=palmScale(rightHand);
+ calibrationReady=true;
+
+ draw=0;
+ smoothedDraw=0;
+
+ showToast("DEPTH REST POSITION SAVED");
 };
 
-$("newRound").onclick=()=>{
- score=0;
- shots=0;
- arrow=null;
- impacts=[];
- gameOver=false;
- baseline=null;
- strength=0;
- pinched=false;
- previousPinch=false;
-
- $("score").textContent="0";
- $("remaining").textContent="5";
- $("strength").textContent="0";
- $("bar").style.width="0%";
- $("lastShot").textContent="NONE";
- $("status").textContent="NEW ROUND · CALIBRATE";
+// Fullscreen.
+$("fullscreen").onclick=async()=>{
+ try{
+  if(!document.fullscreenElement){
+   await document.documentElement.requestFullscreen();
+  }else{
+   await document.exitFullscreen();
+  }
+ }catch(e){
+  console.error(e);
+ }
 };
-
-window.addEventListener("beforeunload",()=>{
- running=false;
- stream?.getTracks().forEach(t=>t.stop());
-});
 
 </script>
 </body>
