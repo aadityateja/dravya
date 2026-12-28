@@ -3,777 +3,505 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARCHER LAB | DRAVYA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARCHER LAB — V2</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background: #07101d;
-    color: #e9f2ff;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07101b;color:#edf4ff;
+ font-family:Arial,sans-serif;overflow-x:hidden
 }
-
-header {
-    padding: 20px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #23364b;
+header{
+ padding:20px 5%;border-bottom:1px solid #31445b;
+ display:flex;justify-content:space-between;align-items:center
 }
-
-.logo {
-    font-size: 21px;
-    letter-spacing: 5px;
-    font-weight: bold;
+.logo{font-size:21px;letter-spacing:5px;font-weight:bold}
+.logo span{color:#efa74c}
+.status{font-size:11px;color:#9bb1c9;letter-spacing:2px}
+main{max-width:1450px;margin:auto;padding:25px}
+h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+.intro p{color:#9bb1c9;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}
+.stage{
+ position:relative;aspect-ratio:16/10;overflow:hidden;
+ border:1px solid #344b63;border-radius:12px;
+ background:radial-gradient(ellipse at center,#1b3650,#07101b 75%)
 }
-
-.logo span { color: #f4a64a; }
-
-.status {
-    font-size: 12px;
-    color: #8da8c2;
-    letter-spacing: 2px;
+#video,#scene{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover
 }
-
-main {
-    max-width: 1450px;
-    margin: auto;
-    padding: 25px;
+#video{transform:scaleX(-1)}
+#scene{pointer-events:none}
+.overlay{
+ position:absolute;top:15px;left:15px;
+ background:#07101ddd;padding:10px;
+ font-size:11px;letter-spacing:2px;border-radius:5px
 }
-
-.intro {
-    margin-bottom: 22px;
+.bottom{
+ position:absolute;bottom:14px;left:14px;
+ font-size:11px;background:#07101ddd;padding:9px
 }
-
-h1 {
-    font-size: clamp(27px, 4vw, 44px);
-    margin: 0 0 8px;
-    letter-spacing: 2px;
+.panel{
+ background:#101e30;border:1px solid #344b63;
+ padding:20px;border-radius:12px
 }
-
-.intro p {
-    color: #91a9c1;
-    line-height: 1.6;
+.panel h3{color:#efa74c;font-size:13px;letter-spacing:2px}
+.metric{padding:15px 0;border-bottom:1px solid #293c50}
+.metric:last-child{border:0}
+.name{font-size:11px;color:#91a9c1;letter-spacing:1px;margin-bottom:8px}
+.value{font-size:29px;font-weight:bold}
+.unit{font-size:11px;color:#91a9c1}
+.meter{height:7px;background:#293c50;margin-top:10px;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;background:#efa74c;transition:width .08s}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{
+ background:#efa74c;color:#101b29;border:0;padding:13px 19px;
+ font-weight:bold;letter-spacing:1px;border-radius:4px;cursor:pointer
 }
-
-.workspace {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 20px;
+button.secondary{background:transparent;color:#efa74c;border:1px solid #efa74c}
+button:disabled{opacity:.4}
+.instructions{
+ margin-top:20px;padding:18px;background:#101e30;
+ border:1px solid #344b63;border-radius:9px;
+ color:#9bb1c9;font-size:13px;line-height:1.8
 }
-
-.camera-container {
-    position: relative;
-    background: #101e30;
-    border: 1px solid #34485e;
-    border-radius: 12px;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-}
-
-video, canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-video {
-    transform: scaleX(-1);
-}
-
-canvas {
-    pointer-events: none;
-}
-
-.camera-label {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 3;
-    background: #07101dcc;
-    padding: 9px 12px;
-    border-radius: 5px;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.camera-bottom {
-    position: absolute;
-    bottom: 14px;
-    left: 14px;
-    z-index: 3;
-    color: #fff;
-    font-size: 11px;
-    letter-spacing: 1px;
-    background: #07101dcc;
-    padding: 9px;
-    border-radius: 5px;
-}
-
-.panel {
-    background: #101e30;
-    border: 1px solid #34485e;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.panel h3 {
-    font-size: 13px;
-    letter-spacing: 2px;
-    color: #f4a64a;
-    margin-top: 0;
-}
-
-.metric {
-    border-bottom: 1px solid #293c50;
-    padding: 16px 0;
-}
-
-.metric:last-child { border: none; }
-
-.metric-name {
-    color: #91a9c1;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-.metric-value {
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.metric-unit {
-    font-size: 12px;
-    color: #91a9c1;
-}
-
-.meter {
-    height: 7px;
-    width: 100%;
-    background: #293c50;
-    margin-top: 12px;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.meter-fill {
-    height: 100%;
-    width: 0%;
-    background: #f4a64a;
-    transition: width .08s linear;
-}
-
-.hand-status {
-    font-size: 12px;
-    padding: 12px;
-    background: #182a3d;
-    border-radius: 6px;
-    margin-top: 10px;
-    color: #a8bfd6;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 18px;
-}
-
-button {
-    border: 1px solid #f4a64a;
-    background: #f4a64a;
-    color: #101b29;
-    padding: 13px 20px;
-    border-radius: 5px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    cursor: pointer;
-}
-
-button.secondary {
-    background: transparent;
-    color: #f4a64a;
-}
-
-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-}
-
-.instructions {
-    margin-top: 22px;
-    padding: 20px;
-    background: #101e30;
-    border: 1px solid #34485e;
-    border-radius: 10px;
-    line-height: 1.8;
-    color: #9db3c9;
-    font-size: 13px;
-}
-
-.instructions strong { color: #f4a64a; }
-
-footer {
-    padding: 30px;
-    text-align: center;
-    font-size: 11px;
-    color: #627c97;
-    letter-spacing: 3px;
-}
-
-@media(max-width: 850px) {
-    .workspace { grid-template-columns: 1fr; }
-    .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .panel h3 { grid-column: 1 / -1; }
-}
-
-@media(max-width: 500px) {
-    main { padding: 12px; }
-    .panel { grid-template-columns: 1fr; }
-    .camera-container { aspect-ratio: 4 / 5; }
-}
+.instructions strong{color:#efa74c}
+footer{text-align:center;padding:30px;color:#70869e;font-size:11px;letter-spacing:3px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel h3{grid-column:1/-1}}
+@media(max-width:500px){main{padding:12px}.stage{aspect-ratio:4/5}.panel{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <header>
-    <div class="logo">ARCHER <span>LAB</span></div>
-    <div class="status">DRAVYA LABORATORIES · V1.0</div>
+ <div class="logo">ARCHER <span>LAB</span></div>
+ <div class="status">DRAVYA LABORATORIES · V2.0</div>
 </header>
 
 <main>
+ <section class="intro">
+  <h1>THE VIRTUAL BOW</h1>
+  <p>Two hands. One bow. A mechanical interaction between human motion and virtual physics.</p>
+ </section>
 
-<section class="intro">
-    <h1>THE VIRTUAL ARCHER</h1>
-    <p>
-        Two hands. One imaginary bow.
-        Explore hand tracking, geometry and the mechanics of archery.
-    </p>
-</section>
+ <div class="layout">
+  <section>
+   <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="scene"></canvas>
+    <div class="overlay">LIVE ARCHERY SIMULATION</div>
+    <div class="bottom" id="status">CAMERA OFFLINE</div>
+   </div>
 
-<div class="workspace">
+   <div class="controls">
+    <button id="start">START CAMERA</button>
+    <button class="secondary" id="calibrate" disabled>CALIBRATE</button>
+    <button class="secondary" id="reset" disabled>RESET</button>
+   </div>
+  </section>
 
-    <section>
-        <div class="camera-container">
+  <aside class="panel">
+   <h3>BOW TELEMETRY</h3>
 
-            <video id="video" autoplay playsinline muted></video>
-            <canvas id="canvas"></canvas>
+   <div class="metric">
+    <div class="name">DRAW TENSION</div>
+    <div class="value"><span id="strength">0</span><span class="unit"> %</span></div>
+    <div class="meter"><div class="fill" id="bar"></div></div>
+   </div>
 
-            <div class="camera-label">
-                LIVE MOTION TRACKING
-            </div>
+   <div class="metric">
+    <div class="name">HAND SEPARATION</div>
+    <div class="value"><span id="distance">--</span></div>
+   </div>
 
-            <div class="camera-bottom" id="cameraStatus">
-                CAMERA OFFLINE
-            </div>
+   <div class="metric">
+    <div class="name">AIMING ANGLE</div>
+    <div class="value"><span id="angle">--</span><span class="unit"> °</span></div>
+   </div>
 
-        </div>
+   <div class="metric">
+    <div class="name">BOW STATUS</div>
+    <div class="value" style="font-size:17px" id="bowStatus">IDLE</div>
+   </div>
 
-        <div class="controls">
-            <button id="startBtn">START CAMERA</button>
-            <button class="secondary" id="calibrateBtn" disabled>
-                CALIBRATE REST
-            </button>
-            <button class="secondary" id="resetBtn" disabled>
-                RESET
-            </button>
-        </div>
-    </section>
+   <div class="metric">
+    <div class="name">TRACKED HANDS</div>
+    <div class="value"><span id="count">0</span><span class="unit"> / 2</span></div>
+   </div>
 
-    <aside class="panel">
+   <div class="metric">
+    <div class="name">STRING GRIP</div>
+    <div class="value" style="font-size:17px" id="grip">WAITING</div>
+   </div>
+  </aside>
+ </div>
 
-        <h3>LIVE MEASUREMENTS</h3>
-
-        <div class="metric">
-            <div class="metric-name">HAND SEPARATION</div>
-            <div class="metric-value">
-                <span id="distance">--</span>
-                <span class="metric-unit">NORMALIZED</span>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-name">DRAW STRENGTH</div>
-            <div class="metric-value">
-                <span id="strength">0</span>
-                <span class="metric-unit">%</span>
-            </div>
-            <div class="meter">
-                <div class="meter-fill" id="strengthBar"></div>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-name">HAND-LINE ANGLE</div>
-            <div class="metric-value">
-                <span id="angle">--</span>
-                <span class="metric-unit">DEG</span>
-            </div>
-        </div>
-
-        <div class="metric">
-            <div class="metric-name">TRACKED HANDS</div>
-            <div class="metric-value">
-                <span id="handCount">0</span>
-                <span class="metric-unit">/ 2</span>
-            </div>
-        </div>
-
-        <div class="hand-status" id="bowStatus">
-            BOW HAND: NOT DETECTED
-        </div>
-
-        <div class="hand-status" id="drawStatus">
-            DRAW HAND: NOT DETECTED
-        </div>
-
-        <div class="hand-status" id="calibrationStatus">
-            CALIBRATION: REQUIRED
-        </div>
-
-    </aside>
-
-</div>
-
-<section class="instructions">
-    <strong>HOW TO USE ARCHER LAB</strong><br><br>
-
-    01. Stand in front of your webcam.<br>
-    02. Show both hands clearly.<br>
-    03. Keep your left hand towards the left side of the screen.<br>
-    04. Keep your right hand towards the right side.<br>
-    05. Press CALIBRATE REST with your hands in a relaxed position.<br>
-    06. Move your hands apart to increase the virtual draw strength.<br>
-    07. Tilt the line between your hands to observe the angle change.<br><br>
-
-    This version measures hand geometry. Actual bow mechanics,
-    release detection and projectile simulation will come in later versions.
-</section>
-
+ <section class="instructions">
+  <strong>HOW TO PLAY</strong><br>
+  01. Start your webcam and show both hands.<br>
+  02. Keep your left hand on screen-left and right hand on screen-right.<br>
+  03. Calibrate with your hands in the resting position.<br>
+  04. Spread your hands apart to draw the virtual bow.<br>
+  05. Watch the string move and the bow curve respond.<br>
+  06. Pinch your right thumb and index finger to simulate gripping the string.<br><br>
+  V2 is a visual bow simulation. Arrow release and projectile physics arrive in V3.
+ </section>
 </main>
 
-<footer>
-    OBSERVE · DISTURB · CREATE
-</footer>
+<footer>OBSERVE · DISTURB · CREATE</footer>
 
 <script type="module">
-
 import {
-    HandLandmarker,
-    FilesetResolver
+ HandLandmarker,
+ FilesetResolver,
+ DrawingUtils
 } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 
-const video = document.getElementById("video");
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const video=document.getElementById("video");
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
 
-const startBtn = document.getElementById("startBtn");
-const calibrateBtn = document.getElementById("calibrateBtn");
-const resetBtn = document.getElementById("resetBtn");
+const $=id=>document.getElementById(id);
+let tracker,stream,running=false,lastTime=-1;
+let baseline=null,strength=0;
+let previous=0;
 
-let handLandmarker = null;
-let stream = null;
-let running = false;
-let lastVideoTime = -1;
+function resize(){
+ const r=canvas.getBoundingClientRect();
+ const d=Math.min(devicePixelRatio||1,2);
+ canvas.width=r.width*d;
+ canvas.height=r.height*d;
+ ctx.setTransform(d,0,0,d,0,0);
+}
+window.addEventListener("resize",resize);
+resize();
 
-let restDistance = null;
-let smoothStrength = 0;
-let lastAngle = 0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
-const $ = id => document.getElementById(id);
+async function setup(){
+ const vision=await FilesetResolver.forVisionTasks(
+  "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+ );
 
-const clamp = (v, min, max) =>
-    Math.max(min, Math.min(max, v));
+ const options={
+  baseOptions:{
+   modelAssetPath:
+   "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+   delegate:"GPU"
+  },
+  runningMode:"VIDEO",
+  numHands:2,
+  minHandDetectionConfidence:.55,
+  minHandPresenceConfidence:.55,
+  minTrackingConfidence:.55
+ };
 
-function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ try{
+  tracker=await HandLandmarker.createFromOptions(vision,options);
+ }catch(e){
+  tracker=await HandLandmarker.createFromOptions(vision,{
+   ...options,
+   baseOptions:{
+    modelAssetPath:options.baseOptions.modelAssetPath,
+    delegate:"CPU"
+   }
+  });
+ }
 }
 
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
+$("start").onclick=async()=>{
+ $("start").disabled=true;
+ try{
+  if(!tracker)await setup();
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:"user",width:1280,height:720},
+   audio:false
+  });
+  video.srcObject=stream;
+  await video.play();
+  running=true;
+  $("calibrate").disabled=false;
+  $("reset").disabled=false;
+  $("start").textContent="CAMERA ACTIVE";
+  requestAnimationFrame(loop);
+ }catch(e){
+  $("status").textContent="CAMERA ERROR: "+e.message;
+  $("start").disabled=false;
+  $("start").textContent="RETRY";
+  console.error(e);
+ }
+};
 
-async function initialize() {
-
-    $("cameraStatus").textContent = "LOADING HAND TRACKER...";
-
-    try {
-
-        const vision = await FilesetResolver.forVisionTasks(
-            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-        );
-
-        handLandmarker = await HandLandmarker.createFromOptions(
-            vision,
-            {
-                baseOptions: {
-                    modelAssetPath:
-                    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-                    delegate: "GPU"
-                },
-
-                runningMode: "VIDEO",
-                numHands: 2,
-                minHandDetectionConfidence: 0.55,
-                minHandPresenceConfidence: 0.55,
-                minTrackingConfidence: 0.55
-            }
-        );
-
-        return true;
-
-    } catch (error) {
-
-        console.error(error);
-
-        try {
-            const vision = await FilesetResolver.forVisionTasks(
-                "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-            );
-
-            handLandmarker = await HandLandmarker.createFromOptions(
-                vision,
-                {
-                    baseOptions: {
-                        modelAssetPath:
-                        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-                        delegate: "CPU"
-                    },
-                    runningMode: "VIDEO",
-                    numHands: 2
-                }
-            );
-
-            return true;
-
-        } catch (secondError) {
-            console.error(secondError);
-            $("cameraStatus").textContent = "TRACKER INITIALIZATION FAILED";
-            return false;
-        }
-    }
+function point(l){
+ return {
+  x:(1-l.x)*canvas.clientWidth,
+  y:l.y*canvas.clientHeight
+ };
 }
 
-startBtn.addEventListener("click", async () => {
+function line(a,b,color,width=2){
+ ctx.beginPath();
+ ctx.moveTo(a.x,a.y);
+ ctx.lineTo(b.x,b.y);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=width;
+ ctx.stroke();
+}
 
-    startBtn.disabled = true;
+function circle(p,r,color){
+ ctx.beginPath();
+ ctx.arc(p.x,p.y,r,0,Math.PI*2);
+ ctx.fillStyle=color;
+ ctx.fill();
+}
 
-    try {
+function drawBow(left,right,pull){
 
-        if (!handLandmarker) {
-            const ready = await initialize();
-            if (!ready) throw new Error("Hand tracker unavailable");
-        }
+ const mid={
+  x:(left.x+right.x)/2,
+  y:(left.y+right.y)/2
+ };
 
-        stream = await navigator.mediaDevices.getUserMedia({
-            video: {
-                facingMode: "user",
-                width: { ideal: 1280 },
-                height: { ideal: 720 }
-            },
-            audio: false
-        });
+ const dx=right.x-left.x;
+ const dy=right.y-left.y;
+ const len=Math.hypot(dx,dy);
+ if(len<20)return;
 
-        video.srcObject = stream;
+ const nx=-dy/len;
+ const ny=dx/len;
 
-        await video.play();
+ // Bow curve: expands with draw tension.
+ const bend=25+pull*85;
 
-        running = true;
+ const upper={
+  x:mid.x+nx*bend,
+  y:mid.y+ny*bend
+ };
+ const lower={
+  x:mid.x-nx*bend,
+  y:mid.y-ny*bend
+ };
 
-        calibrateBtn.disabled = false;
-        resetBtn.disabled = false;
+ // Curved bow body.
+ ctx.beginPath();
+ ctx.moveTo(left.x,left.y);
+ ctx.quadraticCurveTo(
+  upper.x,upper.y,
+  mid.x,mid.y
+ );
+ ctx.quadraticCurveTo(
+  lower.x,lower.y,
+  right.x,right.y
+ );
 
-        startBtn.textContent = "CAMERA ACTIVE";
-        $("cameraStatus").textContent = "TRACKING ACTIVE";
+ ctx.strokeStyle="#efa74c";
+ ctx.lineWidth=8;
+ ctx.lineCap="round";
+ ctx.shadowColor="#efa74c";
+ ctx.shadowBlur=12;
+ ctx.stroke();
+ ctx.shadowBlur=0;
 
-        requestAnimationFrame(detect);
+ // Bow string: its centre moves backwards.
+ const pullPoint={
+  x:mid.x+dx*.12+nx*0,
+  y:mid.y+dy*.12+ny*0
+ };
 
-    } catch (error) {
+ // The right hand controls string position.
+ const stringPoint={
+  x:mid.x+(right.x-mid.x)*pull,
+  y:mid.y+(right.y-mid.y)*pull
+ };
 
-        console.error(error);
+ const arrowPoint={
+  x:mid.x+(right.x-mid.x)*pull,
+  y:mid.y+(right.y-mid.y)*pull
+ };
 
-        $("cameraStatus").textContent =
-            "CAMERA ERROR: " + error.message;
+ // String attachment ends.
+ line(left,right,"#d8e8fa",1);
 
-        startBtn.disabled = false;
-        startBtn.textContent = "RETRY CAMERA";
-    }
+ // Dynamic drawn string.
+ const top={
+  x:mid.x+nx*bend,
+  y:mid.y+ny*bend
+ };
+ const bottom={
+  x:mid.x-nx*bend,
+  y:mid.y-ny*bend
+ };
 
+ ctx.beginPath();
+ ctx.moveTo(top.x,top.y);
+ ctx.lineTo(mid.x,mid.y);
+ ctx.lineTo(bottom.x,bottom.y);
+ ctx.strokeStyle="#ffffff";
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ // Arrow shaft.
+ const arrowEnd={
+  x:stringPoint.x+dx*.18,
+  y:stringPoint.y+dy*.18
+ };
+
+ line(stringPoint,arrowEnd,"#d9e4ed",3);
+
+ // Arrowhead.
+ const angle=Math.atan2(dy,dx);
+ ctx.save();
+ ctx.translate(arrowEnd.x,arrowEnd.y);
+ ctx.rotate(angle);
+ ctx.beginPath();
+ ctx.moveTo(8,0);
+ ctx.lineTo(-6,-5);
+ ctx.lineTo(-6,5);
+ ctx.closePath();
+ ctx.fillStyle="#efa74c";
+ ctx.fill();
+ ctx.restore();
+
+ circle(left,7,"#54d9ff");
+ circle(right,7,"#54d9ff");
+
+ // Aim direction indicator.
+ ctx.setLineDash([5,7]);
+ line(stringPoint,{
+  x:stringPoint.x+dx*.5,
+  y:stringPoint.y+dy*.5
+ },"#efa74c",1);
+ ctx.setLineDash([]);
+}
+
+function drawHand(lm){
+ const connections=[
+ [0,1],[1,2],[2,3],[3,4],
+ [0,5],[5,6],[6,7],[7,8],
+ [5,9],[9,10],[10,11],[11,12],
+ [9,13],[13,14],[14,15],[15,16],
+ [13,17],[17,18],[18,19],[19,20],
+ [0,17]
+ ];
+
+ connections.forEach(([a,b])=>{
+  line(point(lm[a]),point(lm[b]),"#51d8ed",2);
+ });
+
+ lm.forEach((p,i)=>{
+  circle(point(p),i===0?5:3,
+   i===0?"#ffffff":"#efa74c");
+ });
+}
+
+function loop(){
+ if(!running||video.readyState<2){
+  requestAnimationFrame(loop);
+  return;
+ }
+
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ ctx.clearRect(0,0,w,h);
+
+ if(video.currentTime!==lastTime){
+  lastTime=video.currentTime;
+
+  const results=tracker.detectForVideo(video,performance.now());
+  const hands=results.landmarks||[];
+
+  $("count").textContent=hands.length;
+
+  hands.forEach(drawHand);
+
+  const ordered=hands.map(lm=>({
+   lm,
+   wrist:point(lm[0])
+  })).sort((a,b)=>a.wrist.x-b.wrist.x);
+
+  if(ordered.length===2){
+   const left=ordered[0];
+   const right=ordered[1];
+
+   const dx=right.wrist.x-left.wrist.x;
+   const dy=left.wrist.y-right.wrist.y;
+   const distance=Math.hypot(dx,dy);
+   const norm=distance/Math.hypot(w,h);
+
+   if(baseline===null){
+    strength=0;
+   }else{
+    const raw=clamp((norm-baseline)/.30,0,1);
+    strength=strength*.8+raw*.2;
+   }
+
+   const angle=Math.atan2(dy,dx)*180/Math.PI;
+
+   // Thumb-index pinch detection on the drawing hand.
+   const thumb=point(right.lm[4]);
+   const index=point(right.lm[8]);
+   const pinchDistance=Math.hypot(
+    thumb.x-index.x,thumb.y-index.y
+   );
+   const palmScale=Math.hypot(
+    point(right.lm[5]).x-point(right.lm[17]).x,
+    point(right.lm[5]).y-point(right.lm[17]).y
+   );
+   const pinched=pinchDistance/palmScale<.35;
+
+   $("distance").textContent=norm.toFixed(3);
+   $("strength").textContent=Math.round(strength*100);
+   $("bar").style.width=(strength*100)+"%";
+   $("angle").textContent=angle.toFixed(1);
+
+   $("grip").textContent=pinched?"PINCH DETECTED":"OPEN";
+
+   $("bowStatus").textContent=
+    strength>.05?"DRAWING":"READY";
+
+   drawBow(left.wrist,right.wrist,strength);
+
+   $("status").textContent="BOW ACTIVE · TWO HANDS TRACKED";
+
+  }else{
+   strength*=.8;
+   $("strength").textContent=Math.round(strength*100);
+   $("bar").style.width=(strength*100)+"%";
+   $("distance").textContent="--";
+   $("angle").textContent="--";
+   $("grip").textContent="WAITING";
+   $("bowStatus").textContent="IDLE";
+   $("status").textContent="SHOW BOTH HANDS";
+  }
+ }
+
+ requestAnimationFrame(loop);
+}
+
+$("calibrate").onclick=()=>{
+ const value=parseFloat($("distance").textContent);
+ if(!Number.isFinite(value)){
+  $("status").textContent="SHOW BOTH HANDS FIRST";
+  return;
+ }
+ baseline=value;
+ strength=0;
+ $("status").textContent="REST POSITION CALIBRATED";
+};
+
+$("reset").onclick=()=>{
+ baseline=null;
+ strength=0;
+ $("strength").textContent="0";
+ $("bar").style.width="0%";
+ $("status").textContent="CALIBRATION RESET";
+};
+
+window.addEventListener("beforeunload",()=>{
+ running=false;
+ stream?.getTracks().forEach(t=>t.stop());
 });
-
-function drawConnections(landmarks, width, height) {
-
-    const connections = [
-        [0,1],[1,2],[2,3],[3,4],
-        [0,5],[5,6],[6,7],[7,8],
-        [5,9],[9,10],[10,11],[11,12],
-        [9,13],[13,14],[14,15],[15,16],
-        [13,17],[17,18],[18,19],[19,20],
-        [0,17]
-    ];
-
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = "#f4a64a";
-
-    for (const [a,b] of connections) {
-
-        ctx.beginPath();
-        ctx.moveTo(
-            (1-landmarks[a].x)*width,
-            landmarks[a].y*height
-        );
-
-        ctx.lineTo(
-            (1-landmarks[b].x)*width,
-            landmarks[b].y*height
-        );
-
-        ctx.stroke();
-    }
-
-    landmarks.forEach((point, i) => {
-
-        ctx.beginPath();
-
-        ctx.arc(
-            (1-point.x)*width,
-            point.y*height,
-            i === 0 ? 6 : 3,
-            0,
-            Math.PI*2
-        );
-
-        ctx.fillStyle = i === 0 ? "#ffffff" : "#54d9ff";
-        ctx.fill();
-
-    });
-}
-
-function getScreenPosition(landmark) {
-
-    return {
-        x: (1-landmark.x) * canvas.clientWidth,
-        y: landmark.y * canvas.clientHeight
-    };
-
-}
-
-function drawMeasurementLine(left, right) {
-
-    ctx.save();
-
-    ctx.beginPath();
-    ctx.moveTo(left.x, left.y);
-    ctx.lineTo(right.x, right.y);
-
-    ctx.setLineDash([10, 8]);
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.setLineDash([]);
-
-    ctx.beginPath();
-    ctx.arc(left.x, left.y, 10, 0, Math.PI*2);
-    ctx.arc(right.x, right.y, 10, 0, Math.PI*2);
-
-    ctx.fillStyle = "#f4a64a";
-    ctx.fill();
-
-    ctx.restore();
-}
-
-function detect() {
-
-    if (!running || video.readyState < 2) {
-        requestAnimationFrame(detect);
-        return;
-    }
-
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-
-    ctx.clearRect(0, 0, width, height);
-
-    if (video.currentTime !== lastVideoTime) {
-
-        lastVideoTime = video.currentTime;
-
-        const results = handLandmarker.detectForVideo(
-            video,
-            performance.now()
-        );
-
-        const hands = results.landmarks || [];
-
-        $("handCount").textContent = hands.length;
-
-        let bow = null;
-        let draw = null;
-
-        if (hands.length > 0) {
-
-            hands.forEach(landmarks => {
-
-                drawConnections(landmarks, width, height);
-
-                const wrist = getScreenPosition(landmarks[0]);
-
-                if (!bow || wrist.x < bow.position.x) {
-                    if (!draw || wrist.x > draw.position.x) {
-                        // Assignment is handled below using all wrists.
-                    }
-                }
-
-            });
-
-            const orderedHands = hands.map(landmarks => ({
-                landmarks,
-                position: getScreenPosition(landmarks[0])
-            })).sort((a,b) => a.position.x - b.position.x);
-
-            bow = orderedHands[0];
-            draw = orderedHands.length > 1 ?
-                   orderedHands[orderedHands.length-1] : null;
-        }
-
-        if (bow && draw && bow !== draw) {
-
-            $("bowStatus").textContent = "BOW HAND: DETECTED";
-            $("drawStatus").textContent = "DRAW HAND: DETECTED";
-
-            const dx = draw.position.x - bow.position.x;
-            const dy = bow.position.y - draw.position.y;
-
-            const distance = Math.sqrt(dx*dx + dy*dy);
-
-            const normalizedDistance = distance /
-                Math.sqrt(width*width + height*height);
-
-            // Angle of the line joining the two wrists.
-            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-
-            lastAngle = angle;
-
-            // Smooth draw strength to reduce jitter.
-            if (restDistance === null) {
-                smoothStrength = 0;
-            } else {
-
-                const maxDraw = restDistance + 0.30;
-
-                const rawStrength = clamp(
-                    (normalizedDistance - restDistance) /
-                    (maxDraw - restDistance),
-                    0, 1
-                );
-
-                smoothStrength =
-                    smoothStrength * 0.75 + rawStrength * 0.25;
-            }
-
-            $("distance").textContent =
-                normalizedDistance.toFixed(3);
-
-            $("strength").textContent =
-                Math.round(smoothStrength * 100);
-
-            $("strengthBar").style.width =
-                (smoothStrength * 100) + "%";
-
-            $("angle").textContent =
-                angle.toFixed(1);
-
-            drawMeasurementLine(
-                bow.position,
-                draw.position
-            );
-
-            $("cameraStatus").textContent =
-                "BOTH HANDS TRACKED";
-
-        } else {
-
-            $("bowStatus").textContent =
-                hands.length ? "BOW HAND: DETECTED" :
-                               "BOW HAND: NOT DETECTED";
-
-            $("drawStatus").textContent =
-                hands.length > 1 ? "DRAW HAND: DETECTED" :
-                                   "DRAW HAND: NOT DETECTED";
-
-            $("cameraStatus").textContent =
-                "WAITING FOR TWO HANDS";
-
-            $("distance").textContent = "--";
-            $("angle").textContent = "--";
-
-            smoothStrength = 0;
-            $("strength").textContent = "0";
-            $("strengthBar").style.width = "0%";
-        }
-    }
-
-    requestAnimationFrame(detect);
-}
-
-calibrateBtn.addEventListener("click", () => {
-
-    if (!running) return;
-
-    const value = parseFloat($("distance").textContent);
-
-    if (!Number.isFinite(value)) {
-        $("calibrationStatus").textContent =
-            "CALIBRATION: SHOW BOTH HANDS FIRST";
-        return;
-    }
-
-    restDistance = value;
-    smoothStrength = 0;
-
-    $("calibrationStatus").textContent =
-        "CALIBRATION: REST POSITION SAVED";
-
-});
-
-resetBtn.addEventListener("click", () => {
-
-    restDistance = null;
-    smoothStrength = 0;
-
-    $("strength").textContent = "0";
-    $("strengthBar").style.width = "0%";
-
-    $("calibrationStatus").textContent =
-        "CALIBRATION: REQUIRED";
-
-});
-
-window.addEventListener("beforeunload", () => {
-
-    running = false;
-
-    if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-    }
-
-});
-
 </script>
-
 </body>
 </html>
