@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHER LAB | DRAVYA</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #07101d;
+    color: #e9f2ff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #23364b;
+}
+
+.logo {
+    font-size: 21px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.logo span { color: #f4a64a; }
+
+.status {
+    font-size: 12px;
+    color: #8da8c2;
+    letter-spacing: 2px;
+}
+
+main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 25px;
+}
+
+.intro {
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 44px);
+    margin: 0 0 8px;
+    letter-spacing: 2px;
+}
+
+.intro p {
+    color: #91a9c1;
+    line-height: 1.6;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+}
+
+.camera-container {
+    position: relative;
+    background: #101e30;
+    border: 1px solid #34485e;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+video, canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+video {
+    transform: scaleX(-1);
+}
+
+canvas {
+    pointer-events: none;
+}
+
+.camera-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 3;
+    background: #07101dcc;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.camera-bottom {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    z-index: 3;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 1px;
+    background: #07101dcc;
+    padding: 9px;
+    border-radius: 5px;
+}
+
+.panel {
+    background: #101e30;
+    border: 1px solid #34485e;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.panel h3 {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #f4a64a;
+    margin-top: 0;
+}
+
+.metric {
+    border-bottom: 1px solid #293c50;
+    padding: 16px 0;
+}
+
+.metric:last-child { border: none; }
+
+.metric-name {
+    color: #91a9c1;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.metric-value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.metric-unit {
+    font-size: 12px;
+    color: #91a9c1;
+}
+
+.meter {
+    height: 7px;
+    width: 100%;
+    background: #293c50;
+    margin-top: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: #f4a64a;
+    transition: width .08s linear;
+}
+
+.hand-status {
+    font-size: 12px;
+    padding: 12px;
+    background: #182a3d;
+    border-radius: 6px;
+    margin-top: 10px;
+    color: #a8bfd6;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button {
+    border: 1px solid #f4a64a;
+    background: #f4a64a;
+    color: #101b29;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: transparent;
+    color: #f4a64a;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.instructions {
+    margin-top: 22px;
+    padding: 20px;
+    background: #101e30;
+    border: 1px solid #34485e;
+    border-radius: 10px;
+    line-height: 1.8;
+    color: #9db3c9;
+    font-size: 13px;
+}
+
+.instructions strong { color: #f4a64a; }
+
+footer {
+    padding: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #627c97;
+    letter-spacing: 3px;
+}
+
+@media(max-width: 850px) {
+    .workspace { grid-template-columns: 1fr; }
+    .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .panel h3 { grid-column: 1 / -1; }
+}
+
+@media(max-width: 500px) {
+    main { padding: 12px; }
+    .panel { grid-template-columns: 1fr; }
+    .camera-container { aspect-ratio: 4 / 5; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ARCHER <span>LAB</span></div>
+    <div class="status">DRAVYA LABORATORIES · V1.0</div>
+</header>
+
+<main>
+
+<section class="intro">
+    <h1>THE VIRTUAL ARCHER</h1>
+    <p>
+        Two hands. One imaginary bow.
+        Explore hand tracking, geometry and the mechanics of archery.
+    </p>
+</section>
+
+<div class="workspace">
+
+    <section>
+        <div class="camera-container">
+
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="canvas"></canvas>
+
+            <div class="camera-label">
+                LIVE MOTION TRACKING
+            </div>
+
+            <div class="camera-bottom" id="cameraStatus">
+                CAMERA OFFLINE
+            </div>
+
+        </div>
+
+        <div class="controls">
+            <button id="startBtn">START CAMERA</button>
+            <button class="secondary" id="calibrateBtn" disabled>
+                CALIBRATE REST
+            </button>
+            <button class="secondary" id="resetBtn" disabled>
+                RESET
+            </button>
+        </div>
+    </section>
+
+    <aside class="panel">
+
+        <h3>LIVE MEASUREMENTS</h3>
+
+        <div class="metric">
+            <div class="metric-name">HAND SEPARATION</div>
+            <div class="metric-value">
+                <span id="distance">--</span>
+                <span class="metric-unit">NORMALIZED</span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-name">DRAW STRENGTH</div>
+            <div class="metric-value">
+                <span id="strength">0</span>
+                <span class="metric-unit">%</span>
+            </div>
+            <div class="meter">
+                <div class="meter-fill" id="strengthBar"></div>
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-name">HAND-LINE ANGLE</div>
+            <div class="metric-value">
+                <span id="angle">--</span>
+                <span class="metric-unit">DEG</span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <div class="metric-name">TRACKED HANDS</div>
+            <div class="metric-value">
+                <span id="handCount">0</span>
+                <span class="metric-unit">/ 2</span>
+            </div>
+        </div>
+
+        <div class="hand-status" id="bowStatus">
+            BOW HAND: NOT DETECTED
+        </div>
+
+        <div class="hand-status" id="drawStatus">
+            DRAW HAND: NOT DETECTED
+        </div>
+
+        <div class="hand-status" id="calibrationStatus">
+            CALIBRATION: REQUIRED
+        </div>
+
+    </aside>
+
+</div>
+
+<section class="instructions">
+    <strong>HOW TO USE ARCHER LAB</strong><br><br>
+
+    01. Stand in front of your webcam.<br>
+    02. Show both hands clearly.<br>
+    03. Keep your left hand towards the left side of the screen.<br>
+    04. Keep your right hand towards the right side.<br>
+    05. Press CALIBRATE REST with your hands in a relaxed position.<br>
+    06. Move your hands apart to increase the virtual draw strength.<br>
+    07. Tilt the line between your hands to observe the angle change.<br><br>
+
+    This version measures hand geometry. Actual bow mechanics,
+    release detection and projectile simulation will come in later versions.
+</section>
+
+</main>
+
+<footer>
+    OBSERVE · DISTURB · CREATE
+</footer>
+
+<script type="module">
+
+import {
+    HandLandmarker,
+    FilesetResolver
+} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const startBtn = document.getElementById("startBtn");
+const calibrateBtn = document.getElementById("calibrateBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+let handLandmarker = null;
+let stream = null;
+let running = false;
+let lastVideoTime = -1;
+
+let restDistance = null;
+let smoothStrength = 0;
+let lastAngle = 0;
+
+const $ = id => document.getElementById(id);
+
+const clamp = (v, min, max) =>
+    Math.max(min, Math.min(max, v));
+
+function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+async function initialize() {
+
+    $("cameraStatus").textContent = "LOADING HAND TRACKER...";
+
+    try {
+
+        const vision = await FilesetResolver.forVisionTasks(
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+        );
+
+        handLandmarker = await HandLandmarker.createFromOptions(
+            vision,
+            {
+                baseOptions: {
+                    modelAssetPath:
+                    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+                    delegate: "GPU"
+                },
+
+                runningMode: "VIDEO",
+                numHands: 2,
+                minHandDetectionConfidence: 0.55,
+                minHandPresenceConfidence: 0.55,
+                minTrackingConfidence: 0.55
+            }
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(error);
+
+        try {
+            const vision = await FilesetResolver.forVisionTasks(
+                "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+            );
+
+            handLandmarker = await HandLandmarker.createFromOptions(
+                vision,
+                {
+                    baseOptions: {
+                        modelAssetPath:
+                        "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+                        delegate: "CPU"
+                    },
+                    runningMode: "VIDEO",
+                    numHands: 2
+                }
+            );
+
+            return true;
+
+        } catch (secondError) {
+            console.error(secondError);
+            $("cameraStatus").textContent = "TRACKER INITIALIZATION FAILED";
+            return false;
+        }
+    }
+}
+
+startBtn.addEventListener("click", async () => {
+
+    startBtn.disabled = true;
+
+    try {
+
+        if (!handLandmarker) {
+            const ready = await initialize();
+            if (!ready) throw new Error("Hand tracker unavailable");
+        }
+
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: "user",
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+            },
+            audio: false
+        });
+
+        video.srcObject = stream;
+
+        await video.play();
+
+        running = true;
+
+        calibrateBtn.disabled = false;
+        resetBtn.disabled = false;
+
+        startBtn.textContent = "CAMERA ACTIVE";
+        $("cameraStatus").textContent = "TRACKING ACTIVE";
+
+        requestAnimationFrame(detect);
+
+    } catch (error) {
+
+        console.error(error);
+
+        $("cameraStatus").textContent =
+            "CAMERA ERROR: " + error.message;
+
+        startBtn.disabled = false;
+        startBtn.textContent = "RETRY CAMERA";
+    }
+
+});
+
+function drawConnections(landmarks, width, height) {
+
+    const connections = [
+        [0,1],[1,2],[2,3],[3,4],
+        [0,5],[5,6],[6,7],[7,8],
+        [5,9],[9,10],[10,11],[11,12],
+        [9,13],[13,14],[14,15],[15,16],
+        [13,17],[17,18],[18,19],[19,20],
+        [0,17]
+    ];
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#f4a64a";
+
+    for (const [a,b] of connections) {
+
+        ctx.beginPath();
+        ctx.moveTo(
+            (1-landmarks[a].x)*width,
+            landmarks[a].y*height
+        );
+
+        ctx.lineTo(
+            (1-landmarks[b].x)*width,
+            landmarks[b].y*height
+        );
+
+        ctx.stroke();
+    }
+
+    landmarks.forEach((point, i) => {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            (1-point.x)*width,
+            point.y*height,
+            i === 0 ? 6 : 3,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle = i === 0 ? "#ffffff" : "#54d9ff";
+        ctx.fill();
+
+    });
+}
+
+function getScreenPosition(landmark) {
+
+    return {
+        x: (1-landmark.x) * canvas.clientWidth,
+        y: landmark.y * canvas.clientHeight
+    };
+
+}
+
+function drawMeasurementLine(left, right) {
+
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.moveTo(left.x, left.y);
+    ctx.lineTo(right.x, right.y);
+
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.arc(left.x, left.y, 10, 0, Math.PI*2);
+    ctx.arc(right.x, right.y, 10, 0, Math.PI*2);
+
+    ctx.fillStyle = "#f4a64a";
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function detect() {
+
+    if (!running || video.readyState < 2) {
+        requestAnimationFrame(detect);
+        return;
+    }
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (video.currentTime !== lastVideoTime) {
+
+        lastVideoTime = video.currentTime;
+
+        const results = handLandmarker.detectForVideo(
+            video,
+            performance.now()
+        );
+
+        const hands = results.landmarks || [];
+
+        $("handCount").textContent = hands.length;
+
+        let bow = null;
+        let draw = null;
+
+        if (hands.length > 0) {
+
+            hands.forEach(landmarks => {
+
+                drawConnections(landmarks, width, height);
+
+                const wrist = getScreenPosition(landmarks[0]);
+
+                if (!bow || wrist.x < bow.position.x) {
+                    if (!draw || wrist.x > draw.position.x) {
+                        // Assignment is handled below using all wrists.
+                    }
+                }
+
+            });
+
+            const orderedHands = hands.map(landmarks => ({
+                landmarks,
+                position: getScreenPosition(landmarks[0])
+            })).sort((a,b) => a.position.x - b.position.x);
+
+            bow = orderedHands[0];
+            draw = orderedHands.length > 1 ?
+                   orderedHands[orderedHands.length-1] : null;
+        }
+
+        if (bow && draw && bow !== draw) {
+
+            $("bowStatus").textContent = "BOW HAND: DETECTED";
+            $("drawStatus").textContent = "DRAW HAND: DETECTED";
+
+            const dx = draw.position.x - bow.position.x;
+            const dy = bow.position.y - draw.position.y;
+
+            const distance = Math.sqrt(dx*dx + dy*dy);
+
+            const normalizedDistance = distance /
+                Math.sqrt(width*width + height*height);
+
+            // Angle of the line joining the two wrists.
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+            lastAngle = angle;
+
+            // Smooth draw strength to reduce jitter.
+            if (restDistance === null) {
+                smoothStrength = 0;
+            } else {
+
+                const maxDraw = restDistance + 0.30;
+
+                const rawStrength = clamp(
+                    (normalizedDistance - restDistance) /
+                    (maxDraw - restDistance),
+                    0, 1
+                );
+
+                smoothStrength =
+                    smoothStrength * 0.75 + rawStrength * 0.25;
+            }
+
+            $("distance").textContent =
+                normalizedDistance.toFixed(3);
+
+            $("strength").textContent =
+                Math.round(smoothStrength * 100);
+
+            $("strengthBar").style.width =
+                (smoothStrength * 100) + "%";
+
+            $("angle").textContent =
+                angle.toFixed(1);
+
+            drawMeasurementLine(
+                bow.position,
+                draw.position
+            );
+
+            $("cameraStatus").textContent =
+                "BOTH HANDS TRACKED";
+
+        } else {
+
+            $("bowStatus").textContent =
+                hands.length ? "BOW HAND: DETECTED" :
+                               "BOW HAND: NOT DETECTED";
+
+            $("drawStatus").textContent =
+                hands.length > 1 ? "DRAW HAND: DETECTED" :
+                                   "DRAW HAND: NOT DETECTED";
+
+            $("cameraStatus").textContent =
+                "WAITING FOR TWO HANDS";
+
+            $("distance").textContent = "--";
+            $("angle").textContent = "--";
+
+            smoothStrength = 0;
+            $("strength").textContent = "0";
+            $("strengthBar").style.width = "0%";
+        }
+    }
+
+    requestAnimationFrame(detect);
+}
+
+calibrateBtn.addEventListener("click", () => {
+
+    if (!running) return;
+
+    const value = parseFloat($("distance").textContent);
+
+    if (!Number.isFinite(value)) {
+        $("calibrationStatus").textContent =
+            "CALIBRATION: SHOW BOTH HANDS FIRST";
+        return;
+    }
+
+    restDistance = value;
+    smoothStrength = 0;
+
+    $("calibrationStatus").textContent =
+        "CALIBRATION: REST POSITION SAVED";
+
+});
+
+resetBtn.addEventListener("click", () => {
+
+    restDistance = null;
+    smoothStrength = 0;
+
+    $("strength").textContent = "0";
+    $("strengthBar").style.width = "0%";
+
+    $("calibrationStatus").textContent =
+        "CALIBRATION: REQUIRED";
+
+});
+
+window.addEventListener("beforeunload", () => {
+
+    running = false;
+
+    if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+    }
+
+});
+
+</script>
+
+</body>
+</html>
