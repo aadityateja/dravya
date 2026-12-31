@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="AIR PIANO — a hand-tracked, browser-based string instrument by DRAVYA.">
+  <title>AIR PIANO — DRAVYA</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="DRAVYA home">
+        <span class="brand-mark">D</span>
+        <span>DRAVYA <small>FIELD EXPERIMENT</small></span>
+      </a>
+      <div class="top-title">
+        <span class="eyebrow">INTERACTIVE SOUND EXPERIMENT · 001</span>
+        <h1>AIR <span>PIANO</span></h1>
+      </div>
+      <div class="top-actions">
+        <span class="live-indicator"><i></i><span id="systemState">SYSTEM IDLE</span></span>
+      </div>
+    </header>
+
+    <section class="intro-row">
+      <div>
+        <p class="eyebrow">A TWO-HANDED INSTRUMENT</p>
+        <p class="intro-copy">Draw a string with your left hand. Pluck it with your right.</p>
+      </div>
+      <div class="intro-meta">
+        <span>7 STRINGS</span><span class="meta-dot">·</span><span>C MAJOR</span><span class="meta-dot">·</span><span>LIVE HAND TRACKING</span>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <canvas id="stageCanvas" aria-label="Virtual piano strings"></canvas>
+
+      <div class="stage-label stage-label-left">
+        <span class="tiny-index">01 / CREATE</span>
+        <strong>DRAW YOUR STRINGS</strong>
+        <span>LEFT HAND · PINCH + MOVE</span>
+      </div>
+
+      <div class="stage-label stage-label-bottom">
+        <span class="tiny-index">02 / PLAY</span>
+        <strong>CROSS A STRING TO PLUCK</strong>
+        <span>RIGHT INDEX FINGER · MOVE THROUGH A LINE</span>
+      </div>
+
+      <div class="camera-card" id="cameraCard">
+        <div class="camera-head">
+          <span><i class="camera-dot"></i> LIVE CAMERA</span>
+          <span id="cameraState">NOT CONNECTED</span>
+        </div>
+        <div class="camera-view">
+          <video id="webcam" autoplay muted playsinline></video>
+          <canvas id="handCanvas"></canvas>
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <span class="camera-symbol">◎</span>
+            <span>CAMERA FEED WILL APPEAR HERE</span>
+          </div>
+        </div>
+        <div class="camera-foot">
+          <span><b class="legend-dot left-dot"></b> LEFT · DRAW</span>
+          <span><b class="legend-dot right-dot"></b> RIGHT · PLUCK</span>
+        </div>
+      </div>
+
+      <div class="empty-hint" id="emptyHint">
+        <span class="hint-cross">＋</span>
+        <strong>YOUR INSTRUMENT IS EMPTY</strong>
+        <span>PINCH WITH YOUR LEFT HAND AND DRAW A LINE</span>
+      </div>
+
+      <div class="active-note" id="activeNote" aria-live="polite">
+        <span class="eyebrow">NOW PLAYING</span>
+        <strong id="activeNoteName">—</strong>
+        <span id="activeFrequency">WAITING FOR A PLUCK</span>
+      </div>
+    </section>
+
+    <section class="control-deck">
+      <div class="control-block main-controls">
+        <div class="control-heading">
+          <span class="tiny-index">INSTRUMENT CONTROL</span>
+          <span class="control-subtitle">CAMERA & SESSION</span>
+        </div>
+        <div class="button-row">
+          <button class="button button-primary" id="startButton">
+            <span class="button-icon">▶</span> START CAMERA
+          </button>
+          <button class="button button-secondary" id="stopButton" disabled>STOP</button>
+          <button class="button button-secondary" id="clearButton">CLEAR STRINGS</button>
+        </div>
+        <p class="status-line" id="statusLine">Ready. Start the camera to begin.</p>
+      </div>
+
+      <div class="control-block note-controls">
+        <div class="control-heading">
+          <span class="tiny-index">TUNING / PREVIEW</span>
+          <span class="control-subtitle">TAP A NOTE TO HEAR IT</span>
+        </div>
+        <div class="note-bank" id="noteBank">
+          <button class="note-key" data-note="C4"><b>C</b><small>4</small></button>
+          <button class="note-key" data-note="D4"><b>D</b><small>4</small></button>
+          <button class="note-key" data-note="E4"><b>E</b><small>4</small></button>
+          <button class="note-key" data-note="F4"><b>F</b><small>4</small></button>
+          <button class="note-key" data-note="G4"><b>G</b><small>4</small></button>
+          <button class="note-key" data-note="A4"><b>A</b><small>4</small></button>
+          <button class="note-key" data-note="B4"><b>B</b><small>4</small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="string-ledger">
+      <div class="ledger-heading">
+        <div>
+          <span class="tiny-index">STRING REGISTER</span>
+          <h2>YOUR NOTES <span id="stringCount">00 / 07</span></h2>
+        </div>
+        <button class="text-button" id="swapButton" title="Swap left and right hand assignments">SWAP HANDS ↔</button>
+      </div>
+      <div class="ledger-list" id="stringLedger">
+        <span class="ledger-empty">Strings you draw will appear here.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>DRAVYA LABORATORIES</span>
+      <span>OBSERVE · DISTURB · CREATE</span>
+      <span>AIR PIANO / 001</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
